@@ -36,9 +36,11 @@ The caption often has the full ingredient list. The transcript and the frames fi
 
 ## 2. Convert
 
+- The first step MUST prepare the ingredients: chop, slice, dice, and so on, as the ingredient notes say. Later steps can then use the ingredients directly. If a dish has parts made at different times, prepare each part in its own step before it is cooked.
 - Translate to Norwegian bokmål. Follow the `klarsprak` skill. Use the imperative in steps: «Stek», «Rør inn», «Server».
 - Scale every amount to 4 servings. If the source does not say how many it serves, estimate from the amounts and say so in your reply.
 - Use metric and Norwegian units: `g`, `kg`, `dl`, `l`, `ml`, `ss`, `ts`, `stk`, `fedd`, `boks`, `pk`, `klype`. Convert cups (1 cup = 2,4 dl), ounces (1 oz = 28 g), pounds (1 lb = 450 g), °F to °C. Use ingredient names a Norwegian shop has: «crème fraîche», «matfløte», «kjøttdeig».
+- Give meat and fish in grams, and put the piece count in the note: `{ "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "ca. 2 fileter" }`. The app scales the amount, not the note.
 - Use `"amount": null` for «etter smak» and similar.
 
 ## 3. Write `recipes/<id>.json`

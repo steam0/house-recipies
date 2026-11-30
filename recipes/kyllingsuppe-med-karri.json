@@ -1,0 +1,36 @@
+{
+  "id": "kyllingsuppe-med-karri",
+  "title": "Kyllingsuppe med karri",
+  "description": "Kremet tomatsuppe med karri, eple og kylling.",
+  "servings": 4,
+  "time": { "total": 30, "active": 15 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "suppe"],
+  "source": { "type": "notat", "name": "Håndskrevet oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 1, "unit": "stk", "name": "løk", "note": "hakket" },
+    { "amount": 1, "unit": "stk", "name": "eple", "note": "i terninger" },
+    { "amount": 1, "unit": "ss", "name": "sterk karri" },
+    { "amount": 1, "unit": "ss", "name": "smør" },
+    { "amount": 2, "unit": "boks", "name": "hakkede tomater", "note": "à 400 g" },
+    { "amount": 1, "unit": "dl", "name": "vann" },
+    { "amount": 3, "unit": "dl", "name": "matfløte" },
+    { "amount": 1, "unit": "terning", "name": "grønnsaksbuljong" },
+    { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "ca. 2 fileter, i biter" },
+    { "amount": null, "name": "salt, pepper og sukker", "note": "etter smak" }
+  ],
+  "steps": [
+    "Hakk løken. Skjær eplet i terninger og kyllingen i biter.",
+    "Stek løken blank i smør i en kjele. Rør inn karrien.",
+    "Ha i tomatene, vannet, fløten og buljongterningen. Kok opp.",
+    "Ha i eplet og kyllingen, og la suppa koke i 10 minutter, til kyllingen er gjennomkokt.",
+    "Smak til med salt, pepper og sukker."
+  ],
+  "tips": [
+    "Bruk mild karri hvis barna synes suppa blir for sterk.",
+    "Vil du ha en jevn suppe, kan du kjøre den med stavmikser før du har i eple og kylling.",
+    "Server med godt brød eller ris."
+  ]
+}
