@@ -1,4 +1,4 @@
-import { CATEGORIES, categorize } from './categories.js';
+import { CATEGORIES, categorize, isPantry } from './categories.js';
 
 const PROTEINS = {
   kylling: 'Kylling',
@@ -39,12 +39,7 @@ const TIME_FILTERS = [
 // Units shown as decimals rounded to whole numbers; everything else gets fractions.
 const METRIC_UNITS = new Set(['g', 'gram', 'ml', 'mg']);
 
-// Ingredients most kitchens have. The shopping list puts them in a separate
-// "check at home" section instead of the main list.
-const BASICS = new Set([
-  'salt', 'pepper', 'svart pepper', 'salt og pepper', 'vann', 'kaldt vann', 'iskaldt vann',
-  'olje', 'nøytral olje', 'olivenolje', 'sukker', 'hvetemel',
-]);
+
 
 const SHOP_KEY = 'handleliste-v1';
 
@@ -102,6 +97,9 @@ function effortDots(effort) {
 
 const FRACTIONS = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
 
+// Spoon measures are rounded to quarters, since nobody measures 1,9 ts.
+const SPOON_UNITS = new Set(['ts', 'ss', 'klype']);
+
 function formatAmount(amount, unit) {
   if (amount == null) return '';
   if (METRIC_UNITS.has(unit)) {
@@ -109,15 +107,22 @@ function formatAmount(amount, unit) {
     return String(Math.max(step, Math.round(amount / step) * step));
   }
   if (amount >= 10) return String(Math.round(amount));
-  const rest = amount - Math.floor(amount);
+  const whole = Math.floor(amount);
+  const rest = amount - whole;
+  const withWhole = (glyph) => (whole && glyph ? `${whole} ${glyph}` : whole ? String(whole) : glyph);
   for (const [value, glyph] of [[1 / 3, '⅓'], [2 / 3, '⅔']]) {
-    if (Math.abs(rest - value) < 0.04) return Math.floor(amount) ? `${Math.floor(amount)} ${glyph}` : glyph;
+    if (Math.abs(rest - value) < 0.04) return withWhole(glyph);
   }
-  // Otherwise round to quarters.
-  const q = Math.round(amount * 4) / 4 || 0.25;
-  const whole = Math.floor(q);
-  const frac = FRACTIONS[q - whole] ?? '';
-  return whole && frac ? `${whole} ${frac}` : whole ? String(whole) : frac;
+  // Use a fraction when the amount is a quarter, a half or three quarters,
+  // or when it is a spoon measure. Otherwise show one decimal (0,8 pk).
+  const q = Math.round(amount * 4) / 4;
+  if (SPOON_UNITS.has(unit) || Math.abs(amount - q) < 0.03) {
+    const qq = q || 0.25;
+    const qWhole = Math.floor(qq);
+    const glyph = FRACTIONS[qq - qWhole] ?? '';
+    return qWhole && glyph ? `${qWhole} ${glyph}` : qWhole ? String(qWhole) : glyph;
+  }
+  return amount.toLocaleString('nb-NO', { maximumFractionDigits: 1 });
 }
 
 function searchText(r) {
@@ -521,7 +526,7 @@ function buildShoppingList() {
         .map(([a, u]) => [formatAmount(WHOLE_UNITS.has(u) ? Math.ceil(a - 0.01) : a, u), u].filter(Boolean).join(' '))
         .join(' + '),
       recipes: [...e.recipes],
-      basic: BASICS.has(e.key),
+      basic: isPantry(e.name),
       category: categorize(e.name),
     }))
     .sort((a, b) => a.name.localeCompare(b.name, 'nb'));

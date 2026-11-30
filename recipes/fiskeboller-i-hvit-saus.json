@@ -1,0 +1,50 @@
+{
+  "id": "fiskeboller-i-hvit-saus",
+  "title": "Fiskeboller i hvit saus",
+  "description": "Klassiske fiskeboller i hvit saus med muskat, servert med kokte poteter og gulrøtter.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 35, "active": 20 },
+  "effort": "enkel",
+  "protein": ["fisk"],
+  "tags": ["middag", "hverdag", "husmannskost", "barnevennlig"],
+  "source": { "type": "nettside", "url": "https://www.tine.no/oppskrifter/middag-og-hovedretter/fisk-og-skalldyr/fiskeboller-med-hvit-saus", "name": "TINE" },
+  "image": "fiskeboller-i-hvit-saus.jpg",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Fiskeboller og tilbehør",
+      "items": [
+        { "amount": 1, "unit": "boks", "name": "fiskeboller" },
+        { "amount": 8, "unit": "stk", "name": "poteter", "note": "2 per person" },
+        { "amount": 4, "unit": "stk", "name": "gulrøtter", "note": "i skiver" }
+      ]
+    },
+    {
+      "group": "Hvit saus",
+      "items": [
+        { "amount": 2, "unit": "ss", "name": "smør", "note": "mykt" },
+        { "amount": 3, "unit": "ss", "name": "hvetemel" },
+        { "amount": 2.5, "unit": "dl", "name": "kraft fra fiskebolleboksen", "buy": false },
+        { "amount": 2.5, "unit": "dl", "name": "lettmelk" },
+        { "amount": 0.25, "unit": "ts", "name": "muskat", "note": "revet" },
+        { "amount": 0.25, "unit": "ts", "name": "salt" },
+        { "amount": 0.25, "unit": "ts", "name": "pepper" }
+      ]
+    }
+  ],
+  "steps": [
+    "Vask potetene godt, og kok dem møre i 20–30 minutter. Lag resten mens de koker.",
+    "Skrell gulrøttene, og del dem i skiver. Åpne boksen med fiskeboller, og hell av 2,5 dl av kraften.",
+    "Smelt smøret i en kjele på svak varme. Rør inn melet. Hell i kraften litt om gangen, og rør til sausen er glatt og jevn.",
+    "Hell i melken, og kok opp under omrøring.",
+    "La sausen småkoke i ca. 5 minutter. Smak til med salt, pepper og revet muskat.",
+    "Legg fiskebollene i sausen, og la alt bli gjennomvarmt.",
+    "Damp gulrøttene samtidig, i ca. 5 minutter, til de så vidt er møre.",
+    "Server fiskebollene i sausen med poteter og gulrøtter."
+  ],
+  "tips": [
+    "Originaloppskriften bruker mellommelk. Her er den byttet ut med lettmelk, så sausen blir litt tynnere. Kok den litt lenger hvis du vil ha den tykkere.",
+    "Riv muskaten rett før bruk. Da smaker den mest."
+  ]
+}

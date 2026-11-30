@@ -17,7 +17,7 @@ export const CATEGORIES = [
 
 const RULES = [
   ['Annet', /grillspyd|kullsyre|vodka/],
-  ['Krydder', /^salt\b|karri$/],
+  ['Krydder', /^salt\b|karri$|gastromat/],
   ['Frysevarer', /pommes|frossen|frosne/],
   ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|^pasta|tagliatelle|spagetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
   ['Sauser og oljer', /kraft|buljong|saus|soya|olje|eddik|balsamico|ketjap|sambal|pesto|tamarind|chili crisp|vin$|sirup|sennep/],
@@ -26,6 +26,26 @@ const RULES = [
   ['Meieri og egg', /fløte|melk|smør|margarin|\bost\b|parmesan|chevre|feta|mozzarella|creme fraiche|rømme|yoghurt|\begg\b|eggeplomme/],
   ['Frukt og grønt', /løk|ingefær|chili|paprika|tomat|agurk|mango|lime|sitron|eple|gulr|potet|brokkoli|bønner|persille|koriander|dill|sitrongress|avokado|salat|spinat|sopp|squash|granateple/],
 ];
+
+// Things most kitchens always have. The shopping list puts these under
+// "Har du dette hjemme?" instead of the main list. A name matches when it is
+// exactly one of these, so "brunt sukker" and "sukker" are separate entries.
+const PANTRY = new Set([
+  // Salt and pepper
+  'salt', 'flaksalt', 'pepper', 'svart pepper', 'hvit pepper', 'nykvernet pepper',
+  'grovkvernet svart pepper', 'salt og pepper', 'salt, pepper og sukker',
+  // Sugar
+  'sukker', 'brunt sukker',
+  // Flour, thickening and raising agents
+  'hvetemel', 'potetmel', 'maisstivelse', 'hvit jevning', 'jevning', 'natron', 'bakepulver',
+  // Oil and water
+  'olje', 'nøytral olje', 'olivenolje', 'soyaolje',
+  'vann', 'kaldt vann', 'iskaldt vann',
+  // Kitchen equipment
+  'grillspyd',
+]);
+
+export const isPantry = (name) => PANTRY.has(fold(name));
 
 const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
 

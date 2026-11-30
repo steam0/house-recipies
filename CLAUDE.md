@@ -16,6 +16,7 @@ This is a personal project. It is not tracked in Jira: branches and commit messa
 
 - Staples are shared and live in the recipe files: `"staple": true`. When the user asks to mark or unmark a dish as a staple, edit the file. The app shows them as «Fast rett».
 - The shopping list is saved in the browser (localStorage) on each phone. It is not in the repo.
+- `app/categories.js` decides where each ingredient goes in the shopping list: the store category (rules on the name) and whether it is a pantry item under «Har du dette hjemme?» (exact names in `PANTRY`). When the user says an item belongs elsewhere, edit this file.
 
 ## Add a recipe
 

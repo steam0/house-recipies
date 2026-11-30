@@ -1,0 +1,51 @@
+{
+  "id": "kjottkaker-i-brun-saus",
+  "title": "Kjøttkaker i brun saus",
+  "description": "Ferdige kjøttkaker varmet i hjemmelaget brun saus, med kokte poteter, gulrøtter og brokkoli.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 35, "active": 20 },
+  "effort": "enkel",
+  "protein": ["storfe"],
+  "tags": ["middag", "hverdag", "husmannskost", "barnevennlig"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kjøttkaker og tilbehør",
+      "items": [
+        { "amount": 0.8, "unit": "pk", "name": "kjøttkaker", "note": "ferdige" },
+        { "amount": 8, "unit": "stk", "name": "poteter", "note": "2 per person" },
+        { "amount": 2, "unit": "stk", "name": "gulrøtter" },
+        { "amount": 0.5, "unit": "stk", "name": "brokkoli" },
+        { "amount": 1, "unit": "stk", "name": "løk", "note": "delt i 2 eller 4, valgfritt" }
+      ]
+    },
+    {
+      "group": "Brun saus",
+      "items": [
+        { "amount": 3, "unit": "ss", "name": "smør", "note": "anslått" },
+        { "amount": 3, "unit": "ss", "name": "hvetemel", "note": "anslått" },
+        { "amount": 6, "unit": "dl", "name": "vann" },
+        { "amount": 1, "unit": "stk", "name": "buljongterning" },
+        { "amount": 1, "unit": "ss", "name": "soyasaus", "note": "1–2 ss" },
+        { "amount": null, "name": "pepper", "note": "etter smak" },
+        { "amount": null, "name": "Gastromat", "note": "etter smak" }
+      ]
+    }
+  ],
+  "steps": [
+    "Skrell potetene, og del store poteter i to. Skrell gulrøttene, og skjær dem i biter. Del brokkolien i buketter. Bruker du løk, del den i 2 eller 4.",
+    "Kok potetene møre i lettsaltet vann, ca. 20 minutter. Lag sausen mens de koker.",
+    "Smelt smøret i en vid kjele eller dyp stekepanne på middels varme. Rør inn melet, og la jevningen brune under omrøring til den er nøttebrun.",
+    "Rør buljongterningen ut i vannet. Spe jevningen med buljongen litt om gangen mens du visper, til sausen er jevn. Smak til med soyasaus, pepper og Gastromat.",
+    "Legg løkbitene i sausen hvis du bruker dem. La sausen småkoke i minst 5 minutter. Det fjerner melsmaken.",
+    "Legg kjøttkakene i sausen, og varm dem i ca. 10 minutter.",
+    "Mens kjøttkakene blir varme: kok eller damp gulrøttene i ca. 8 minutter, og ha i brokkolien de siste 4–5 minuttene.",
+    "Server kjøttkakene i sausen med poteter, gulrøtter og brokkoli."
+  ],
+  "tips": [
+    "Jevningen blir brunere og sausen får mer smak jo lenger du bruner den. Se oppskriften på brun saus for flere tips.",
+    "Gastromat er et smakstilsetningskrydder fra Toro. Ta litt om gangen, siden buljongen og soyasausen også er salte."
+  ]
+}
