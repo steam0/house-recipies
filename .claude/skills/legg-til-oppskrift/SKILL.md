@@ -1,0 +1,91 @@
+---
+name: legg-til-oppskrift
+description: Add a recipe to the house recipe collection from a link (Instagram, TikTok, YouTube, a web page), a video file, a photo of a book page or handwritten note, or pasted text. Trigger when the user posts a recipe link or file, or says "legg til oppskrift", "ny oppskrift", "add this recipe", "lagre denne".
+---
+
+# Add a recipe
+
+Every recipe is one JSON file in `recipes/<id>.json`. `scripts/lib.mjs` validates the format. The text MUST be Norwegian bokmål and MUST be scaled to 4 servings (2 adults, 2 children).
+
+## 1. Collect the source
+
+| Source | What to do |
+|---|---|
+| Instagram, TikTok, YouTube, or a video file | Decide the recipe `id` first (see step 3). Run `scripts/fetch-video.sh <url-or-file> <id>`. Then read `.work/<id>/caption.txt`, `.work/<id>/transcript.txt` (if it exists), and look at the frames in `.work/<id>/frames/`. |
+| Web page | Fetch the page. Prefer the `application/ld+json` Recipe data if the page has it. |
+| Photo of a book page or note | Read the image. Ask the user for the book title if it is not visible. |
+| Pasted text | Use it as given. |
+
+If `yt-dlp` fails on Instagram with a login error, run again with `YTDLP_COOKIES_BROWSER=chrome` (or `safari`). If `yt-dlp` is not installed, tell the user to run `brew install yt-dlp`.
+
+### Video backup
+
+`fetch-video.sh` keeps a 720p copy in `recipes/videos/<id>.mp4` and the post text in `recipes/videos/<id>.txt`. Git LFS stores the `.mp4` file (`.gitattributes` tracks `recipes/videos/*.mp4`). Before you commit, `git lfs ls-files` MUST list the video. These files MUST be committed with the recipe, and the recipe MUST have `"video": "<id>.mp4"`. The app does not show the videos yet, and the build does not publish them. If you do not add the recipe, delete both files. `npm run check` fails on a video that no recipe uses.
+
+### Video analysis
+
+The caption often has the full ingredient list. The transcript and the frames fill the gaps.
+
+1. Read the caption and the transcript first.
+2. Look at the frames in time order. Look for: ingredient packages and labels, amounts shown as on-screen text, pan and oven settings, the order of the steps, and the finished dish.
+3. If an amount is not given anywhere, estimate it from the frames and the dish size. Write `"note": "anslått"` on that ingredient.
+4. Write the steps from what happens in the video, in order. One action per step.
+5. Pick the frame that shows the finished dish best. Extract it in full size as the cover image:
+   `ffmpeg -loglevel error -y -ss <seconds> -i .work/<id>/video.mp4 -frames:v 1 -vf "scale=1080:-2" -q:v 4 recipes/images/<id>.jpg`
+   The frame name gives the seconds: `t0042.jpg` is 42 s.
+
+## 2. Convert
+
+- Translate to Norwegian bokmål. Follow the `klarsprak` skill. Use the imperative in steps: «Stek», «Rør inn», «Server».
+- Scale every amount to 4 servings. If the source does not say how many it serves, estimate from the amounts and say so in your reply.
+- Use metric and Norwegian units: `g`, `kg`, `dl`, `l`, `ml`, `ss`, `ts`, `stk`, `fedd`, `boks`, `pk`, `klype`. Convert cups (1 cup = 2,4 dl), ounces (1 oz = 28 g), pounds (1 lb = 450 g), °F to °C. Use ingredient names a Norwegian shop has: «crème fraîche», «matfløte», «kjøttdeig».
+- Use `"amount": null` for «etter smak» and similar.
+
+## 3. Write `recipes/<id>.json`
+
+`id` is the Norwegian title in lowercase with hyphens, `æ`→`ae`, `ø`→`o`, `å`→`a`. It MUST equal the file name.
+
+```json
+{
+  "id": "kyllinggryte-med-kokos-og-karri",
+  "title": "Kyllinggryte med kokos og karri",
+  "description": "En setning om retten.",
+  "servings": 4,
+  "time": { "total": 30, "active": 15 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "gryte"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/...", "name": "@konto" },
+  "image": "kyllinggryte-med-kokos-og-karri.jpg",
+  "video": "kyllinggryte-med-kokos-og-karri.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 600, "unit": "g", "name": "kyllingfilet", "note": "i biter" },
+    { "amount": 4, "unit": "dl", "name": "kokosmelk" }
+  ],
+  "steps": ["Steg 1.", "Steg 2."],
+  "tips": ["Valgfritt."]
+}
+```
+
+Field rules:
+
+- `time.total`: minutes from start to food on the table, including oven time and resting. `time.active`: minutes of hands-on work. Both are whole numbers.
+- `effort`: `enkel` (few steps, everyday cooking), `middels` (several parts or some technique), `krevende` (long, many parts, or hard technique).
+- `protein`: one or more of `kylling`, `kalkun`, `storfe`, `svin`, `lam`, `vilt`, `fisk`, `skalldyr`, `egg`, `vegetar`, `vegansk`. Kjøttdeig without more detail is `storfe`. Use `vegetar` only when the dish has no meat or fish.
+- `tags`: lowercase Norwegian. Use the existing tags first (`grep -h '"tags"' recipes/*.json`). Typical: meal type (`middag`, `lunsj`, `frokost`, `dessert`, `bakst`, `tilbehør`), occasion (`hverdag`, `helg`, `fredag`), type (`gryte`, `suppe`, `pasta`, `langpanne`, `salat`), and `barnevennlig` when the dish suits children.
+- `source.type`: `notat`, `bok`, `nettside`, `instagram`, `tiktok`, `youtube`, or `annet`. Links need `url`. Books need `name` (title and author).
+- `image`: optional. The file goes in `recipes/images/`. Keep it under 300 kB.
+- `video`: required when the source is a video. The backup file in `recipes/videos/`.
+- `ingredients`: a flat list, or groups when the dish has parts: `[{ "group": "Saus", "items": [ ... ] }, ...]`. Do not mix both in one recipe.
+- `added`: today's date.
+
+## 4. Check
+
+1. Run `npm run check`. Fix every error.
+2. Run `npm run dev` and open `http://localhost:4173/#/<id>` if the user wants to see it.
+3. Delete `.work/<id>/` when the recipe is done. Do not delete `recipes/videos/`.
+
+## 5. Report
+
+Tell the user, in Norwegian: the title, time, effort, protein, and which amounts you estimated. Do not commit, push, or publish until the user asks. See "Publish" in `CLAUDE.md`.

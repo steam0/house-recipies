@@ -1,0 +1,56 @@
+{
+  "id": "kjottkaker-i-brun-saus",
+  "title": "Kjøttkaker i brun saus",
+  "description": "Klassiske kjøttkaker med brun saus, poteter og ertestuing.",
+  "servings": 4,
+  "time": { "total": 60, "active": 40 },
+  "effort": "middels",
+  "protein": ["storfe", "svin"],
+  "tags": ["middag", "husmannskost", "barnevennlig"],
+  "source": { "type": "notat", "name": "Familieoppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kjøttkaker",
+      "items": [
+        { "amount": 600, "unit": "g", "name": "kjøttdeig", "note": "gjerne blanding av storfe og svin" },
+        { "amount": 1, "unit": "ts", "name": "salt" },
+        { "amount": 0.5, "unit": "ts", "name": "pepper" },
+        { "amount": 0.25, "unit": "ts", "name": "muskat" },
+        { "amount": 2, "unit": "ss", "name": "potetmel" },
+        { "amount": 2, "unit": "dl", "name": "melk" },
+        { "amount": 1, "unit": "ss", "name": "smør", "note": "til steking" }
+      ]
+    },
+    {
+      "group": "Brun saus",
+      "items": [
+        { "amount": 3, "unit": "ss", "name": "smør" },
+        { "amount": 4, "unit": "ss", "name": "hvetemel" },
+        { "amount": 6, "unit": "dl", "name": "kjøttkraft" },
+        { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 1, "unit": "kg", "name": "poteter" },
+        { "amount": 400, "unit": "g", "name": "ertestuing" }
+      ]
+    }
+  ],
+  "steps": [
+    "Kok potetene møre i lettsaltet vann, ca. 20 minutter.",
+    "Bland kjøttdeig, salt, pepper og muskat i en bolle. Rør inn potetmelet, og spe med melken litt etter litt til farsen er jevn.",
+    "Form 12 kjøttkaker med våte hender.",
+    "Brun kjøttkakene i smør i en stekepanne på middels varme, ca. 2 minutter på hver side. Legg dem til side.",
+    "Smelt smøret til sausen i en kjele. Rør inn melet, og la det brune under omrøring til det er nøttebrunt, ca. 5 minutter.",
+    "Spe med kraften litt etter litt mens du visper. Kok opp, og smak til med salt og pepper.",
+    "Legg kjøttkakene i sausen, og la dem småkoke under lokk i 10–15 minutter.",
+    "Server med poteter og ertestuing."
+  ],
+  "tips": [
+    "Barna kan forme kjøttkakene. Bruk en spiseskje for å få like store kaker.",
+    "Farsen blir saftigere hvis du lar den hvile 10 minutter i kjøleskapet før du former kakene."
+  ]
+}

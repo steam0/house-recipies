@@ -1,0 +1,3 @@
+Personal project, not tracked in Jira.
+The jira-gated-workflow pre-push hook skips repos that have this file.
+Committed so it applies to every clone and worktree.

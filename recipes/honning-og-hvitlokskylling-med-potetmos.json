@@ -1,0 +1,83 @@
+{
+  "id": "honning-og-hvitlokskylling-med-potetmos",
+  "title": "Honning- og hvitløkskylling med potetmos",
+  "description": "Stekt kyllingfilet med rutemønster i blank honning- og hvitløkssaus. Serveres med kremet potetmos og stekte aspargesbønner.",
+  "servings": 4,
+  "time": { "total": 45, "active": 35 },
+  "effort": "middels",
+  "protein": ["kylling"],
+  "tags": ["middag", "barnevennlig", "potetmos"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/Det6jtjRHdk/", "name": "@marisakapeal" },
+  "image": "honning-og-hvitlokskylling-med-potetmos.jpg",
+  "video": "honning-og-hvitlokskylling-med-potetmos.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kylling",
+      "items": [
+        { "amount": 600, "unit": "g", "name": "kyllingfilet", "note": "ca. 4 fileter" },
+        { "amount": 1, "unit": "ts", "name": "salt" },
+        { "amount": 0.5, "unit": "ts", "name": "pepper" },
+        { "amount": 1, "unit": "ts", "name": "hvitløkspulver" },
+        { "amount": 0.5, "unit": "ts", "name": "løkpulver" },
+        { "amount": 0.5, "unit": "ts", "name": "paprikapulver" },
+        { "amount": 1.5, "unit": "ss", "name": "olivenolje" },
+        { "amount": 1, "unit": "ss", "name": "smør" }
+      ]
+    },
+    {
+      "group": "Honning- og hvitløkssaus",
+      "items": [
+        { "amount": 1.25, "unit": "dl", "name": "honning" },
+        { "amount": 3.5, "unit": "dl", "name": "kyllingkraft" },
+        { "amount": 1, "unit": "ts", "name": "mørk soyasaus" },
+        { "amount": 2, "unit": "ss", "name": "lett soyasaus" },
+        { "amount": 7, "unit": "fedd", "name": "hvitløk", "note": "finrevet eller finhakket" },
+        { "amount": 1, "unit": "ss", "name": "risvineddik", "note": "eller eplecidereddik" },
+        { "amount": 0.5, "unit": "ts", "name": "pepper" },
+        { "amount": null, "name": "chiliflak", "note": "en klype, valgfritt" },
+        { "amount": 1.5, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
+        { "amount": 2, "unit": "ss", "name": "kaldt vann" },
+        { "amount": 2, "unit": "ss", "name": "kaldt smør" },
+        { "amount": null, "name": "frisk persille", "note": "hakket, til pynt" }
+      ]
+    },
+    {
+      "group": "Aspargesbønner",
+      "items": [
+        { "amount": 250, "unit": "g", "name": "aspargesbønner", "note": "rensket" },
+        { "amount": 1, "unit": "ss", "name": "olivenolje" },
+        { "amount": 2, "unit": "ss", "name": "vann" },
+        { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+      ]
+    },
+    {
+      "group": "Potetmos",
+      "items": [
+        { "amount": 1, "unit": "kg", "name": "poteter", "note": "skrelt, gjerne melne" },
+        { "amount": 110, "unit": "g", "name": "usaltet smør", "note": "romtemperert" },
+        { "amount": 1, "unit": "dl", "name": "kremfløte", "note": "romtemperert, mer ved behov" },
+        { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+      ]
+    }
+  ],
+  "steps": [
+    "Del store poteter i to, og kok dem møre i lettsaltet vann, ca. 20 minutter.",
+    "Del kyllingfiletene i to tynne skiver på langs. Skjær et rutemønster på begge sider med en skarp kniv.",
+    "Bland salt, pepper, hvitløkspulver, løkpulver og paprikapulver. Gni krydderet godt inn i kyllingen.",
+    "Varm olivenolje i en stekepanne på middels høy varme. Ha i bønnene og vannet, og stek i 4–5 minutter til bønnene er møre, men fortsatt sprø. Smak til med salt og pepper, og legg dem på et fat.",
+    "Varm olivenolje og smør i samme stekepanne på middels høy varme. Stek kyllingen gyllen og gjennomstekt, 3–4 minutter på hver side. Legg den på en tallerken.",
+    "Fres hvitløken i panna i ca. 30 sekunder.",
+    "Tilsett honning, kyllingkraft, begge soyasausene, eddik, pepper og eventuelt chiliflak. Kok opp.",
+    "Rør maisstivelsen ut i det kalde vannet, og rør blandingen inn i sausen. La sausen småkoke under omrøring i 2–3 minutter, til den er blank og tykk.",
+    "Ta panna av varmen, og rør inn det kalde smøret.",
+    "Legg kyllingen tilbake i panna, og vend den i sausen. Strø over persille.",
+    "Hell av vannet fra potetene. Mos potetene med smør og fløte til moset er kremet. Smak til med salt og pepper.",
+    "Server kyllingen på potetmos med bønnene ved siden av, og hell sausen over."
+  ],
+  "tips": [
+    "Dropp chiliflakene hvis barna ikke liker sterkt.",
+    "Rutemønsteret gjør at sausen setter seg i kyllingen.",
+    "Den originale fremgangsmåten står i en kommentar under videoen. Stegene her er skrevet ut fra videoen og ingredienslista."
+  ]
+}
