@@ -16,6 +16,8 @@ Every recipe is one JSON file in `recipes/<id>.json`. `scripts/lib.mjs` validate
 | Photo of a book page or note | Read the image. Ask the user for the book title if it is not visible. If the photo does not show the finished dish, use the photo of the page or note as the cover image (see below). |
 | Pasted text | Use it as given. |
 
+TikTok photo posts (slideshows, `/photo/<id>` in the URL) have no video, and `fetch-video.sh` fails on them. Replace `/photo/` with `/video/` in the URL, and run `yt-dlp --skip-download --write-info-json -o post <url>`. `post.info.json` then has the post text in `description` and the first photo in `thumbnails`. Save the post text as `recipes/videos/<id>.txt`. The recipe has no `video` field.
+
 If `yt-dlp` fails on Instagram with a login error, run again with `YTDLP_COOKIES_BROWSER=chrome` (or `safari`). If `yt-dlp` is not installed, tell the user to run `brew install yt-dlp`.
 
 ### Video backup
@@ -36,7 +38,10 @@ The caption often has the full ingredient list. The transcript and the frames fi
 
 ## 2. Convert
 
-- The first step MUST prepare the ingredients: chop, slice, dice, and so on, as the ingredient notes say. Later steps can then use the ingredients directly. If a dish has parts made at different times, prepare each part in its own step before it is cooked.
+- The first steps MUST prepare the ingredients: chop, slice, dice, and so on, as the ingredient notes say. Later steps can then use the ingredients directly. Only a step that starts a long task, such as putting water on to boil or heating the oven, may come before. If a dish has parts made at different times, prepare each part in its own step before it is cooked.
+- Order the steps so everything is ready at the same time. Start the task that takes longest first (boiling potatoes, rice, marinating, heating the oven or grill), and do the shorter tasks while it runs. Say so in the step: «Gjør resten klart mens potetene koker», «Mens biffen marinerer: …». Remember the time it takes to bring water to the boil.
+- Known times: boil-in-bag rice takes 16 minutes after the water boils. Use bags as the default rice: `{ "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" }` for 4 servings.
+- Meat and chicken cooked as whole pieces (fillets, steaks, skewers, roasts) MUST rest 5–10 minutes before they are cut or served. Put the rest in the steps, and use the time for something else, for example the sauce. Pour the meat juices from the rest back into the sauce. Small pieces in a wok, a stew or a soup do not need to rest.
 - Translate to Norwegian bokmål. Follow the `klarsprak` skill. Use the imperative in steps: «Stek», «Rør inn», «Server».
 - Scale every amount to 4 servings. If the source does not say how many it serves, estimate from the amounts and say so in your reply.
 - Use metric and Norwegian units: `g`, `kg`, `dl`, `l`, `ml`, `ss`, `ts`, `stk`, `fedd`, `boks`, `pk`, `klype`. Convert cups (1 cup = 2,4 dl), ounces (1 oz = 28 g), pounds (1 lb = 450 g), °F to °C. Use ingredient names a Norwegian shop has: «crème fraîche», «matfløte», «kjøttdeig».

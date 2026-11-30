@@ -1,0 +1,40 @@
+{
+  "id": "grillspyd-med-kylling-og-sitronpepper",
+  "title": "Grillspyd med kylling og sitronpepper",
+  "description": "Kyllinglår marinert i sitron, svart pepper, hvitløk og paprika. Grilles eller stekes i panne.",
+  "servings": 4,
+  "time": { "total": 60, "active": 20 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "grill"],
+  "source": { "type": "tiktok", "url": "https://www.tiktok.com/@greenlicious5/photo/7525969282375634190", "name": "@greenlicious5" },
+  "image": "grillspyd-med-kylling-og-sitronpepper.jpg",
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 700, "unit": "g", "name": "kyllinglårfilet", "note": "uten bein, i biter" },
+    { "amount": 2, "unit": "ss", "name": "olivenolje" },
+    { "amount": 1, "unit": "stk", "name": "sitron", "note": "saft og revet skall" },
+    { "amount": 1, "unit": "ss", "name": "grovkvernet svart pepper" },
+    { "amount": 1, "unit": "ts", "name": "salt" },
+    { "amount": 1, "unit": "ts", "name": "hvitløkspulver" },
+    { "amount": 1, "unit": "ts", "name": "løkpulver" },
+    { "amount": 1, "unit": "ts", "name": "paprikapulver" },
+    { "amount": 1, "unit": "ss", "name": "frisk persille", "note": "hakket, kan droppes" },
+    { "amount": 0.5, "unit": "stk", "name": "sitron", "note": "til servering, anslått" },
+    { "amount": 8, "unit": "stk", "name": "grillspyd", "note": "av tre eller metall, anslått" }
+  ],
+  "steps": [
+    "Bruker du trespyd, legg dem i vann i 30 minutter, så de ikke brenner. Skjær kyllingen i biter. Riv skallet av sitronen, og press saften. Hakk persillen.",
+    "Bland olivenolje, sitronsaft, sitronskall og alle krydderne i en bolle. Vend kyllingbitene i marinaden.",
+    "Mariner kyllingen i kjøleskapet i minst 30 minutter. 2–4 timer gir mest smak. Lag tilbehøret mens kyllingen marinerer.",
+    "Tenn grillen eller varm grillpanna ca. 15 minutter før kyllingen er ferdig marinert. Tre kyllingbitene på spydene.",
+    "Grill eller stek spydene på middels høy varme i 4–5 minutter på hver side, til kyllingen er gjennomstekt og litt brent i kantene.",
+    "La spydene hvile i 5 minutter. Strø over persille, og press sitronsaft over spydene før servering."
+  ],
+  "tips": [
+    "Pitabrød, tzatziki og en salat av tomat, agurk og rødløk passer godt til. Da får du nesten en souvlaki-tallerken.",
+    "Ris med sitron og persille, eller små ovnsbakte poteter med olivenolje og rosmarin, passer også.",
+    "Squash, paprika og rødløk på egne spyd kan grilles samtidig med kyllingen.",
+    "Har du ikke grill, kan du steke spydene i en grillpanne eller vanlig stekepanne."
+  ]
+}

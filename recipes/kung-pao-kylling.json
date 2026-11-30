@@ -1,0 +1,80 @@
+{
+  "id": "kung-pao-kylling",
+  "title": "Kung pao-kylling",
+  "description": "Kinesisk wok med marinert kyllinglår, chili, vårløk, sichuanpepper og peanøtter i en blank saus. Serveres med ris.",
+  "servings": 4,
+  "time": { "total": 35, "active": 25 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "wok", "sterk", "barnevennlig"],
+  "source": { "type": "tiktok", "url": "https://www.tiktok.com/@foodeanie/video/7630863154519543062", "name": "@foodeanie" },
+  "image": "kung-pao-kylling.jpg",
+  "video": "kung-pao-kylling.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Marinert kylling",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "kyllinglårfilet", "note": "i like store biter" },
+        { "amount": 1.5, "unit": "ss", "name": "Shaoxing-vin", "note": "kinesisk risvin, eller tørr sherry" },
+        { "amount": 1, "unit": "ss", "name": "mørk soyasaus", "note": "eller 2 ts soyasaus og ½ ts mørk sirup" },
+        { "amount": 2, "unit": "ts", "name": "maisstivelse", "note": "f.eks. Maizena" },
+        { "amount": 1, "unit": "ts", "name": "natron" },
+        { "amount": null, "name": "salt og pepper" }
+      ]
+    },
+    {
+      "group": "Saus",
+      "items": [
+        { "amount": 2.5, "unit": "dl", "name": "kyllingkraft" },
+        { "amount": 1, "unit": "ss", "name": "soyasaus", "note": "f.eks. Kikkoman" },
+        { "amount": 1, "unit": "ss", "name": "mørk soyasaus", "note": "eller 2 ts soyasaus og ½ ts mørk sirup" },
+        { "amount": 1, "unit": "ss", "name": "Shaoxing-vin", "note": "eller tørr sherry" },
+        { "amount": 1, "unit": "ss", "name": "riseddik" },
+        { "amount": 1, "unit": "ts", "name": "sesamolje" },
+        { "amount": 1, "unit": "ss", "name": "sukker" },
+        { "amount": 2, "unit": "ts", "name": "maisstivelse" }
+      ]
+    },
+    {
+      "group": "Til woken",
+      "items": [
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "finhakket, anslått" },
+        { "amount": 1, "unit": "ss", "name": "frisk ingefær", "note": "finhakket eller revet, anslått" },
+        { "amount": 2, "unit": "stk", "name": "rød chili", "note": "i skiver, eller 1 rød paprika i biter for en mild rett, anslått" },
+        { "amount": 4, "unit": "stk", "name": "vårløk", "note": "anslått" },
+        { "amount": 1, "unit": "stk", "name": "løk", "note": "i biter, anslått" },
+        { "amount": 1, "unit": "ts", "name": "malt sichuanpepper", "note": "eller ½ ts grovkvernet svart pepper" },
+        { "amount": 50, "unit": "g", "name": "usaltede peanøtter", "note": "anslått" },
+        { "amount": 2, "unit": "ss", "name": "nøytral olje", "note": "anslått" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett på en stor kjele med vann til risen.",
+    "Skjær kyllingen i like store biter, og bland den med ingrediensene til marinaden. Da får kyllingen marinere mens du gjør resten klart.",
+    "Finhakk hvitløk og ingefær, skjær chilien i skiver og løken i biter. Del vårløken i den hvite og den grønne delen, og skjær begge i biter.",
+    "Når vannet koker, kok risposene i 16 minutter. Resten av retten tar omtrent like lang tid.",
+    "Rør sammen ingrediensene til sausen i en bolle.",
+    "Varm 1 ss olje i en wok eller stekepanne på middels høy varme. Stek kyllingen gyllen og gjennomstekt, og legg den til side.",
+    "Varm resten av oljen. Fres hvitløk, ingefær og den hvite delen av vårløken i ca. 30 sekunder. Ha i chilien.",
+    "Ha i løken, og stek den til den er litt myk, men fortsatt sprø.",
+    "Rør om i sausen, siden maisstivelsen legger seg på bunnen. Ha kyllingen, sausen, den grønne delen av vårløken og sichuanpepperen i woken. La det småkoke til sausen tykner, 1–2 minutter.",
+    "Strø over peanøtter, og server med ris."
+  ],
+  "tips": [
+    "Mørk soyasaus er tykkere, søtere og mindre salt enn vanlig soyasaus. Lee Kum Kee og Pearl River Bridge finnes i asiatiske matbutikker. Uten mørk soyasaus: bruk 2 ts vanlig soyasaus og ½ ts mørk sirup eller brunt sukker per ss. Retten blir litt lysere, men smaker nesten likt.",
+    "Soppsoyasaus, for eksempel Mrs. Cheng's, kan brukes som mørk soyasaus hvis den er tykk og nesten svart.",
+    "Uten Shaoxing-vin: bruk tørr sherry, sake eller tørr hvitvin i samme mengde. Mirin går også, men ta da litt mindre sukker i sausen. Uten alkohol kan du bruke litt ekstra kyllingkraft.",
+    "Ikke bruk riseddik i stedet for Shaoxing-vin. Riseddik er mye surere.",
+    "Sichuanpepper gir en prikkende følelse i munnen og finnes i asiatiske matbutikker. Uten den kan du bruke litt svart pepper. Retten blir god, men smaker annerledes.",
+    "Barnevennlig variant: bruk 1 rød paprika i biter i stedet for chili. Du får samme farge og litt sødme, men ingen styrke. Sichuanpepperen kan du også droppe eller halvere.",
+    "Knust agurksalat passer godt til: agurk med hvitløk, riseddik, sesamolje, litt sukker og salt."
+  ]
+}
