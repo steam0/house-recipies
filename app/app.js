@@ -157,10 +157,11 @@ function chip(label, pressed, data) {
   return `<button type="button" class="chip" aria-pressed="${pressed}" ${attrs}>${esc(label)}</button>`;
 }
 
-function tagList(r, limit) {
+// On the cards the staple badge is left out, since staples have their own section.
+function tagList(r, limit, { staple = true } = {}) {
   const tags = limit ? (r.tags ?? []).slice(0, limit) : r.tags ?? [];
   return `
-    ${r.staple ? '<span class="tag staple">Fast rett</span>' : ''}
+    ${staple && r.staple ? '<span class="tag staple">Fast rett</span>' : ''}
     ${r.protein.map((p) => `<span class="tag protein">${esc(PROTEINS[p] ?? p)}</span>`).join('')}
     ${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}`;
 }
@@ -208,7 +209,7 @@ function renderList() {
       </div>
     </header>
     <p class="count" id="count"></p>
-    <ul class="cards${shopMode ? ' selecting' : ''}" id="cards"></ul>
+    <div class="card-sections${shopMode ? ' selecting' : ''}" id="cards"></div>
     ${
       shopMode
         ? `<div class="bottom-bar">
@@ -273,27 +274,8 @@ function renderList() {
   renderCards();
 }
 
-function renderCards() {
-  // While picking recipes for the shopping list, chosen recipes stay visible
-  // even when a search or filter would hide them, so they can be unselected.
-  const list = recipes.filter((r) => matches(r) || (shopMode && inShop(r.id)));
-  const hiddenChosen = shopMode ? list.filter((r) => !matches(r)).length : 0;
-  const count = app.querySelector('#count');
-  const cards = app.querySelector('#cards');
-
-  const shown = list.length - hiddenChosen;
-  count.textContent =
-    (shown === 1 ? '1 oppskrift' : `${shown} oppskrifter`) +
-    (hiddenChosen ? ` + ${hiddenChosen} valgt${hiddenChosen === 1 ? '' : 'e'} utenfor filteret` : '');
-
-  if (!list.length) {
-    cards.innerHTML = `<li class="empty">${recipes.length ? 'Ingen oppskrifter passer søket.' : 'Ingen oppskrifter ennå.'}</li>`;
-    return;
-  }
-
-  cards.innerHTML = list
-    .map(
-      (r) => `
+function cardHtml(r) {
+  return `
       <li>
         <a class="card${inShop(r.id) ? ' selected' : ''}" href="#/${encodeURIComponent(r.id)}" data-id="${esc(r.id)}"
           ${shopMode ? `role="checkbox" aria-checked="${inShop(r.id)}"` : ''}>
@@ -309,12 +291,50 @@ function renderCards() {
               <span>${formatMinutes(r.time.total)}</span>
               <span>${effortDots(r.effort)} ${esc(EFFORTS[r.effort]?.label)}</span>
             </div>
-            <div class="tags">${tagList(r, 3)}</div>
+            <div class="tags">${tagList(r, 3, { staple: false })}</div>
           </div>
         </a>
-      </li>`,
-    )
-    .join('');
+      </li>`;
+}
+
+function renderCards() {
+  // While picking recipes for the shopping list, chosen recipes stay visible
+  // even when a search or filter would hide them, so they can be unselected.
+  const list = recipes.filter((r) => matches(r) || (shopMode && inShop(r.id)));
+  const hiddenChosen = shopMode ? list.filter((r) => !matches(r)).length : 0;
+  const count = app.querySelector('#count');
+  const cards = app.querySelector('#cards');
+
+  const shown = list.length - hiddenChosen;
+  count.textContent =
+    (shown === 1 ? '1 oppskrift' : `${shown} oppskrifter`) +
+    (hiddenChosen ? ` + ${hiddenChosen} valgt${hiddenChosen === 1 ? '' : 'e'} utenfor filteret` : '');
+
+  if (!list.length) {
+    cards.innerHTML = `<p class="empty">${recipes.length ? 'Ingen oppskrifter passer søket.' : 'Ingen oppskrifter ennå.'}</p>`;
+    return;
+  }
+
+  const ul = (items) => `<ul class="cards">${items.map(cardHtml).join('')}</ul>`;
+  const staples = list.filter((r) => r.staple);
+  const rest = list.filter((r) => !r.staple);
+
+  // With only one group there is nothing to separate, so no headings.
+  if (!staples.length || !rest.length) {
+    cards.innerHTML = `<section class="card-section${staples.length ? ' staples' : ''}">${ul(list)}</section>`;
+    return;
+  }
+
+  const restTitle = filters.course === 'tilbehør' ? 'Annet tilbehør' : 'Andre retter';
+  cards.innerHTML = `
+    <section class="card-section staples" aria-labelledby="sec-staples">
+      <h2 class="section-title" id="sec-staples">Faste retter <span>${staples.length}</span></h2>
+      ${ul(staples)}
+    </section>
+    <section class="card-section" aria-labelledby="sec-rest">
+      <h2 class="section-title" id="sec-rest">${restTitle} <span>${rest.length}</span></h2>
+      ${ul(rest)}
+    </section>`;
 }
 
 // ---------- Detail view ----------
@@ -585,6 +605,16 @@ function remindersText(items, checked) {
     .join('\n');
 }
 
+// The iOS shortcut the "Påminnelser" button starts. It splits the text into
+// lines and adds one reminder per line. The user creates it once, see the
+// instructions in renderShop().
+const REMINDERS_SHORTCUT = 'Handleliste til Påminnelser';
+
+function remindersShortcutUrl(text) {
+  const q = new URLSearchParams({ name: REMINDERS_SHORTCUT, input: 'text', text });
+  return `shortcuts://run-shortcut?${q.toString().replace(/\+/g, '%20')}`;
+}
+
 async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text);
@@ -630,17 +660,19 @@ function renderShop() {
   app.innerHTML = `
     <nav class="bar narrow">
       <a class="icon-btn" href="#/" aria-label="Tilbake til alle oppskrifter">‹ Oppskrifter</a>
-      ${
-        chosen.length
-          ? `<div class="bar-actions">
-               <button type="button" class="icon-btn" id="copy">Kopier</button>
-               <button type="button" class="icon-btn" id="share">Del</button>
-             </div>`
-          : ''
-      }
+
     </nav>
     <article class="detail narrow">
       <h1>Handleliste</h1>
+      ${
+        chosen.length
+          ? `<div class="shop-actions">
+               <button type="button" class="btn primary" id="reminders">Til Påminnelser</button>
+               <button type="button" class="btn" id="copy">Kopier</button>
+               <button type="button" class="btn" id="share">Del</button>
+             </div>`
+          : ''
+      }
       <p class="status" id="share-status" role="status"></p>
       ${
         chosen.length
@@ -681,6 +713,18 @@ function renderShop() {
                </details>`
             : ''
         }
+
+        <details class="basics help">
+          <summary>Slik får du handlelisten inn i Påminnelser</summary>
+          <p>Knappen «Påminnelser» starter en snarvei som legger hver vare inn som en egen påminnelse. Snarveien lager du én gang i Snarveier-appen på iPhone:</p>
+          <ol>
+            <li>Åpne Snarveier, trykk +, og gi snarveien navnet <b>${esc(REMINDERS_SHORTCUT)}</b>. Navnet må være helt likt.</li>
+            <li>Legg til handlingen <b>Del opp tekst</b> (Split Text). Den skal dele <i>Snarveiinndata</i> ved <i>Ny linje</i>.</li>
+            <li>Legg til <b>Gjenta med hvert element</b> (Repeat with Each) for den delte teksten.</li>
+            <li>Inne i gjentakelsen: legg til <b>Legg til ny påminnelse</b> (Add New Reminder). Bruk <i>Gjentakelseselement</i> som tittel, og velg listen du handler fra.</li>
+          </ol>
+          <p>Navnene på handlingene kan være litt annerledes på din telefon. Uten snarveien kan du bruke «Kopier» og lime inn i en liste i Påminnelser.</p>
+        </details>
 
         <button type="button" class="btn wide danger" id="clear">Tøm handlelisten</button>
         `
@@ -732,6 +776,17 @@ function renderShop() {
     shop = { recipes: {}, checked: [] };
     saveShop();
     renderShop();
+  });
+
+  app.querySelector('#reminders')?.addEventListener('click', () => {
+    const status = app.querySelector('#share-status');
+    const text = remindersText(items, checked);
+    if (!text) {
+      status.textContent = 'Alt er krysset av. Det er ingenting å sende.';
+      return;
+    }
+    status.textContent = `Sender ${text.split('\n').length} varer til snarveien «${REMINDERS_SHORTCUT}». Skjer det ingenting, se «Slik får du handlelisten inn i Påminnelser» nederst.`;
+    location.href = remindersShortcutUrl(text);
   });
 
   app.querySelector('#copy')?.addEventListener('click', async () => {

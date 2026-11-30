@@ -133,6 +133,7 @@ export async function loadRecipes() {
     if (!used.has(v)) errors.push(`recipes/videos/${v}: no recipe has "video": "${v}". Add the field or delete the file.`);
   }
 
-  recipes.sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '') || a.title.localeCompare(b.title, 'nb'));
+  // Staples first, then everything else. Each group A–Z.
+  recipes.sort((a, b) => Number(!!b.staple) - Number(!!a.staple) || a.title.localeCompare(b.title, 'nb'));
   return { recipes, errors };
 }

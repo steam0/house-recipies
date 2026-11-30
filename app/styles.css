@@ -450,7 +450,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 .card.selected .check { background: var(--accent); }
 
-.cards.selecting { padding-bottom: 88px; }
+.card-sections.selecting { padding-bottom: 88px; }
 
 .bottom-bar {
   position: fixed;
@@ -685,3 +685,51 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   background: var(--accent-soft);
   font-size: 15px;
 }
+
+/* ---------- Sections: Faste retter / Andre retter ---------- */
+
+.card-section { margin-bottom: 24px; }
+.section-title {
+  margin: 0 16px 12px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.section-title span {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Staples sit in a subtle grey panel so they stand apart from the rest. */
+.card-section.staples {
+  margin: 0 8px 24px;
+  /* 8px margin + 7px padding + 1px border = the 16px the other cards are indented. */
+  padding: 14px 7px 16px;
+  border-radius: 20px;
+  /* A neutral tint of the text colour: a little darker than the page in light
+     mode and a little lighter in dark mode. */
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  border: 1px solid var(--line);
+}
+.card-section.staples .section-title { margin: 0 8px 12px; }
+.card-section.staples .cards { padding: 0; }
+
+@media (min-width: 900px) {
+  .section-title { margin-left: 0; margin-right: 0; font-size: 24px; }
+  /* The panel extends into the page margin, so the cards inside get the same
+     width as the cards below and the grid keeps the same number of columns. */
+  .card-section.staples { margin: 0 -20px 32px; padding: 20px 19px 24px; }
+  .card-section.staples .section-title { margin: 0 0 16px; }
+}
+
+.help { font-size: 15px; }
+.help ol { padding-left: 20px; margin: 8px 0; }
+.help li { margin: 6px 0; }
+.help p { margin: 8px 0; color: var(--muted); }
+.shop-actions {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.shop-actions .btn { min-height: 42px; padding: 0 14px; font-size: 15px; }
+.shop-actions .btn.primary { flex: 1; }
