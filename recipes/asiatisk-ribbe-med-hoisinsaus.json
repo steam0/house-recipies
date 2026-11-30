@@ -1,0 +1,66 @@
+{
+  "id": "asiatisk-ribbe-med-hoisinsaus",
+  "title": "Asiatisk ribbe med hoisinsaus",
+  "description": "Ribbe krydret med five spice og hvit pepper, dampet og stekt til svoren er sprø. Serveres med hoisinsaus med sitrongress, ingefær og fiskesaus.",
+  "servings": 4,
+  "time": { "total": 330, "active": 30 },
+  "effort": "middels",
+  "protein": ["svin"],
+  "tags": ["middag", "ovn", "helg", "jul"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DffjEU2oKQX/", "name": "@waruneebolstad" },
+  "image": "asiatisk-ribbe-med-hoisinsaus.jpg",
+  "video": "asiatisk-ribbe-med-hoisinsaus.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Ribbe",
+      "items": [
+        { "amount": 1.5, "unit": "kg", "name": "tynnribbe" },
+        { "amount": 2, "unit": "ts", "name": "salt" },
+        { "amount": 0.5, "unit": "ts", "name": "hvit pepper" },
+        { "amount": 1, "unit": "ts", "name": "five spice" },
+        { "amount": 0.5, "unit": "ts", "name": "hvitløkspulver" },
+        { "amount": 1, "unit": "stk", "name": "ingefær", "note": "bit på ca. 3 cm, i skiver" },
+        { "amount": 1, "unit": "stk", "name": "løk", "note": "delt i fire" },
+        { "amount": 5, "unit": "fedd", "name": "hvitløk", "note": "hele" },
+        { "amount": 1, "unit": "stk", "name": "gulrot", "note": "i skiver" },
+        { "amount": 2, "unit": "dl", "name": "vann" }
+      ]
+    },
+    {
+      "group": "Hoisinsaus med sitrongress",
+      "items": [
+        { "amount": 1, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+        { "amount": 2, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 1, "unit": "stk", "name": "sitrongress", "note": "den nederste delen, finhakket" },
+        { "amount": 0.5, "unit": "dl", "name": "lys soyasaus" },
+        { "amount": 1, "unit": "dl", "name": "brunt sukker" },
+        { "amount": 0.5, "unit": "dl", "name": "hoisinsaus" },
+        { "amount": 1, "unit": "ss", "name": "riseddik" },
+        { "amount": 2, "unit": "ts", "name": "fiskesaus" },
+        { "amount": 2, "unit": "ts", "name": "sesamolje" },
+        { "amount": 1, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena, rørt ut i 1 dl kaldt vann" },
+        { "amount": 2, "unit": "ss", "name": "ribbesjy", "note": "fra formen" }
+      ]
+    }
+  ],
+  "steps": [
+    "Bland salt, hvit pepper, five spice og hvitløkspulver. Gni krydderet godt inn i ribba, også ned i snittene i svoren. La ribba marinere i kjøleskapet i minst 3 timer, gjerne over natta. Over natta må den pakkes godt inn i folie.",
+    "Sett ovnen på 230 °C over- og undervarme.",
+    "Legg en asjett opp ned i en ildfast form, så ribba blir høyest på midten og fettet renner av. Legg ingefær, løk, hvitløk og gulrot rundt asjetten.",
+    "Legg ribba i formen med svoren opp. Ribba bør ligge like høyt på begge sider. Bruk sammenkrøllet folie under hvis det trengs. Hell vannet i formen.",
+    "Dekk formen helt tett med folie, og damp ribba i ovnen i 45–60 minutter, til svoren spriker.",
+    "Ta av folien, skru ned til 200 °C over- og undervarme, og stek videre i 1–1 ½ time. Er svoren ikke sprø etter 1 time og 15 minutter, skru opp til 230–250 °C over- og undervarme, og følg med.",
+    "Gjør klar til sausen mens ribba står i ovnen: finhakk hvitløk og sitrongress, og riv ingefæren. Rør maisstivelsen ut i det kalde vannet. Lag også tilbehøret nå.",
+    "Ta ut ribba, og la den hvile i 20 minutter før du skjærer den. Lag sausen mens den hviler.",
+    "Sausen: kok opp hvitløk, ingefær, sitrongress, soyasaus, brunt sukker, hoisinsaus, riseddik, fiskesaus, sesamolje og ribbesjy i en kjele. Rør inn maisstivelsen, og la sausen småkoke til den tykner.",
+    "Skjær ribba i biter, og server med sausen."
+  ],
+  "tips": [
+    "Blir ikke svoren sprø, bruk grillfunksjonen eller varmluft til slutt. Dekk til biter som allerede er sprø med folie, så de ikke brenner.",
+    "Server i tortillalefser, kinesiske pannekaker eller med ris. Avokado, vårløk, agurk, chili og syltet rødkål passer godt til.",
+    "En asiatisk pico de gallo passer også: granateple, rødløk, koriander og lime.",
+    "Originaloppskriften er til 6–9 porsjoner med 2 ½ kg ribbe. Her er den skalert ned til 4.",
+    "Five spice, hoisinsaus og fiskesaus finnes i de fleste store dagligvarebutikker."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "gresk-sitronkylling-med-poteter",
+  "title": "Gresk sitronkylling med poteter",
+  "description": "Kyllinglår og poteter i én form, bakt i en saus av sitron, hvitløk, olivenolje og kraft. Potetene suger opp sausen, og kyllingskinnet blir sprøtt.",
+  "servings": 4,
+  "time": { "total": 85, "active": 20 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "ovn", "helg", "barnevennlig"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DgE7nX2S2rW/", "name": "@whatkelscooks" },
+  "image": "gresk-sitronkylling-med-poteter.jpg",
+  "video": "gresk-sitronkylling-med-poteter.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kylling og poteter",
+      "items": [
+        { "amount": 900, "unit": "g", "name": "kyllinglår med bein og skinn", "note": "ca. 6 overlår" },
+        { "amount": 1, "unit": "kg", "name": "poteter", "note": "skrelt, i store båter" },
+        { "amount": 1, "unit": "stk", "name": "stor løk", "note": "i skiver" },
+        { "amount": 2, "unit": "ss", "name": "olivenolje", "note": "anslått" },
+        { "amount": 2, "unit": "ts", "name": "tørket oregano", "note": "anslått" },
+        { "amount": null, "name": "salt og pepper" },
+        { "amount": null, "name": "frisk persille", "note": "hakket, til servering" }
+      ]
+    },
+    {
+      "group": "Sitronsaus",
+      "items": [
+        { "amount": 1, "unit": "dl", "name": "olivenolje", "note": "gjerne extra virgin" },
+        { "amount": 2, "unit": "stk", "name": "sitron", "note": "revet skall og saft" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "store" },
+        { "amount": 5, "unit": "dl", "name": "kyllingkraft" },
+        { "amount": 1, "unit": "ss", "name": "honning", "note": "anslått" },
+        { "amount": 1, "unit": "ts", "name": "dijonsennep" },
+        { "amount": null, "name": "salt og pepper" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett ovnen på 180 °C varmluft (200 °C over- og undervarme).",
+    "Skrell potetene, og del dem i store båter. Skjær løken i skiver. Riv skallet av sitronene, og press saften. Legg litt av sitronskallet til side til kyllingen. Hakk persillen.",
+    "Kjør olivenolje, sitronskall, sitronsaft, hvitløk, sennep, honning, kraft, salt og pepper i en blender til sausen er jevn og kremet.",
+    "Fres løken myk i litt olivenolje i en ovnsfast gryte eller stekepanne. Har du ikke det, kan du freste løken i en vanlig panne og flytte den over i en ildfast form.",
+    "Ha i potetene, og hell over ca. to tredjedeler av sitronsausen. Krydre med salt og oregano, og bland godt.",
+    "Legg kyllinglårene oppå med skinnsiden opp. Drypp over litt olivenolje, og krydre med salt og resten av sitronskallet.",
+    "Stek uten lokk i ca. 1 time, til kyllingen er gyllen og sprø og potetene er møre. Lag gjerne en salat mens formen står i ovnen.",
+    "La retten hvile i 5–10 minutter. Hell over resten av sitronsausen, og strø over persille."
+  ],
+  "tips": [
+    "Kyllinglår med bein og skinn gir mest smak. Med lårfilet uten bein holder det med ca. 40 minutter i ovnen.",
+    "Bruk den formen eller gryta du har som er stor nok til at potetene ligger i ett lag.",
+    "Gresk salat eller tzatziki passer godt til."
+  ]
+}

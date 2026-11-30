@@ -1,0 +1,89 @@
+{
+  "id": "fish-and-chips-med-dillsaus",
+  "title": "Fish and chips med kald dillsaus",
+  "description": "Frityrstekt torsk i en ekstra sprø røre, servert med pommes frites og kald dillsaus med sylteagurk. Pensle gjerne fisken med krydret Nashville-olje.",
+  "servings": 4,
+  "time": { "total": 60, "active": 45 },
+  "effort": "krevende",
+  "protein": ["fisk"],
+  "tags": ["middag", "helg", "fredag", "frityr", "barnevennlig"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/Dc5UozVtErx/", "name": "@ponnesmat" },
+  "image": "fish-and-chips-med-dillsaus.jpg",
+  "video": "fish-and-chips-med-dillsaus.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kald dillsaus",
+      "items": [
+        { "amount": 3, "unit": "dl", "name": "crème fraîche" },
+        { "amount": 20, "unit": "g", "name": "frisk dill", "note": "ca. 1 pakke, finhakket" },
+        { "amount": 12, "unit": "stk", "name": "sylteagurkskiver", "note": "10–15 skiver, finhakket" },
+        { "amount": 1, "unit": "ss", "name": "sitronsaft" },
+        { "amount": 0.5, "unit": "ts", "name": "salt" },
+        { "amount": 0.5, "unit": "ts", "name": "svart pepper" }
+      ]
+    },
+    {
+      "group": "Røre",
+      "items": [
+        { "amount": 200, "unit": "g", "name": "hvetemel" },
+        { "amount": 100, "unit": "g", "name": "potetmel" },
+        { "amount": 100, "unit": "g", "name": "rismel" },
+        { "amount": 1, "unit": "ts", "name": "bakepulver", "note": "4 g" },
+        { "amount": 1, "unit": "ss", "name": "honning" },
+        { "amount": 4, "unit": "dl", "name": "iskaldt kullsyreholdig vann", "note": "f.eks. Farris" },
+        { "amount": 1, "unit": "dl", "name": "iskald vodka", "note": "eller mer kullsyreholdig vann" }
+      ]
+    },
+    {
+      "group": "Fisk",
+      "items": [
+        { "amount": 700, "unit": "g", "name": "torskefilet", "note": "uten skinn og bein" },
+        { "amount": 1, "unit": "ts", "name": "salt", "note": "pluss litt til etter steking" },
+        { "amount": null, "name": "svart pepper" },
+        { "amount": 1, "unit": "dl", "name": "hvetemel", "note": "til å vende fisken i, anslått" },
+        { "amount": 1.5, "unit": "l", "name": "nøytral olje", "note": "til frityr, anslått" }
+      ]
+    },
+    {
+      "group": "Nashville-olje (valgfritt)",
+      "items": [
+        { "amount": 1, "unit": "ts", "name": "røkt paprikapulver" },
+        { "amount": 1, "unit": "ts", "name": "løkpulver" },
+        { "amount": 1, "unit": "ts", "name": "hvitløkspulver" },
+        { "amount": 1, "unit": "ts", "name": "svart pepper" },
+        { "amount": 1, "unit": "ts", "name": "kajennepepper", "note": "1–3 ts etter hvor sterkt du vil ha det" },
+        { "amount": 1, "unit": "ss", "name": "brunt sukker", "note": "½ ss gir mindre søtt" },
+        { "amount": 1.5, "unit": "dl", "name": "varm frityrolje", "note": "fra kjelen" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 600, "unit": "g", "name": "ovnspommes frites", "note": "gjerne tynne, anslått" },
+        { "amount": 1, "unit": "stk", "name": "sitron", "note": "i båter" }
+      ]
+    }
+  ],
+  "steps": [
+    "Lag dillsausen først, så den rekker å bli kald. Finhakk dillen og sylteagurken. Bland dem med crème fraîche, sitronsaft, salt og pepper, og smak til. Sett sausen i kjøleskapet i minst 15 minutter.",
+    "Sett vodkaen og det kullsyreholdige vannet i fryseren. Varm frityroljen til 180 °C i en vid kjele med tykk bunn. Det tar ca. 15 minutter. Sett ovnen på 220 °C varmluft til pommes frites, eller slik pakken anbefaler. Bruker du airfryer, følg pakken.",
+    "Tørk fisken godt med tørkepapir, og del den i 4 stykker. Krydre med salt og pepper. Bland krydderne og sukkeret til Nashville-oljen i en liten varmebestandig bolle.",
+    "Sett pommes frites i ovnen eller airfryeren etter anvisningen på pakken, så de blir ferdige samtidig med fisken.",
+    "Lag røren rett før du skal steke. Bland hvetemel, potetmel, rismel og bakepulver i en stor bolle. Visp inn honning, iskaldt vann og vodka. Ikke visp for lenge. Små klumper er greit.",
+    "Vend fisken i hvetemel, så den er dekket på alle sider. Dypp den i røren, og la det som er til overs, renne av.",
+    "Senk fisken forsiktig ned i oljen, og hold den slik at toppen ligger i oljen i ca. 10 sekunder før du slipper. Drypp litt ekstra røre over fisken med en skje, det gir ekstra sprø skorpe. Stek 2 stykker om gangen i 5–7 minutter, til skorpen er dyp gyllen.",
+    "Legg fisken på en rist, og strø over litt salt med en gang.",
+    "Nashville-olje: hell 1,5 dl av den varme frityroljen over krydderblandingen, og rør til sukkeret har løst seg. Pensle oljen over fisken mens den fortsatt er varm.",
+    "Server fisken med pommes frites, dillsaus og sitronbåter."
+  ],
+  "tips": [
+    "Barnevennlig variant: pensle Nashville-oljen bare på de voksnes fisk, eller dropp den. Fisken med dillsaus og sitron er god uten.",
+    "Vodkaen gjør skorpen sprøere, og det meste av alkoholen fordamper i frityren. Du kan bytte den med mer kullsyreholdig vann.",
+    "Rismel finnes i asiatiske matbutikker og noen store dagligvarebutikker. Uten rismel kan du bruke mer potetmel.",
+    "Bruk et steketermometer for oljen. Fisken er ferdig når den er minst 55 °C inni.",
+    "Gå aldri fra varm frityrolje, og ha et lokk klart. Hell aldri vann på brennende olje.",
+    "Stek ikke fisk og pommes frites i samme olje, da blir den ene delen kald.",
+    "Originaloppskriften er til 2 porsjoner med 400 g torsk. Mengden røre holder til 700 g fisk."
+  ]
+}

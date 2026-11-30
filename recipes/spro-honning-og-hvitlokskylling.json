@@ -1,0 +1,62 @@
+{
+  "id": "spro-honning-og-hvitlokskylling",
+  "title": "Sprø honning- og hvitløkskylling",
+  "description": "Kyllinglår med skinn, vendt i maisstivelse og stekt sprø i panne, glasert med smør, hvitløk og honning. Serveres med ris.",
+  "servings": 4,
+  "time": { "total": 50, "active": 30 },
+  "effort": "middels",
+  "protein": ["kylling"],
+  "tags": ["middag", "barnevennlig"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DgWdCr7RLRw/", "name": "@thecrystalcookbook" },
+  "image": "spro-honning-og-hvitlokskylling.jpg",
+  "video": "spro-honning-og-hvitlokskylling.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kylling",
+      "items": [
+        { "amount": 750, "unit": "g", "name": "kyllinglårfilet med skinn", "note": "ca. 6 stk" },
+        { "amount": 2, "unit": "ss", "name": "soyasaus" },
+        { "amount": 1.5, "unit": "ss", "name": "østerssaus" },
+        { "amount": 1.5, "unit": "ts", "name": "hvitløkspulver" },
+        { "amount": 0.5, "unit": "ts", "name": "salt" },
+        { "amount": null, "name": "pepper", "note": "etter smak" },
+        { "amount": 1, "unit": "dl", "name": "maisstivelse", "note": "f.eks. Maizena, til å vende kyllingen i" },
+        { "amount": 1, "unit": "dl", "name": "nøytral olje", "note": "til steking" }
+      ]
+    },
+    {
+      "group": "Glasur",
+      "items": [
+        { "amount": 3, "unit": "ss", "name": "smør" },
+        { "amount": 1.5, "unit": "stk", "name": "hel hvitløk", "note": "hele hoder, finhakket" },
+        { "amount": 1.5, "unit": "ss", "name": "soyasaus" },
+        { "amount": 1.5, "unit": "ss", "name": "honning" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" },
+        { "amount": null, "name": "tørket persille", "note": "valgfritt" }
+      ]
+    }
+  ],
+  "steps": [
+    "Ta ut beina hvis lårene har bein, og behold skinnet. Tørk kyllingen godt med tørkepapir. Skjær noen snitt i kjøttsiden, og bank lårene flate med baksiden av en kniv. Finhakk hvitløken til glasuren.",
+    "Bland soyasaus, østerssaus, hvitløkspulver, salt og pepper i en bolle. Vend kyllingen i marinaden, og la den stå i minst 15 minutter.",
+    "Mens kyllingen marinerer: sett på en kjele med vann til risen, og ha maisstivelsen i en dyp tallerken.",
+    "Vend lårene i maisstivelse, og rist av det som er til overs.",
+    "Varm oljen i en stor stekepanne på middels lav varme. Legg kyllingen i panna med skinnsiden ned. Stek i 4–5 minutter på hver side, til den er gyllen, sprø og gjennomstekt. Stek i to omganger hvis panna blir full. Start risen, 16 minutter, når den første omgangen går i panna.",
+    "Legg kyllingen på en rist, og la den hvile i 5 minutter mens du lager glasuren. Risten holder skinnet sprøtt.",
+    "Hell av oljen. Smelt smøret i panna på lav varme, og fres hvitløken til den dufter, ca. 1 minutt. Rør inn honning og soyasaus, og la glasuren småkoke til den tykner litt.",
+    "Legg kyllingen tilbake i panna, og vend den i glasuren på begge sider.",
+    "Skjær kyllingen i skiver, strø over persille, og server med ris."
+  ],
+  "tips": [
+    "Lårfilet med skinn er vanskelig å finne i norske butikker. Kjøp hele kyllinglår, og ta ut beinet selv. Du kan også bruke lårfilet uten skinn. Da blir kyllingen mindre sprø, men fortsatt god.",
+    "Ja, det skal være hele hvitløkshoder i glasuren. Hvitløken blir mild når den freses i smør.",
+    "Kyllingen er gjennomstekt når den er 74 °C inni.",
+    "Rester blir sprø igjen hvis du varmer dem i stekepanne."
+  ]
+}

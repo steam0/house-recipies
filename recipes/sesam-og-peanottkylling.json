@@ -1,0 +1,69 @@
+{
+  "id": "sesam-og-peanottkylling",
+  "title": "Sesam- og peanøttkylling",
+  "description": "Marinert kyllinglår i en blank saus med peanøttsmør, soyasaus og chili crisp. Serveres på ris med agurk, vårløk og lime.",
+  "servings": 4,
+  "time": { "total": 30, "active": 20 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "barnevennlig"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/De2Cg_0ilUy/", "name": "@zachs.foods" },
+  "image": "sesam-og-peanottkylling.jpg",
+  "video": "sesam-og-peanottkylling.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Marinert kylling",
+      "items": [
+        { "amount": 700, "unit": "g", "name": "kyllinglårfilet", "note": "ca. 6 stk, i terninger" },
+        { "amount": 3, "unit": "ss", "name": "soyasaus", "note": "gjerne lett" },
+        { "amount": 1.5, "unit": "ts", "name": "løkpulver" },
+        { "amount": 0.5, "unit": "ts", "name": "chiliflak", "note": "valgfritt" },
+        { "amount": 0.5, "unit": "ts", "name": "svart pepper" },
+        { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "revet" },
+        { "amount": 1, "unit": "ts", "name": "natron" },
+        { "amount": 1.5, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "til steking, anslått" }
+      ]
+    },
+    {
+      "group": "Saus",
+      "items": [
+        { "amount": 3, "unit": "ss", "name": "soyasaus", "note": "gjerne lett" },
+        { "amount": 1.5, "unit": "ss", "name": "chili crisp", "note": "f.eks. Lao Gan Ma, eller chiliolje, valgfritt" },
+        { "amount": 1, "unit": "ss", "name": "riseddik", "note": "eller eplecidereddik" },
+        { "amount": 1.5, "unit": "ss", "name": "brunt sukker" },
+        { "amount": 1.5, "unit": "ts", "name": "sesamolje" },
+        { "amount": 3, "unit": "ss", "name": "peanøttsmør" },
+        { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "revet" },
+        { "amount": 3, "unit": "ss", "name": "usaltet smør" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" },
+        { "amount": 0.5, "unit": "stk", "name": "agurk", "note": "i staver, anslått" },
+        { "amount": 3, "unit": "stk", "name": "vårløk", "note": "i ringer, anslått" },
+        { "amount": 1, "unit": "stk", "name": "lime", "note": "i båter, anslått" },
+        { "amount": null, "name": "sesamfrø" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett på en stor kjele med vann til risen.",
+    "Skjær kyllingen i terninger, og riv all hvitløken. Bland kyllingen med soyasaus, løkpulver, chiliflak, pepper, halvparten av hvitløken, natron og maisstivelse.",
+    "Skjær agurken i staver, vårløken i ringer og limen i båter. Rør sammen ingrediensene til sausen, unntatt smøret.",
+    "Når vannet koker, kok risposene i 16 minutter.",
+    "Varm oljen i en stor stekepanne på middels høy varme. Stek kyllingen gyllen og gjennomstekt, ca. 8 minutter. Stek i to omganger hvis panna blir full. Legg kyllingen til side.",
+    "Smelt smøret i panna på middels varme. Hell i sausen, og la den småkoke under omrøring til den er blank, 1–2 minutter.",
+    "Ha kyllingen tilbake i panna, og vend den i sausen.",
+    "Server kyllingen på ris med agurk, vårløk, sesamfrø og limebåter."
+  ],
+  "tips": [
+    "Barnevennlig variant: dropp chiliflakene og chili crisp. Sett chili crisp på bordet til de voksne.",
+    "Chili crisp er chiliolje med sprø biter av chili, løk og hvitløk. Lao Gan Ma finnes i asiatiske matbutikker og noen store dagligvarebutikker. Vanlig chiliolje går også.",
+    "Lett soyasaus betyr soyasaus med mindre salt. Bruker du vanlig soyasaus, ta litt mindre.",
+    "Peanøttsmøret blander seg lettere hvis du rører det ut med litt av soyasausen først."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "honning-og-balsamicoglaserte-gulrotter",
+  "title": "Honning- og balsamicoglaserte gulrøtter",
+  "description": "Ovnsbakte gulrøtter med hvitløk og timian, glasert med honning og balsamico og toppet med chèvre.",
+  "servings": 4,
+  "time": { "total": 35, "active": 10 },
+  "effort": "enkel",
+  "protein": ["vegetar"],
+  "tags": ["tilbehør", "ovn", "grønnsaker"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DdJyVG3zDMN/", "name": "@kalefornia_kravings" },
+  "image": "honning-og-balsamicoglaserte-gulrotter.jpg",
+  "video": "honning-og-balsamicoglaserte-gulrotter.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 450, "unit": "g", "name": "gulrøtter", "note": "skrelt" },
+    { "amount": 1, "unit": "ss", "name": "olivenolje" },
+    { "amount": 2, "unit": "ss", "name": "balsamicoeddik", "note": "ikke balsamicokrem" },
+    { "amount": 2, "unit": "ss", "name": "honning" },
+    { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+    { "amount": 1, "unit": "ts", "name": "tørket timian" },
+    { "amount": 0.25, "unit": "ts", "name": "salt" },
+    { "amount": null, "name": "pepper", "note": "etter smak" },
+    { "amount": 60, "unit": "g", "name": "chèvre", "note": "smuldret, eller feta, valgfritt" }
+  ],
+  "steps": [
+    "Sett ovnen på 220 °C over- og undervarme (200 °C varmluft), og legg bakepapir på et stekebrett.",
+    "Skjær endene av gulrøttene. Skjær dem på skrå i biter på ca. 4 cm, og del tykke biter på langs. Finhakk hvitløken.",
+    "Visp sammen 1 ss balsamico, 1 ss honning og oljen i en stor bolle. Ha i gulrøtter, hvitløk, timian, salt og pepper, og bland godt.",
+    "Løft gulrøttene over på stekebrettet med en hullsleiv, og la væsken bli igjen i bollen. Fordel dem i ett lag.",
+    "Stek i 20–25 minutter til gulrøttene er møre. Pensle dem med væsken fra bollen de siste 5–10 minuttene.",
+    "Bland resten av balsamicoen og honningen, og drypp det over gulrøttene. Smak til med salt og pepper, og strø over chèvre."
+  ],
+  "tips": [
+    "Bruk balsamicoeddik, ikke balsamicokrem. Kremen er allerede søtet, og da blir gulrøttene for søte.",
+    "Væsken skal ikke på brettet før til slutt, ellers brenner den seg.",
+    "Store gulrøtter kan trenge 25–30 minutter. Sjekk dem etter 15 minutter.",
+    "Passer til kylling, svin og lam."
+  ]
+}

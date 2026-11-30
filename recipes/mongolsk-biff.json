@@ -1,0 +1,77 @@
+{
+  "id": "mongolsk-biff",
+  "title": "Mongolsk biff",
+  "description": "Marinert biff i tynne skiver, wokket med løk, vårløk, hvitløk og ingefær i en salt og søt saus. Serveres med ris.",
+  "servings": 4,
+  "time": { "total": 40, "active": 25 },
+  "effort": "enkel",
+  "protein": ["storfe"],
+  "tags": ["middag", "hverdag", "wok", "barnevennlig"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DdcmsXUTnwT/", "name": "@brittanymccrystal" },
+  "image": "mongolsk-biff.jpg",
+  "video": "mongolsk-biff.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Marinert biff",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "mager biff", "note": "f.eks. ytrefilet eller wokstrimler av storfe" },
+        { "amount": 1, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
+        { "amount": 0.25, "unit": "ts", "name": "natron" },
+        { "amount": 1, "unit": "ss", "name": "Shaoxing-vin", "note": "kinesisk risvin, eller tørr sherry" },
+        { "amount": 1, "unit": "ss", "name": "lys soyasaus" },
+        { "amount": 1, "unit": "ts", "name": "mørk soyasaus", "note": "eller 1 ts soyasaus og en klype brunt sukker" },
+        { "amount": 0.25, "unit": "ts", "name": "hvit pepper" }
+      ]
+    },
+    {
+      "group": "Saus",
+      "items": [
+        { "amount": 1, "unit": "ss", "name": "østerssaus" },
+        { "amount": 2, "unit": "ss", "name": "lys soyasaus" },
+        { "amount": 1, "unit": "ts", "name": "mørk soyasaus", "note": "eller 1 ts soyasaus og en klype brunt sukker" },
+        { "amount": 1, "unit": "ss", "name": "sukker", "note": "eller søtningsmiddel" },
+        { "amount": 0.8, "unit": "dl", "name": "vann" },
+        { "amount": 1, "unit": "ts", "name": "hønsebuljongpulver", "note": "eller ½ buljongterning" },
+        { "amount": 1, "unit": "ts", "name": "sesamolje" },
+        { "amount": 0.5, "unit": "ts", "name": "hvit pepper" }
+      ]
+    },
+    {
+      "group": "Til woken",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "stor løk", "note": "i skiver" },
+        { "amount": 5, "unit": "stk", "name": "vårløk", "note": "i biter på 5 cm" },
+        { "amount": 4, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+        { "amount": 2, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 2, "unit": "stk", "name": "tørket chili", "note": "valgfritt" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "anslått" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett på en stor kjele med vann til risen.",
+    "Skjær biffen i tynne skiver på tvers av fibrene, og bland den med ingrediensene til marinaden. La den marinere i 15–20 minutter.",
+    "Mens biffen marinerer: skjær løken i skiver og vårløken i biter. Finhakk hvitløken, og riv ingefæren. Visp sammen ingrediensene til sausen i en liten bolle.",
+    "Når vannet koker, kok risposene i 16 minutter. Resten av retten tar omtrent like lang tid.",
+    "Varm litt olje i en stor wok eller stekepanne på høy varme. Stek biffen i to omganger, 2–3 minutter per omgang, til den er fint brunet. Legg den til side.",
+    "Ha i litt mer olje, og stek løken i 2–3 minutter til den er myk.",
+    "Ha i hvitløk, ingefær og eventuelt chili, og stek i 30 sekunder.",
+    "Hell i sausen, og la den småkoke i 1–2 minutter til den begynner å tykne.",
+    "Ha biffen tilbake i panna, og vend den i sausen.",
+    "Rør inn vårløken, og stek i 1 minutt til. Server med ris."
+  ],
+  "tips": [
+    "Biffen er lettere å skjære tynt hvis den ligger 20 minutter i fryseren først.",
+    "Lys soyasaus er vanlig kinesisk soyasaus. Kikkoman går fint.",
+    "Mørk soyasaus finnes i asiatiske matbutikker, for eksempel Lee Kum Kee. Den gir mest farge, så retten blir bare litt lysere uten.",
+    "Uten Shaoxing-vin: bruk tørr sherry, sake eller tørr hvitvin. Du kan også droppe den.",
+    "Dropp den tørkede chilien for barna."
+  ]
+}
