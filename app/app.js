@@ -555,8 +555,9 @@ function buildShoppingList() {
 }
 
 function shopItemsHtml(items, checked) {
+  // Items keep their place when checked, so the order you walk through the
+  // store does not change while you shop.
   return items
-    .sort((a, b) => checked.has(a.key) - checked.has(b.key))
     .map(
       (it) => `
       <li>
