@@ -14,7 +14,7 @@ export const PROTEINS = [
   'fisk', 'skalldyr', 'egg', 'vegetar', 'vegansk',
 ];
 export const EFFORTS = ['enkel', 'middels', 'krevende'];
-export const COURSES = ['hovedrett', 'tilbehør'];
+export const COURSES = ['hovedrett', 'tilbehør', 'bakst'];
 export const SOURCE_TYPES = ['notat', 'bok', 'nettside', 'instagram', 'tiktok', 'youtube', 'annet'];
 
 // Page names the app uses for its own views.
@@ -59,7 +59,16 @@ function validate(r, file, errors) {
   if (r.id !== expectedId) err(`"id" must be "${expectedId}" (same as the file name)`);
   if (!ID_PATTERN.test(r.id ?? '')) err('"id" must be lowercase a-z, 0-9 and hyphens');
   if (typeof r.title !== 'string' || !r.title.trim()) err('"title" is required');
-  if (r.servings !== DEFAULT_SERVINGS) err(`"servings" must be ${DEFAULT_SERVINGS}. Scale the amounts to ${DEFAULT_SERVINGS} servings.`);
+  // Baked goods give a yield ("1 brød", "8 pizzabunner") instead of servings.
+  if (r.yield !== undefined) {
+    if (r.servings !== undefined) err('use either "servings" or "yield", not both');
+    if (!(typeof r.yield?.amount === 'number' && r.yield.amount > 0) || typeof r.yield?.unit !== 'string' || !r.yield.unit.trim()) {
+      err('"yield" must be { "amount": <number>, "unit": "<text>" }, for example { "amount": 1, "unit": "brød" }');
+    }
+    if (r.course !== 'bakst') err('"yield" is only for "course": "bakst". Other recipes use "servings": 4.');
+  } else if (r.servings !== DEFAULT_SERVINGS) {
+    err(`"servings" must be ${DEFAULT_SERVINGS}. Scale the amounts to ${DEFAULT_SERVINGS} servings.`);
+  }
 
   const t = r.time ?? {};
   if (!Number.isInteger(t.total) || t.total <= 0) err('"time.total" must be a positive whole number of minutes');

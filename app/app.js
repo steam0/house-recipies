@@ -70,7 +70,15 @@ function saveShop() {
 const shopCount = () => Object.keys(shop.recipes).length;
 const inShop = (id) => id in shop.recipes;
 
-function toggleShop(r, servings = r.servings) {
+// Baked goods have a yield ("1 brød", "8 pizzabunner") instead of servings.
+// The stepper then changes whole batches: 1 brød, 2 brød, 3 brød.
+const baseOf = (r) => r.yield?.amount ?? r.servings;
+const stepOf = (r) => (r.yield ? r.yield.amount : 1);
+const maxOf = (r) => (r.yield ? r.yield.amount * 6 : 24);
+const amountLabel = (r, n) => (r.yield ? `${n} ${r.yield.unit}` : `${n} porsjoner`);
+const shortLabel = (r, n) => (r.yield ? `${n} ${r.yield.unit}` : `${n} pors.`);
+
+function toggleShop(r, servings = baseOf(r)) {
   if (inShop(r.id)) delete shop.recipes[r.id];
   else shop.recipes[r.id] = servings;
   saveShop();
@@ -104,7 +112,8 @@ const SPOON_UNITS = new Set(['ts', 'ss', 'klype']);
 function formatAmount(amount, unit) {
   if (amount == null) return '';
   if (METRIC_UNITS.has(unit)) {
-    const step = amount < 10 ? 1 : amount < 100 ? 5 : 10;
+    // Small amounts (yeast, spices) need whole grams; larger ones read better rounded.
+    const step = amount < 20 ? 1 : amount < 100 ? 5 : 10;
     return String(Math.max(step, Math.round(amount / step) * step));
   }
   if (amount >= 10) return String(Math.round(amount));
@@ -188,7 +197,7 @@ function renderList() {
       </div>
       ${shopMode ? '<p class="mode-hint">Trykk på oppskriftene du vil handle til.</p>' : ''}
       <div class="tabs" role="tablist" aria-label="Kategori">
-        ${[['hovedrett', 'Hovedretter'], ['tilbehør', 'Tilbehør']]
+        ${[['hovedrett', 'Hovedretter'], ['tilbehør', 'Tilbehør'], ['bakst', 'Bakst']]
           .map(
             ([c, label]) =>
               `<button type="button" role="tab" class="tab" data-course="${c}" aria-selected="${filters.course === c}">${label} <span>${courseCount(c)}</span></button>`,
@@ -325,7 +334,7 @@ function renderCards() {
     return;
   }
 
-  const restTitle = filters.course === 'tilbehør' ? 'Annet tilbehør' : 'Andre retter';
+  const restTitle = { tilbehør: 'Annet tilbehør', bakst: 'Annen bakst' }[filters.course] ?? 'Andre retter';
   cards.innerHTML = `
     <section class="card-section staples" aria-labelledby="sec-staples">
       <h2 class="section-title" id="sec-staples">Faste retter <span>${staples.length}</span></h2>
@@ -340,7 +349,7 @@ function renderCards() {
 // ---------- Detail view ----------
 
 function renderIngredients(r, servings) {
-  const factor = servings / r.servings;
+  const factor = servings / baseOf(r);
   return r.ingredients
     .map(
       (g, gi) => `
@@ -393,7 +402,7 @@ async function toggleWakeLock(btn) {
 }
 
 function renderDetail(r) {
-  let servings = r.servings;
+  let servings = baseOf(r);
   const effort = EFFORTS[r.effort];
   const canWake = 'wakeLock' in navigator;
 
@@ -458,14 +467,14 @@ function renderDetail(r) {
   const addShop = app.querySelector('#addshop');
 
   const updateShopButton = () => {
-    addShop.textContent = inShop(r.id) ? `✓ I handlelisten (${shop.recipes[r.id]} porsjoner) – fjern` : 'Legg i handlelisten';
+    addShop.textContent = inShop(r.id) ? `✓ I handlelisten (${amountLabel(r, shop.recipes[r.id])}) – fjern` : 'Legg i handlelisten';
     addShop.classList.toggle('primary', !inShop(r.id));
   };
 
   const update = () => {
     const checked = new Set([...box.querySelectorAll('input:checked')].map((i) => i.dataset.key));
-    out.textContent = `${servings} porsjoner`;
-    less.disabled = servings <= 1;
+    out.textContent = amountLabel(r, servings);
+    less.disabled = servings <= stepOf(r);
     box.innerHTML = renderIngredients(r, servings);
     box.querySelectorAll('input').forEach((i) => (i.checked = checked.has(i.dataset.key)));
     updateShopButton();
@@ -477,11 +486,11 @@ function renderDetail(r) {
   });
 
   less.addEventListener('click', () => {
-    servings = Math.max(1, servings - 1);
+    servings = Math.max(stepOf(r), servings - stepOf(r));
     update();
   });
   app.querySelector('#more').addEventListener('click', () => {
-    servings = Math.min(24, servings + 1);
+    servings = Math.min(maxOf(r), servings + stepOf(r));
     update();
   });
   app.querySelectorAll('.steps li').forEach((li) => li.addEventListener('click', () => li.classList.toggle('done')));
@@ -542,7 +551,7 @@ function buildShoppingList() {
   for (const [id, servings] of Object.entries(shop.recipes)) {
     const r = recipes.find((x) => x.id === id);
     if (!r) continue;
-    const factor = servings / r.servings;
+    const factor = servings / baseOf(r);
     for (const g of r.ingredients) {
       for (const it of g.items) {
         if (it.buy === false) continue;
@@ -685,9 +694,9 @@ function renderShop() {
             <li data-id="${esc(r.id)}">
               <a href="#/${encodeURIComponent(r.id)}">${esc(r.title)}</a>
               <div class="stepper small">
-                <button type="button" data-step="-1" aria-label="Færre porsjoner av ${esc(r.title)}" ${servings <= 1 ? 'disabled' : ''}>−</button>
-                <output>${servings} pors.</output>
-                <button type="button" data-step="1" aria-label="Flere porsjoner av ${esc(r.title)}">+</button>
+                <button type="button" data-step="-1" aria-label="Mindre av ${esc(r.title)}" ${servings <= stepOf(r) ? 'disabled' : ''}>−</button>
+                <output>${esc(shortLabel(r, servings))}</output>
+                <button type="button" data-step="1" aria-label="Mer av ${esc(r.title)}">+</button>
               </div>
               <button type="button" class="remove" data-remove aria-label="Fjern ${esc(r.title)} fra handlelisten">✕</button>
             </li>`,
@@ -744,7 +753,8 @@ function renderShop() {
     const id = li.dataset.id;
     li.querySelectorAll('[data-step]').forEach((btn) =>
       btn.addEventListener('click', () => {
-        shop.recipes[id] = Math.min(24, Math.max(1, shop.recipes[id] + Number(btn.dataset.step)));
+        const r = recipes.find((x) => x.id === id);
+        shop.recipes[id] = Math.min(maxOf(r), Math.max(stepOf(r), shop.recipes[id] + Number(btn.dataset.step) * stepOf(r)));
         saveShop();
         renderShop();
       }),

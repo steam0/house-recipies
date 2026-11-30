@@ -1,0 +1,32 @@
+{
+  "id": "bananpannekaker",
+  "title": "Bananpannekaker",
+  "description": "Små pannekaker av banan og havregryn. Perfekt når du har slitne bananer, og en populær frokost for små barn.",
+  "course": "bakst",
+  "yield": { "amount": 12, "unit": "små pannekaker" },
+  "time": { "total": 25, "active": 15 },
+  "effort": "enkel",
+  "protein": ["vegetar"],
+  "tags": ["bakst", "frokost", "barnevennlig"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 2, "unit": "stk", "name": "bananer" },
+    { "amount": 2, "unit": "dl", "name": "havregryn" },
+    { "amount": 1, "unit": "dl", "name": "melk", "note": "eller kulturmelk" },
+    { "amount": 1, "unit": "ts", "name": "bakepulver" },
+    { "amount": 1, "unit": "ts", "name": "vaniljesukker" },
+    { "amount": null, "name": "kanel", "note": "en klype" },
+    { "amount": null, "name": "smør", "note": "til steking" }
+  ],
+  "steps": [
+    "Kjør alle ingrediensene med en stavmikser eller i en blender.",
+    "La røren svelle i minst 10 minutter.",
+    "Stek små lapper i smør på middels varme, gjerne 2–3 om gangen.",
+    "La dem gjerne avkjøles litt på rist. De er best lunkne, alene eller med litt syltetøy."
+  ],
+  "tips": [
+    "De kan pakkes i matpakken, men blir litt harde utover dagen når de er helt kalde.",
+    "Antallet pannekaker er anslått."
+  ]
+}

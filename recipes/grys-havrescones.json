@@ -1,0 +1,36 @@
+{
+  "id": "grys-havrescones",
+  "title": "Grys havrescones",
+  "description": "Saftige havrescones til helgefrokost eller når brødet er tomt. Holder seg fint i matpakken og er gode med smør og syltetøy eller gulost.",
+  "course": "bakst",
+  "yield": { "amount": 10, "unit": "scones" },
+  "time": { "total": 30, "active": 15 },
+  "effort": "enkel",
+  "protein": ["vegetar"],
+  "tags": ["bakst", "frokost", "matpakke", "barnevennlig"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 3, "unit": "dl", "name": "havregryn" },
+    { "amount": 3, "unit": "dl", "name": "hvetemel" },
+    { "amount": 1, "unit": "ts", "name": "bakepulver" },
+    { "amount": 1, "unit": "ts", "name": "vaniljesukker" },
+    { "amount": 0.5, "unit": "ts", "name": "salt" },
+    { "amount": 0.5, "unit": "dl", "name": "sukker" },
+    { "amount": 75, "unit": "g", "name": "meierismør" },
+    { "amount": 3, "unit": "dl", "name": "naturell yoghurt" }
+  ],
+  "steps": [
+    "Sett ovnen på 220 °C over- og undervarme (200 °C varmluft). Legg bakepapir på et stekebrett.",
+    "Bland alle de tørre ingrediensene i en bolle.",
+    "Smuldre smøret inn i de tørre ingrediensene med hendene, til alt er godt blandet.",
+    "Bland inn yoghurten raskt med en spiseskje. Rør akkurat nok til at deigen henger sammen. Rører eller knar du for mye, blir sconesene seige.",
+    "Strø litt mel på benken, og vipp deigen ut av bollen. Form den forsiktig til en runding, og klem den flat til ca. 2 cm høy.",
+    "Dypp et glass i litt mel, og trykk ut runde scones. Form restene forsiktig til en ny runding, og trykk ut flere til deigen er brukt opp. Bruk lite mel og kna minst mulig, så blir sconesene luftige og saftige.",
+    "Stek midt i ovnen i 15 minutter.",
+    "La sconesene avkjøles på rist. De er best lunkne, men gode kalde også."
+  ],
+  "tips": [
+    "Antallet scones avhenger av glasset du bruker. Ca. 10 er anslått."
+  ]
+}

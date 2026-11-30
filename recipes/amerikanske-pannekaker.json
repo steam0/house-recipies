@@ -1,0 +1,33 @@
+{
+  "id": "amerikanske-pannekaker",
+  "title": "Amerikanske pannekaker",
+  "description": "Tykke, luftige pannekaker. Godt med sirup, honning eller syltetøy, friske bær og en kopp kaffe.",
+  "course": "bakst",
+  "yield": { "amount": 10, "unit": "pannekaker" },
+  "time": { "total": 25, "active": 25 },
+  "effort": "enkel",
+  "protein": ["vegetar"],
+  "tags": ["bakst", "frokost", "helg", "barnevennlig"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 2, "unit": "stk", "name": "egg" },
+    { "amount": 2, "unit": "dl", "name": "kulturmelk" },
+    { "amount": 3, "unit": "dl", "name": "hvetemel" },
+    { "amount": 1, "unit": "ts", "name": "vaniljesukker" },
+    { "amount": 2, "unit": "ts", "name": "bakepulver" },
+    { "amount": 1, "unit": "ss", "name": "sukker" },
+    { "amount": 0.5, "unit": "ts", "name": "salt" },
+    { "amount": null, "name": "smør", "note": "til steking" }
+  ],
+  "steps": [
+    "Bland alle ingrediensene med en visp. Røren skal være tykk.",
+    "Stek pannekakene i smør på middels lav varme, til de er gylne på begge sider.",
+    "Server med sirup, honning eller syltetøy."
+  ],
+  "tips": [
+    "Henriks favoritt: med sprøtt bacon, en klatt smør og et dryss melis.",
+    "Godt med friske bær og en kopp kaffe.",
+    "Oppskriften gir ca. 10 pannekaker. Antallet er anslått."
+  ]
+}

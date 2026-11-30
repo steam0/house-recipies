@@ -9,7 +9,7 @@ This is a personal project. It is not tracked in Jira: branches and commit messa
 ## Rules for recipe content
 
 - All recipe text MUST be Norwegian bokmål.
-- All recipes MUST be scaled to 4 servings (2 adults, 2 children). The build fails otherwise.
+- All recipes MUST be scaled to 4 servings (2 adults, 2 children). The build fails otherwise. Baked goods (`"course": "bakst"`) are the exception: they use `"yield"` (for example 1 brød) instead of servings.
 - Every recipe MUST have time (`total`, and `active` when known), effort, and protein tags.
 
 ## Staples and shopping list

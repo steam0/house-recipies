@@ -1,0 +1,36 @@
+{
+  "id": "pizzadeig-til-porsjonspizzaer",
+  "title": "Pizzadeig til porsjonspizzaer",
+  "description": "Napolitansk pizzadeig som hever i kjøleskapet i 12–24 timer. Gir 4 porsjonspizzaer.",
+  "course": "bakst",
+  "yield": { "amount": 4, "unit": "porsjonspizzaer" },
+  "time": { "total": 900, "active": 30 },
+  "effort": "middels",
+  "protein": ["vegansk"],
+  "tags": ["bakst", "pizza", "helg"],
+  "source": { "type": "notat", "name": "Oppskrift fra Liam" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 350, "unit": "g", "name": "kaldt vann" },
+    { "amount": 0.5, "unit": "pose", "name": "tørrgjær", "note": "ca. 5 g" },
+    { "amount": 0.5, "unit": "ts", "name": "sukker", "note": "valgfritt" },
+    { "amount": 12, "unit": "g", "name": "fint salt" },
+    { "amount": 575, "unit": "g", "name": "hvetemel tipo 00", "note": "eller 500 g vanlig hvetemel" },
+    { "amount": null, "name": "olivenolje", "note": "litt, til deigen og bollene" }
+  ],
+  "steps": [
+    "Rør tørrgjæren og eventuelt sukkeret ut i det kalde vannet, til gjæren er oppløst.",
+    "Ha i salt og mel, og elt deigen i kjøkkenmaskin i ca. 5 minutter.",
+    "Dekk deigen til, nesten lufttett, og la den stå i en halvtime.",
+    "Drypp litt olivenolje over deigen, så blir den lettere å jobbe med. Del den i fire like store deiger, ca. 235 g hver, og trill dem til kuler med stram overflate.",
+    "Legg kulene til heving i hver sin boks eller skål. Smør skålene med olivenolje, og dekk dem med plastfolie.",
+    "Sett deigene rett i kjøleskapet. De er best etter 12–24 timer. Ta dem ut ca. 2 timer før steking, så de blir romtempererte.",
+    "Sett stekebrettet så høyt i ovnen som det går, og varm ovnen så varmt den kan, på over- og undervarme. Da blir brettet så varmt som mulig og ligner en pizzastein.",
+    "Ta ut det varme brettet, legg pizzadeigen på, og ha på fyllet raskt, så brettet mister minst mulig varme. Sett det inn igjen, og stek til bunnen er gyllen og osten bobler, ca. 6–8 minutter. Følg med."
+  ],
+  "tips": [
+    "Skal du ha pizza med en gang, la deigen heve i romtemperatur så lenge du orker i stedet for i kjøleskapet.",
+    "Liam hever to deiger i hver store matboks med lokk. Vanlige frokostskåler smurt med olivenolje og dekket med plastfolie fungerer også.",
+    "Steketiden står ikke i oppskriften. 6–8 minutter er anslått for en ovn på full varme."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "fint-surdeigsbrod",
+  "title": "Fint surdeigsbrød",
+  "description": "Det letteste surdeigsbrødet å lykkes med. Gir et passe stort brød for en familie i 1–2 dager.",
+  "course": "bakst",
+  "yield": { "amount": 1, "unit": "brød" },
+  "time": { "total": 1500, "active": 30 },
+  "effort": "middels",
+  "protein": ["vegansk"],
+  "tags": ["bakst", "brød", "surdeig"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Surdeigsstarter (mates 5–12 timer før)",
+      "items": [
+        { "amount": 50, "unit": "g", "name": "surdeigsstarter", "note": "fra den du har", "buy": false },
+        { "amount": 50, "unit": "g", "name": "hvetemel" },
+        { "amount": 25, "unit": "g", "name": "sammalt rugmel" },
+        { "amount": 75, "unit": "g", "name": "vann" }
+      ]
+    },
+    {
+      "group": "Deig",
+      "items": [
+        { "amount": 150, "unit": "g", "name": "surdeigsstarter", "note": "matet, fra over", "buy": false },
+        { "amount": 500, "unit": "g", "name": "siktet hvetemel" },
+        { "amount": 360, "unit": "g", "name": "vann", "note": "lunkent" },
+        { "amount": 1, "unit": "ts", "name": "salt" },
+        { "amount": null, "name": "semule", "note": "til pizzaspaden" }
+      ]
+    }
+  ],
+  "steps": [
+    "Mat surdeigsstarteren om morgenen: bland 50 g starter med 50 g hvetemel, 25 g sammalt rugmel og 75 g vann. La den stå i 5–12 timer.",
+    "Om ettermiddagen: bland 150 g av starteren med melet, vannet og 1 ts salt. Bruk lunkent vann, ikke varmt, siden for varmt vann kan drepe surdeigen. Kna lett for hånd i ca. 5 minutter, til deigen er samlet.",
+    "La deigen heve i 3–4 timer på et varmt sted. Surdeig hever best ved 25–28 °C, for eksempel i stekeovnen med bare lyset på, dekket med et håndkle. Vend deigen én gang i timen.",
+    "Om kvelden: form brødet, legg det i en hevekurv, og sett det i kjøleskapet over natten.",
+    "Dag 2: sett en pizzastein på nest nederste rille og en metallform i bunnen av ovnen. Sett ovnen på 250 °C over- og undervarme, og la den bli skikkelig varm.",
+    "Hvelv brødet rett fra kjøleskapet ut på pizzaspaden med litt semule under. Dryss over litt mel, og skjær raskt et snitt i toppen.",
+    "Sett brødet inn på steinen, og hell et glass vann i metallformen, så det blir damp. Stek i 20 minutter.",
+    "Slipp ut dampen, skru ned til 230 °C over- og undervarme, og stek videre i 15 minutter.",
+    "La brødet avkjøles på rist før du skjærer det."
+  ],
+  "tips": [
+    "Alt på én dag: mat starteren om morgenen og vent 5 timer. Bland deigen om ettermiddagen, og la den heve i 3 timer i ovnen med lyset på, med 3 vendinger. Form brødet, legg det i hevekurven, og la det heve i 2 timer til i ovnen med lyset på. Ta det ut, varm opp ovnen, og stek om kvelden. Da er brødet avkjølt og klart til frokost.",
+    "Det er sjelden varmt nok inne i Norge til at surdeig hever raskt. Finn et lunt sted, for eksempel på gulvvarmen eller i ovnen med lyset på."
+  ]
+}

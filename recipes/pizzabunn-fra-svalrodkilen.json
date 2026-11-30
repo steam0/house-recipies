@@ -1,0 +1,31 @@
+{
+  "id": "pizzabunn-fra-svalrodkilen",
+  "title": "Pizzabunn fra Svalrødkilen",
+  "description": "Pizzadeig som hever i kjøleskapet over natten. Gir 8 pizzabunner.",
+  "course": "bakst",
+  "yield": { "amount": 8, "unit": "pizzabunner" },
+  "time": { "total": 720, "active": 30 },
+  "effort": "middels",
+  "protein": ["vegansk"],
+  "tags": ["bakst", "pizza", "helg"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 6, "unit": "dl", "name": "vann", "note": "lunkent" },
+    { "amount": 1, "unit": "dl", "name": "olivenolje" },
+    { "amount": 12, "unit": "g", "name": "fersk gjær", "note": "ca. ¼ pakke, eller 3 g tørrgjær" },
+    { "amount": 1, "unit": "ss", "name": "sukker" },
+    { "amount": 1, "unit": "kg", "name": "pizzamel" },
+    { "amount": 1, "unit": "ss", "name": "salt" },
+    { "amount": null, "name": "semule", "note": "til heveboksen" }
+  ],
+  "steps": [
+    "Elt alle ingrediensene med eltekrok i ca. 15 minutter. Du kan også blande i en bolle for hånd og elte på benken så lenge du orker: brett kantene inn som kronbladene på en blomst, og dytt med håndbaken.",
+    "Rundvirk deigen, og la den heve under et håndkle i 1 ½ time.",
+    "Del deigen i 8 emner, og form dem til runde kuler.",
+    "La kulene heve i kjøleskapet over natten, helst i en heveboks så de ikke får skorpe. Dryss semule i bunnen så de ikke setter seg fast, og ha god avstand mellom dem. Du kan også sette deigen om morgenen og la den heve til kvelden."
+  ],
+  "tips": [
+    "Kokeboka sier ikke hvordan pizzaene stekes. Stek dem så varmt ovnen klarer, gjerne på pizzastein."
+  ]
+}

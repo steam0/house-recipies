@@ -19,12 +19,12 @@ const RULES = [
   ['Annet', /grillspyd|kullsyre|vodka/],
   ['Krydder', /^salt\b|karri$|gastromat/],
   ['Frysevarer', /pommes|frossen|frosne/],
-  ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|^pasta|lasagne|tacolefse|tagliatelle|spagetti|spaghetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
+  ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|havregryn|semule|gjær|tipo|sammalt|^pasta|lasagne|tacolefse|tagliatelle|spagetti|spaghetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
   ['Sauser og oljer', /kraft|buljong|saus|soya|olje|eddik|balsamico|ketjap|sambal|pesto|tamarind|chili crisp|vin$|sirup|sennep/],
-  ['Krydder', /pulver|krydder|pepper|chiliflak|garam masala|fennikelfrø|five spice|spisskummen|bukkehorn|kajenne|muskat|tørket|^salt|timian|oregano/],
+  ['Krydder', /pulver|krydder|pepper|chiliflak|garam masala|fennikelfrø|kanel|kardemomme|five spice|spisskummen|bukkehorn|kajenne|muskat|tørket|^salt|timian|oregano/],
   ['Kjøtt og fisk', /kylling|biff|kjøtt|bacon|ribbe|andebryst|\blam(me)?\b|svin|torsk|laks|fisk|reker/],
   ['Meieri og egg', /fløte|melk|smør|margarin|\bost\b|ost$|parmesan|chevre|feta|mozzarella|creme fraiche|rømme|yoghurt|\begg\b|eggeplomme/],
-  ['Frukt og grønt', /løk|ingefær|chili|paprika|tomat|agurk|mango|lime|sitron|eple|gulr|potet|brokkoli|bønner|persille|koriander|basilikum|dill|sitrongress|avokado|salat|spinat|sopp|squash|granateple/],
+  ['Frukt og grønt', /løk|ingefær|chili|paprika|tomat|agurk|mango|banan|lime|sitron|eple|gulr|potet|brokkoli|bønner|persille|koriander|basilikum|dill|sitrongress|avokado|salat|spinat|sopp|squash|granateple/],
 ];
 
 // Things most kitchens always have. The shopping list puts these under
@@ -32,10 +32,10 @@ const RULES = [
 // exactly one of these, so "brunt sukker" and "sukker" are separate entries.
 const PANTRY = new Set([
   // Salt and pepper
-  'salt', 'flaksalt', 'pepper', 'svart pepper', 'hvit pepper', 'nykvernet pepper',
+  'salt', 'flaksalt', 'fint salt', 'pepper', 'svart pepper', 'hvit pepper', 'nykvernet pepper',
   'grovkvernet svart pepper', 'salt og pepper', 'salt, pepper og sukker',
   // Sugar
-  'sukker', 'brunt sukker',
+  'sukker', 'brunt sukker', 'vaniljesukker',
   // Flour, thickening and raising agents
   'hvetemel', 'potetmel', 'maisstivelse', 'hvit jevning', 'jevning', 'natron', 'bakepulver',
   // Oil and water

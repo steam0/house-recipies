@@ -90,7 +90,8 @@ Field rules:
 - `video`: required when the source is a video. The backup file in `recipes/videos/`.
 - `ingredients`: a flat list, or groups when the dish has parts: `[{ "group": "Saus", "items": [ ... ] }, ...]`. Do not mix both in one recipe.
 - `added`: today's date.
-- `course`: leave it out for main dishes. Set `"course": "tilbehør"` for sides, sauces and dips. The app shows these under the «Tilbehør» tab.
+- `course`: leave it out for main dishes. Set `"course": "tilbehør"` for sides, sauces and dips, and `"course": "bakst"` for bread, buns, cakes, scones, pancakes, waffles and pizza dough. The app shows these under their own tabs.
+- `yield`: baked goods (`"course": "bakst"`) give what the recipe makes instead of servings, for example `"yield": { "amount": 1, "unit": "brød" }` or `{ "amount": 8, "unit": "pizzabunner" }`. Leave out `servings`, and do not scale to 4. The stepper in the app then changes whole batches.
 - `staple`: set `"staple": true` only when the user says the dish is one of our staples («fast rett», «staple»). The app shows these as «Fast rett» and has a filter for them.
 - `buy`: set `"buy": false` on an ingredient that is not bought, because it comes from another part of the recipe. Examples: marinade set aside for the sauce, stock from the pan, frying oil reused for a glaze. The shopping list leaves these out.
 

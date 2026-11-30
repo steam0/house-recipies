@@ -1,0 +1,31 @@
+{
+  "id": "pizzabunn-til-langpanne",
+  "title": "Pizzabunn til tacopizza og langpanne",
+  "description": "Pizzadeig til én langpanne. Vi bruker den til tacopizza, men den passer til all amerikansk pizza i langpanne.",
+  "course": "bakst",
+  "yield": { "amount": 1, "unit": "langpanne" },
+  "time": { "total": 120, "active": 20 },
+  "effort": "enkel",
+  "protein": ["vegansk"],
+  "tags": ["bakst", "pizza", "fredag", "barnevennlig"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 380, "unit": "g", "name": "hvetemel tipo 00" },
+    { "amount": 230, "unit": "g", "name": "vann" },
+    { "amount": 0.5, "unit": "pose", "name": "tørrgjær" },
+    { "amount": 0.5, "unit": "ts", "name": "sukker" },
+    { "amount": 1, "unit": "ts", "name": "salt" }
+  ],
+  "steps": [
+    "Bland alle ingrediensene i bakemaskinen, og elt i 5 minutter.",
+    "La deigen heve til dobbel størrelse, ca. 1 ½ time.",
+    "Sett ovnen på 225 °C over- og undervarme (205 °C varmluft).",
+    "Rundvirk deigen, og kjevle den ut til et rektangel som passer i langpanna.",
+    "Legg på fyllet du vil ha.",
+    "Stek midt i ovnen i ca. 15 minutter. Følg med de siste minuttene."
+  ],
+  "tips": [
+    "Steketiden er usikker i kokeboka. Pizzaen er ferdig når bunnen er gyllen og osten har smeltet."
+  ]
+}

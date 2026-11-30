@@ -1,0 +1,32 @@
+{
+  "id": "vafler-fra-svalrodkilen",
+  "title": "Vafler fra Svalrødkilen",
+  "description": "Klassiske vafler med kardemomme.",
+  "course": "bakst",
+  "yield": { "amount": 10, "unit": "vaffelplater" },
+  "time": { "total": 50, "active": 20 },
+  "effort": "enkel",
+  "protein": ["vegetar"],
+  "tags": ["bakst", "helg", "barnevennlig"],
+  "source": { "type": "notat", "name": "Familien Bennin Stenes kokebok" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 4, "unit": "dl", "name": "hvetemel" },
+    { "amount": 4, "unit": "dl", "name": "melk" },
+    { "amount": 4, "unit": "stk", "name": "egg" },
+    { "amount": 2, "unit": "ss", "name": "sukker" },
+    { "amount": 1.5, "unit": "ts", "name": "bakepulver" },
+    { "amount": 0.5, "unit": "ts", "name": "salt" },
+    { "amount": 1, "unit": "ts", "name": "kardemomme" },
+    { "amount": 4, "unit": "ss", "name": "smør", "note": "smeltet, tas i til sist" }
+  ],
+  "steps": [
+    "Bland alle ingrediensene unntatt smøret.",
+    "La røren svelle i 30 minutter.",
+    "Smelt smøret, og la det avkjøles litt. Bland det inn i røren rett før du steker.",
+    "Stek vaflene i vaffeljernet."
+  ],
+  "tips": [
+    "Antallet vaffelplater er anslått, og avhenger av vaffeljernet."
+  ]
+}
