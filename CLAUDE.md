@@ -28,10 +28,12 @@ Use the `legg-til-oppskrift` skill (`.claude/skills/legg-til-oppskrift/SKILL.md`
 
 ## Commands
 
+Use Yarn 1, not npm. Do not use `yarn check` to validate recipes: it is a built-in Yarn command and does not run the script.
+
 ```sh
-npm run check   # validate recipes
-npm run dev     # http://localhost:4173
-npm run build   # build dist/
+yarn validate   # validate recipes
+yarn dev        # http://localhost:4173
+yarn build      # build dist/
 ```
 
 ## Publish

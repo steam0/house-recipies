@@ -20,12 +20,12 @@ pipx install openai-whisper  # optional: transcribes speech in the video
 
 ## Run locally
 
-Requires Node.js 20 or newer. There are no packages to install.
+Requires Node.js 20 or newer and Yarn 1 (`brew install yarn`). The project has no dependencies, so `yarn install` only checks the lockfile.
 
 ```sh
-npm run dev     # http://localhost:4173, reload to see recipe changes
-npm run check   # validate all recipes
-npm run build   # build the site into dist/
+yarn dev        # http://localhost:4173, reload to see recipe changes
+yarn validate   # validate all recipes
+yarn build      # build the site into dist/
 ```
 
 ## Publish

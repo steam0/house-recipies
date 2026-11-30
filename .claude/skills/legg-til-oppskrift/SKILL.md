@@ -20,7 +20,7 @@ If `yt-dlp` fails on Instagram with a login error, run again with `YTDLP_COOKIES
 
 ### Video backup
 
-`fetch-video.sh` keeps a 720p copy in `recipes/videos/<id>.mp4` and the post text in `recipes/videos/<id>.txt`. Git LFS stores the `.mp4` file (`.gitattributes` tracks `recipes/videos/*.mp4`). Before you commit, `git lfs ls-files` MUST list the video. These files MUST be committed with the recipe, and the recipe MUST have `"video": "<id>.mp4"`. The app does not show the videos yet, and the build does not publish them. If you do not add the recipe, delete both files. `npm run check` fails on a video that no recipe uses.
+`fetch-video.sh` keeps a 720p copy in `recipes/videos/<id>.mp4` and the post text in `recipes/videos/<id>.txt`. Git LFS stores the `.mp4` file (`.gitattributes` tracks `recipes/videos/*.mp4`). Before you commit, `git lfs ls-files` MUST list the video. These files MUST be committed with the recipe, and the recipe MUST have `"video": "<id>.mp4"`. The app does not show the videos yet, and the build does not publish them. If you do not add the recipe, delete both files. `yarn validate` fails on a video that no recipe uses.
 
 ### Video analysis
 
@@ -82,8 +82,8 @@ Field rules:
 
 ## 4. Check
 
-1. Run `npm run check`. Fix every error.
-2. Run `npm run dev` and open `http://localhost:4173/#/<id>` if the user wants to see it.
+1. Run `yarn validate`. Fix every error.
+2. Run `yarn dev` and open `http://localhost:4173/#/<id>` if the user wants to see it.
 3. Delete `.work/<id>/` when the recipe is done. Do not delete `recipes/videos/`.
 
 ## 5. Report
