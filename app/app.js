@@ -576,6 +576,32 @@ function byCategory(items) {
   return CATEGORIES.map((category) => [category, items.filter((it) => it.category === category)]).filter(([, list]) => list.length);
 }
 
+// Plain lines for iOS Reminders: pasting several lines into a list makes one
+// reminder per line, so no headings and no bullets. Pantry items are left out.
+function remindersText(items, checked) {
+  const toBuy = items.filter((it) => !it.basic && !checked.has(it.key));
+  return byCategory(toBuy)
+    .flatMap(([, list]) => list.map((it) => [it.qty.replace(/ stk\b/g, ''), it.name].filter(Boolean).join(' ')))
+    .join('\n');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  // Fallback for browsers without the Clipboard API.
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.append(area);
+  area.select();
+  document.execCommand('copy');
+  area.remove();
+}
+
 function shoppingText(items, checked) {
   const line = (it) => `- ${[it.qty, it.name].filter(Boolean).join(' ')}`;
   const toBuy = items.filter((it) => !it.basic && !checked.has(it.key));
@@ -604,10 +630,18 @@ function renderShop() {
   app.innerHTML = `
     <nav class="bar narrow">
       <a class="icon-btn" href="#/" aria-label="Tilbake til alle oppskrifter">‹ Oppskrifter</a>
-      ${chosen.length ? '<button type="button" class="icon-btn" id="share">Del</button>' : ''}
+      ${
+        chosen.length
+          ? `<div class="bar-actions">
+               <button type="button" class="icon-btn" id="copy">Kopier</button>
+               <button type="button" class="icon-btn" id="share">Del</button>
+             </div>`
+          : ''
+      }
     </nav>
     <article class="detail narrow">
       <h1>Handleliste</h1>
+      <p class="status" id="share-status" role="status"></p>
       ${
         chosen.length
           ? `
@@ -649,7 +683,7 @@ function renderShop() {
         }
 
         <button type="button" class="btn wide danger" id="clear">Tøm handlelisten</button>
-        <p class="hint" id="share-status" role="status"></p>`
+        `
           : `
         <p class="lead">Handlelisten er tom.</p>
         <button type="button" class="btn wide primary" id="more-recipes">Velg oppskrifter</button>`
@@ -698,6 +732,21 @@ function renderShop() {
     shop = { recipes: {}, checked: [] };
     saveShop();
     renderShop();
+  });
+
+  app.querySelector('#copy')?.addEventListener('click', async () => {
+    const status = app.querySelector('#share-status');
+    const text = remindersText(items, checked);
+    if (!text) {
+      status.textContent = 'Alt er krysset av. Det er ingenting å kopiere.';
+      return;
+    }
+    try {
+      await copyText(text);
+      status.textContent = `Kopierte ${text.split('\n').length} varer. Lim inn i en liste i Påminnelser, så blir hver linje en egen påminnelse.`;
+    } catch {
+      status.textContent = 'Klarte ikke å kopiere. Prøv «Del» i stedet.';
+    }
   });
 
   app.querySelector('#share')?.addEventListener('click', async () => {

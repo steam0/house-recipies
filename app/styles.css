@@ -673,3 +673,15 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   background: var(--accent);
   color: var(--accent-text);
 }
+
+/* ---------- Copy and share on the shopping list ---------- */
+
+.bar-actions { display: flex; gap: 8px; }
+.status:empty { display: none; }
+.status {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 15px;
+}
