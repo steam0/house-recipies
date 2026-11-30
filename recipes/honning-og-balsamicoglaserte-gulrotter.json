@@ -3,6 +3,7 @@
   "title": "Honning- og balsamicoglaserte gulrøtter",
   "description": "Ovnsbakte gulrøtter med hvitløk og timian, glasert med honning og balsamico og toppet med chèvre.",
   "servings": 4,
+  "course": "tilbehør",
   "time": { "total": 35, "active": 10 },
   "effort": "enkel",
   "protein": ["vegetar"],

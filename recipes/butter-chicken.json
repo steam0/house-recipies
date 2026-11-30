@@ -41,7 +41,7 @@
       "items": [
         { "amount": 1, "unit": "pose", "name": "basmatiris", "note": "boil-in-bag à 125 g, eller 1 ½ dl løs ris" },
         { "amount": null, "name": "naan", "note": "valgfritt" },
-        { "amount": null, "name": "frisk koriander", "note": "valgfritt" }
+        { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "valgfritt" }
       ]
     }
   ],

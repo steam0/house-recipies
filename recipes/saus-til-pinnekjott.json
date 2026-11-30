@@ -3,6 +3,7 @@
   "title": "Saus til pinnekjøtt",
   "description": "Kraftig, tykk og litt sursøt saus laget på kraften fra pinnekjøttet.",
   "servings": 4,
+  "course": "tilbehør",
   "time": { "total": 20, "active": 15 },
   "effort": "enkel",
   "protein": ["lam"],

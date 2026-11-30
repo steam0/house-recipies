@@ -58,8 +58,10 @@ print("\n\n".join(f"{k}: {d[k]}" for k in fields if d.get(k)))
 fi
 
 # Backup copy for the repo. 720p H.264 keeps a 30 s reel at about 10 MB.
+# For long videos with several recipes, trim the backup to the part you use.
 mkdir -p "$ROOT/recipes/videos"
-ffmpeg -loglevel error -y -i "$OUT/video.mp4" -vf "scale=-2:'min(1280,ih)'" \
+# The long side is capped at 1280 px, so 720p for both portrait and landscape video.
+ffmpeg -loglevel error -y -i "$OUT/video.mp4" -vf "scale='if(gt(iw,ih),min(1280,iw),-2)':'if(gt(iw,ih),-2,min(1280,ih))'" \
   -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 96k -movflags +faststart \
   "$ROOT/recipes/videos/$SLUG.mp4"
 [[ -f "$OUT/caption.txt" ]] && cp "$OUT/caption.txt" "$ROOT/recipes/videos/$SLUG.txt"

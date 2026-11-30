@@ -44,7 +44,8 @@ const METRIC_UNITS = new Set(['g', 'gram', 'ml', 'mg']);
 const SHOP_KEY = 'handleliste-v1';
 
 const app = document.getElementById('app');
-const filters = { q: '', protein: null, effort: null, maxTime: null, staple: false };
+const filters = { q: '', course: 'hovedrett', protein: null, effort: null, maxTime: null, staple: false };
+const courseOf = (r) => r.course ?? 'hovedrett';
 let recipes = [];
 let listScroll = 0;
 let wakeLock = null;
@@ -137,6 +138,7 @@ function searchText(r) {
 }
 
 function matches(r) {
+  if (courseOf(r) !== filters.course) return false;
   if (filters.staple && !r.staple) return false;
   if (filters.protein && !r.protein.includes(filters.protein)) return false;
   if (filters.effort && r.effort !== filters.effort) return false;
@@ -169,8 +171,13 @@ function shopButtonLabel() {
 }
 
 function renderList() {
-  const usedProteins = Object.keys(PROTEINS).filter((p) => recipes.some((r) => r.protein.includes(p)));
-  const hasStaples = recipes.some((r) => r.staple);
+  const inCourse = recipes.filter((r) => courseOf(r) === filters.course);
+  const usedProteins = Object.keys(PROTEINS).filter((p) => inCourse.some((r) => r.protein.includes(p)));
+  const hasStaples = inCourse.some((r) => r.staple);
+  const courseCount = (c) => recipes.filter((r) => courseOf(r) === c).length;
+  // A protein filter that does not exist in this tab would hide everything.
+  if (filters.protein && !usedProteins.includes(filters.protein)) filters.protein = null;
+  if (filters.staple && !hasStaples) filters.staple = false;
 
   app.innerHTML = `
     <header class="top">
@@ -179,6 +186,14 @@ function renderList() {
         <button type="button" class="icon-btn" id="shopmode" aria-pressed="${shopMode}">${esc(shopButtonLabel())}</button>
       </div>
       ${shopMode ? '<p class="mode-hint">Trykk på oppskriftene du vil handle til.</p>' : ''}
+      <div class="tabs" role="tablist" aria-label="Kategori">
+        ${[['hovedrett', 'Hovedretter'], ['tilbehør', 'Tilbehør']]
+          .map(
+            ([c, label]) =>
+              `<button type="button" role="tab" class="tab" data-course="${c}" aria-selected="${filters.course === c}">${label} <span>${courseCount(c)}</span></button>`,
+          )
+          .join('')}
+      </div>
       <label class="visually-hidden" for="q">Søk i oppskrifter</label>
       <input id="q" class="search" type="search" placeholder="Søk etter rett, ingrediens eller stikkord"
         autocomplete="off" enterkeyhint="search" value="${esc(filters.q)}">
@@ -215,6 +230,13 @@ function renderList() {
     renderList();
     window.scrollTo(0, y);
   };
+
+  app.querySelectorAll('.tab').forEach((tab) =>
+    tab.addEventListener('click', () => {
+      filters.course = tab.dataset.course;
+      rerender();
+    }),
+  );
 
   app.querySelector('#shopmode').addEventListener('click', () => {
     shopMode = !shopMode;
@@ -459,7 +481,7 @@ const UNIT_BASE = {
 };
 
 // Things bought whole. The shopping list rounds these up (½ agurk → 1 agurk).
-const WHOLE_UNITS = new Set(['stk', 'pose', 'boks', 'pk', 'terning', 'fedd']);
+const WHOLE_UNITS = new Set(['stk', 'pose', 'boks', 'pk', 'terning', 'fedd', 'plante', 'glass']);
 
 // Picks a readable unit for a summed amount in ml or g.
 function displayUnit(base, total) {

@@ -1,0 +1,29 @@
+{
+  "id": "korianderbombe",
+  "title": "Korianderbombe",
+  "description": "Avokado most med lime, koriander og hvitløk. Til taco, fajitas og alt annet som trenger noe friskt og kremet.",
+  "servings": 4,
+  "course": "tilbehør",
+  "time": { "total": 15, "active": 5 },
+  "effort": "enkel",
+  "protein": ["vegansk"],
+  "tags": ["tilbehør", "taco"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 1, "unit": "stk", "name": "avokado" },
+    { "amount": 0.67, "unit": "stk", "name": "lime", "note": "saften" },
+    { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "hakket" },
+    { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, knust" },
+    { "amount": null, "name": "salt og pepper" }
+  ],
+  "steps": [
+    "Knus hvitløken, og hakk korianderen.",
+    "Mos avokadoen, og bland inn limesaften, korianderen, hvitløken, salt og pepper.",
+    "La korianderbomben stå i minst 10 minutter, så smaken får satt seg. Lag den først, før resten av maten."
+  ],
+  "tips": [
+    "Limesaften hindrer at avokadoen blir brun. Legg plastfolie rett på overflaten hvis den skal stå lenge.",
+    "Brukes i Taco à la Stene og Kylling fajitas."
+  ]
+}

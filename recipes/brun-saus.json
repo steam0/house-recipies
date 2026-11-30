@@ -3,6 +3,7 @@
   "title": "Brun saus",
   "description": "Klassisk brun saus der fargen og smaken kommer fra å brune jevningen lenge. To regler: like mye smør og mel, og varm jevning med kaldt vann.",
   "servings": 4,
+  "course": "tilbehør",
   "time": { "total": 20, "active": 20 },
   "effort": "middels",
   "protein": ["vegetar"],

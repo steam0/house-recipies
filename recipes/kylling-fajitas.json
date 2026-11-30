@@ -1,0 +1,65 @@
+{
+  "id": "kylling-fajitas",
+  "title": "Kylling fajitas",
+  "description": "Grillet kyllingfilet med tacokrydder, paprika og løk stekt i jernpanne, korianderbombe, ost og tacosaus i varme lefser.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 45, "active": 35 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "fredag", "taco", "barnevennlig"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Korianderbombe",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "avokado" },
+        { "amount": 0.67, "unit": "stk", "name": "lime", "note": "saften" },
+        { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "hakket" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, knust" },
+        { "amount": null, "name": "salt og pepper" }
+      ]
+    },
+    {
+      "group": "Kylling",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "kyllingfilet" },
+        { "amount": 1, "unit": "pose", "name": "tacokrydder", "note": "anslått" },
+        { "amount": 2, "unit": "ss", "name": "olje", "note": "anslått" }
+      ]
+    },
+    {
+      "group": "Grønnsaker",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "rød paprika", "note": "i strimler" },
+        { "amount": 1, "unit": "stk", "name": "grønn paprika", "note": "i strimler" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "i strimler" },
+        { "amount": 1, "unit": "ss", "name": "olje", "note": "anslått" },
+        { "amount": null, "name": "salt og pepper" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 8, "unit": "stk", "name": "tacolefser", "note": "anslått" },
+        { "amount": 150, "unit": "g", "name": "gulost", "note": "revet, anslått" },
+        { "amount": 1, "unit": "glass", "name": "tacosaus" }
+      ]
+    }
+  ],
+  "steps": [
+    "Lag korianderbomben først, så smaken får satt seg. Knus hvitløken, og hakk korianderen. Mos avokadoen, og bland inn limesaften, korianderen, hvitløken, salt og pepper. La den stå mens du lager resten.",
+    "Skjær kyllingfiletene opp som en sommerfugl (butterfly): snitt dem på langs nesten helt gjennom, og bre dem ut, så de blir tynne og jevne. Vend dem i olje og tacokrydder, og la dem marinere mens du lager grønnsakene.",
+    "Skjær paprikaene og løken i strimler. Bland dem godt i en bolle med salt, pepper og litt olje.",
+    "Grill eller stek kyllingfiletene på middels høy varme, 3–4 minutter på hver side, til de er gjennomstekt. La dem hvile i 10 minutter.",
+    "Mens kyllingen hviler: riv osten.",
+    "Varm lefsene.",
+    "Stek grønnsakene i en jernpanne på høy varme, til de er møre, men fortsatt sprø og litt brente i kantene. Sett panna rett på bordet.",
+    "Skjær kyllingen i strimler, og server med grønnsakene, korianderbombe, revet ost, tacosaus og lefser."
+  ],
+  "tips": [
+    "Kyllingen er gjennomstekt når den er 74 °C inni.",
+    "Korianderbomben finnes også som egen oppskrift under Tilbehør."
+  ]
+}

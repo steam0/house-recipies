@@ -19,12 +19,12 @@ const RULES = [
   ['Annet', /grillspyd|kullsyre|vodka/],
   ['Krydder', /^salt\b|karri$|gastromat/],
   ['Frysevarer', /pommes|frossen|frosne/],
-  ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|^pasta|tagliatelle|spagetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
+  ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|^pasta|lasagne|tacolefse|tagliatelle|spagetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
   ['Sauser og oljer', /kraft|buljong|saus|soya|olje|eddik|balsamico|ketjap|sambal|pesto|tamarind|chili crisp|vin$|sirup|sennep/],
-  ['Krydder', /pulver|krydder|pepper|chiliflak|garam masala|five spice|spisskummen|bukkehorn|kajenne|muskat|tørket|^salt|timian|oregano/],
+  ['Krydder', /pulver|krydder|pepper|chiliflak|garam masala|fennikelfrø|five spice|spisskummen|bukkehorn|kajenne|muskat|tørket|^salt|timian|oregano/],
   ['Kjøtt og fisk', /kylling|biff|kjøtt|bacon|ribbe|andebryst|\blam(me)?\b|svin|torsk|laks|fisk|reker/],
-  ['Meieri og egg', /fløte|melk|smør|margarin|\bost\b|parmesan|chevre|feta|mozzarella|creme fraiche|rømme|yoghurt|\begg\b|eggeplomme/],
-  ['Frukt og grønt', /løk|ingefær|chili|paprika|tomat|agurk|mango|lime|sitron|eple|gulr|potet|brokkoli|bønner|persille|koriander|dill|sitrongress|avokado|salat|spinat|sopp|squash|granateple/],
+  ['Meieri og egg', /fløte|melk|smør|margarin|\bost\b|ost$|parmesan|chevre|feta|mozzarella|creme fraiche|rømme|yoghurt|\begg\b|eggeplomme/],
+  ['Frukt og grønt', /løk|ingefær|chili|paprika|tomat|agurk|mango|lime|sitron|eple|gulr|potet|brokkoli|bønner|persille|koriander|basilikum|dill|sitrongress|avokado|salat|spinat|sopp|squash|granateple/],
 ];
 
 // Things most kitchens always have. The shopping list puts these under
@@ -41,6 +41,8 @@ const PANTRY = new Set([
   // Oil and water
   'olje', 'nøytral olje', 'olivenolje', 'soyaolje',
   'vann', 'kaldt vann', 'iskaldt vann',
+  // Spice mixes we always have
+  'tacokrydder',
   // Kitchen equipment
   'grillspyd',
 ]);

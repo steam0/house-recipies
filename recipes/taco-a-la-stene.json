@@ -1,0 +1,62 @@
+{
+  "id": "taco-a-la-stene",
+  "title": "Taco à la Stene",
+  "description": "Taco med kjøttdeig, korianderbombe av avokado og lime, og en frisk salat av cherrytomat og rødløk.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 30, "active": 25 },
+  "effort": "enkel",
+  "protein": ["storfe"],
+  "tags": ["middag", "fredag", "taco", "barnevennlig"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kjøttdeig",
+      "items": [
+        { "amount": 400, "unit": "g", "name": "kjøttdeig" },
+        { "amount": 1, "unit": "pose", "name": "tacokrydder" },
+        { "amount": 1, "unit": "dl", "name": "vann", "note": "se pakken på krydderet" }
+      ]
+    },
+    {
+      "group": "Korianderbombe",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "avokado" },
+        { "amount": 0.67, "unit": "stk", "name": "lime", "note": "saften" },
+        { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "hakket, mesteparten her og resten i salaten" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, knust" },
+        { "amount": null, "name": "salt og pepper" }
+      ]
+    },
+    {
+      "group": "Tomat- og rødløksalat",
+      "items": [
+        { "amount": 10, "unit": "stk", "name": "cherrytomater", "note": "i biter" },
+        { "amount": 0.5, "unit": "stk", "name": "rødløk", "note": "finhakket, anslått" },
+        { "amount": 0.33, "unit": "stk", "name": "lime", "note": "saften" },
+        { "amount": null, "name": "frisk koriander", "note": "resten fra korianderbomben" },
+        { "amount": null, "name": "pepper" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 8, "unit": "stk", "name": "tacolefser", "note": "anslått" },
+        { "amount": 150, "unit": "g", "name": "gulost", "note": "revet, anslått" },
+        { "amount": 1, "unit": "glass", "name": "tacosaus" }
+      ]
+    }
+  ],
+  "steps": [
+    "Lag korianderbomben først, så smaken får satt seg. Knus hvitløken, og hakk korianderen. Mos avokadoen, og bland inn saften av 2/3 av limen, mesteparten av korianderen, hvitløken, salt og pepper. La den stå mens du lager resten.",
+    "Stek kjøttdeigen i en stekepanne på middels høy varme, til den er brun og smuldret. Ha i tacokrydder og vann, og la det småkoke i ca. 5 minutter.",
+    "Mens kjøttdeigen steker: skjær cherrytomatene i biter, og finhakk rødløken. Bland dem med saften av resten av limen, litt koriander og pepper.",
+    "Riv osten.",
+    "Varm tacolefsene, og server med kjøttdeig, korianderbombe, salat, revet ost og tacosaus."
+  ],
+  "tips": [
+    "Korianderbomben finnes også som egen oppskrift under Tilbehør.",
+    "Tacolefsene blir myke og gode hvis du varmer dem i en tørr stekepanne i noen sekunder på hver side."
+  ]
+}

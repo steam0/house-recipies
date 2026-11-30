@@ -40,7 +40,7 @@
         { "amount": 0.5, "unit": "stk", "name": "rød chili", "note": "¼–½ stk, finhakket" },
         { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
         { "amount": 0.5, "unit": "stk", "name": "lime", "note": "saften, smak til" },
-        { "amount": null, "name": "frisk koriander", "note": "grovt hakket" }
+        { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "grovt hakket" }
       ]
     },
     {

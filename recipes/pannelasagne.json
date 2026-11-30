@@ -1,0 +1,60 @@
+{
+  "id": "pannelasagne",
+  "title": "Pannelasagne",
+  "description": "Lasagne i én gryte: kjøttdeig, tomatsaus og pasta som koker i sausen, toppet med smeltet mozzarella, gulost og parmesan. Ingen lag og ingen ovn.",
+  "servings": 4,
+  "time": { "total": 45, "active": 20 },
+  "effort": "enkel",
+  "protein": ["storfe"],
+  "tags": ["middag", "hverdag", "pasta", "barnevennlig"],
+  "source": { "type": "youtube", "url": "https://www.youtube.com/watch?v=cs8OYby6RrA", "name": "Egen oppskrift, inspirert av Binging with Babish" },
+  "image": "pannelasagne.jpg",
+  "video": "pannelasagne.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kjøttsaus",
+      "items": [
+        { "amount": 400, "unit": "g", "name": "kjøttdeig", "note": "eller italiensk pølse uten skinn" },
+        { "amount": 1, "unit": "ss", "name": "olivenolje", "note": "anslått" },
+        { "amount": 1, "unit": "stk", "name": "løk", "note": "hakket" },
+        { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "knust, forslag" },
+        { "amount": 1, "unit": "ts", "name": "tørket oregano", "note": "forslag" },
+        { "amount": 1, "unit": "ts", "name": "tørket basilikum", "note": "forslag" },
+        { "amount": 0.5, "unit": "ts", "name": "fennikelfrø", "note": "knust, forslag" },
+        { "amount": null, "name": "chiliflak", "note": "en klype, valgfritt" },
+        { "amount": 1, "unit": "boks", "name": "grovhakkede tomater" },
+        { "amount": 1, "unit": "boks", "name": "finhakkede tomater", "note": "f.eks. Mutti Polpa" },
+        { "amount": 2.5, "unit": "dl", "name": "vann", "note": "anslått, mer ved behov" },
+        { "amount": 1, "unit": "stk", "name": "buljongterning" },
+        { "amount": null, "name": "salt, pepper og sukker", "note": "etter smak" }
+      ]
+    },
+    {
+      "group": "Pasta og ost",
+      "items": [
+        { "amount": 200, "unit": "g", "name": "lasagneplater", "note": "knekt i munnstore biter, eller annen pasta" },
+        { "amount": 100, "unit": "g", "name": "gulost", "note": "revet, anslått" },
+        { "amount": 30, "unit": "g", "name": "parmesan", "note": "revet, anslått" },
+        { "amount": 1, "unit": "stk", "name": "mozzarella", "note": "i terninger" },
+        { "amount": null, "name": "frisk basilikum", "note": "til pynt, valgfritt" }
+      ]
+    }
+  ],
+  "steps": [
+    "Hakk løken, og knus hvitløken. Knekk lasagneplatene i munnstore biter. Riv gulosten og parmesanen, og skjær mozzarellaen i terninger.",
+    "Varm oljen i en vid gryte eller dyp stekepanne med lokk på middels høy varme. Brun kjøttdeigen, og del den opp, til alle bitene har fin farge. Legg den til side.",
+    "Fres løken i fettet i 3–5 minutter, til den er myk. Ha i hvitløk, oregano, basilikum, fennikelfrø og eventuelt chiliflak, og fres i 30 sekunder.",
+    "Ha i begge boksene med tomater, vannet og buljongterningen. Ha kjøttet tilbake i gryta, og kok opp.",
+    "Vend inn pastaen, så alle bitene er dekket av saus. Legg på lokk, og skru ned til middels lav varme. La det småkoke i ca. 20 minutter, til pastaen er mør. Rør hvert 5. minutt, så pastaen ikke setter seg fast. Spe med litt vann hvis sausen blir for tykk.",
+    "Smak til med salt, pepper og sukker.",
+    "Rør inn parmesanen og halvparten av gulosten. Fordel mozzarellaen og resten av gulosten over.",
+    "Ta gryta av varmen, legg på lokket, og la den stå i 5 minutter til osten har smeltet. Pynt med basilikum."
+  ],
+  "tips": [
+    "Krydderne er forslag. Oregano og basilikum gir italiensk smak. Fennikelfrø gir kjøttdeigen smak av italiensk pølse, så dropp dem hvis du bruker pølse.",
+    "Finhakkede tomater (polpa) er tomatene du kaller «tomato pulp». Mutti Polpa finnes i de fleste dagligvarebutikker.",
+    "I videoen har han også klatter med ricotta på toppen før lokket går på.",
+    "Chiliflak kan settes på bordet til de voksne."
+  ]
+}

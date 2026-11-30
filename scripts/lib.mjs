@@ -14,6 +14,7 @@ export const PROTEINS = [
   'fisk', 'skalldyr', 'egg', 'vegetar', 'vegansk',
 ];
 export const EFFORTS = ['enkel', 'middels', 'krevende'];
+export const COURSES = ['hovedrett', 'tilbehør'];
 export const SOURCE_TYPES = ['notat', 'bok', 'nettside', 'instagram', 'tiktok', 'youtube', 'annet'];
 
 // Page names the app uses for its own views.
@@ -72,6 +73,7 @@ function validate(r, file, errors) {
   if (!Array.isArray(r.protein) || r.protein.length === 0) err('"protein" must list at least one value');
   else for (const p of r.protein) if (!PROTEINS.includes(p)) err(`unknown protein "${p}". Allowed: ${PROTEINS.join(', ')}`);
 
+  if (r.course !== undefined && !COURSES.includes(r.course)) err(`"course" must be one of: ${COURSES.join(', ')}`);
   if (r.staple !== undefined && typeof r.staple !== 'boolean') err('"staple" must be true or false');
   if (RESERVED_IDS.includes(r.id)) err(`"${r.id}" is a reserved page name in the app. Choose another id.`);
   if (r.tags !== undefined && (!Array.isArray(r.tags) || r.tags.some((x) => typeof x !== 'string'))) err('"tags" must be a list of strings');
