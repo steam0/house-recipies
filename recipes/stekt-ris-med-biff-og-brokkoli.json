@@ -1,0 +1,79 @@
+{
+  "id": "stekt-ris-med-biff-og-brokkoli",
+  "title": "Stekt ris med biff og brokkoli",
+  "description": "Stekt ris som fra takeaway, med marinert biff, brokkoli og østerssaus. Bruk ris som er kokt dagen før.",
+  "servings": 4,
+  "time": { "total": 40, "active": 20 },
+  "effort": "enkel",
+  "protein": ["storfe"],
+  "tags": ["middag", "hverdag", "wok", "restemat", "barnevennlig"],
+  "source": { "type": "instagram", "url": "https://www.instagram.com/reel/DgBIBFZzcAh/", "name": "@geniuseatss" },
+  "image": "stekt-ris-med-biff-og-brokkoli.jpg",
+  "video": "stekt-ris-med-biff-og-brokkoli.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Marinert biff",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "biff", "note": "gjerne entrecôte, i tynne skiver" },
+        { "amount": 1, "unit": "ss", "name": "soyasaus" },
+        { "amount": 1, "unit": "ts", "name": "sesamolje" },
+        { "amount": 1, "unit": "ts", "name": "kinesisk risvin", "note": "Shaoxing, eller tørr sherry" },
+        { "amount": 0.5, "unit": "ts", "name": "natron" },
+        { "amount": 0.5, "unit": "ts", "name": "salt" },
+        { "amount": 0.5, "unit": "ts", "name": "pepper" },
+        { "amount": 1, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje" }
+      ]
+    },
+    {
+      "group": "Saus",
+      "items": [
+        { "amount": 2, "unit": "ss", "name": "soyasaus" },
+        { "amount": 1, "unit": "ss", "name": "mørk soyasaus" },
+        { "amount": 2, "unit": "ss", "name": "østerssaus" },
+        { "amount": 2, "unit": "ss", "name": "sukker" },
+        { "amount": 1, "unit": "ts", "name": "hvit pepper" },
+        { "amount": 2, "unit": "ts", "name": "sesamolje" },
+        { "amount": 2, "unit": "ss", "name": "chiliolje", "note": "f.eks. Lao Gan Ma, valgfritt" }
+      ]
+    },
+    {
+      "group": "Stekt ris",
+      "items": [
+        { "amount": 3.5, "unit": "dl", "name": "ris", "note": "kokt dagen før, gir ca. 1 l kokt ris" },
+        { "amount": 1, "unit": "stk", "name": "brokkoli", "note": "ca. 300 g, i små buketter, anslått" },
+        { "amount": 2, "unit": "stk", "name": "sjalottløk", "note": "finhakket" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "finhakket, anslått" },
+        { "amount": 4, "unit": "ss", "name": "nøytral olje" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": null, "name": "sesamfrø" },
+        { "amount": null, "name": "sprøstekt løk" },
+        { "amount": null, "name": "chiliolje", "note": "valgfritt" }
+      ]
+    }
+  ],
+  "steps": [
+    "Kok risen dagen før, og oppbevar den kald i kjøleskapet.",
+    "Bland biffen med soyasaus, sesamolje, risvin, natron, salt, pepper, maisstivelse og olje. La biffen marinere i minst 20 minutter.",
+    "Rør sammen ingrediensene til sausen i en liten bolle.",
+    "Kok brokkolien i lettsaltet vann i 30–60 sekunder. Hell av vannet.",
+    "Varm 2 ss olje i en wok eller stor stekepanne på høy varme. Stek biffen i 2–3 minutter til den er brun, men ikke helt gjennomstekt. Legg den til side.",
+    "Varm resten av oljen i samme panne. Fres hvitløk og sjalottløk i ca. 1 minutt.",
+    "Ha i brokkolien, og stek i 1 minutt.",
+    "Ha i risen, og del opp klumpene. Hell over sausen.",
+    "Stek risen på høy varme i 2 minutter under omrøring, til all risen er brun.",
+    "Ha i biffen, og bland godt.",
+    "Strø over sesamfrø og sprøstekt løk, og server."
+  ],
+  "tips": [
+    "Hopp over chilioljen i sausen hvis barna ikke liker sterkt. Sett den heller på bordet.",
+    "Natronet gjør biffen mør. Ikke la den marinere mer enn et par timer.",
+    "Risen må være kald og tørr. Nykokt ris blir klissete.",
+    "I videoen pynter han også med chilipulver og hvitløksflak."
+  ]
+}
