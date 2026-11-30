@@ -8,6 +8,7 @@
   "protein": ["kylling"],
   "tags": ["middag", "hverdag", "suppe"],
   "source": { "type": "notat", "name": "Håndskrevet oppskrift" },
+  "image": "kyllingsuppe-med-karri.jpg",
   "added": "2026-11-30",
   "ingredients": [
     { "amount": 1, "unit": "stk", "name": "løk", "note": "hakket" },

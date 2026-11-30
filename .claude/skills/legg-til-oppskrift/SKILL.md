@@ -13,7 +13,7 @@ Every recipe is one JSON file in `recipes/<id>.json`. `scripts/lib.mjs` validate
 |---|---|
 | Instagram, TikTok, YouTube, or a video file | Decide the recipe `id` first (see step 3). Run `scripts/fetch-video.sh <url-or-file> <id>`. Then read `.work/<id>/caption.txt`, `.work/<id>/transcript.txt` (if it exists), and look at the frames in `.work/<id>/frames/`. |
 | Web page | Fetch the page. Prefer the `application/ld+json` Recipe data if the page has it. |
-| Photo of a book page or note | Read the image. Ask the user for the book title if it is not visible. |
+| Photo of a book page or note | Read the image. Ask the user for the book title if it is not visible. If the photo does not show the finished dish, use the photo of the page or note as the cover image (see below). |
 | Pasted text | Use it as given. |
 
 If `yt-dlp` fails on Instagram with a login error, run again with `YTDLP_COOKIES_BROWSER=chrome` (or `safari`). If `yt-dlp` is not installed, tell the user to run `brew install yt-dlp`.
@@ -77,7 +77,7 @@ Field rules:
 - `protein`: one or more of `kylling`, `kalkun`, `storfe`, `svin`, `lam`, `vilt`, `fisk`, `skalldyr`, `egg`, `vegetar`, `vegansk`. Kjøttdeig without more detail is `storfe`. Use `vegetar` only when the dish has no meat or fish.
 - `tags`: lowercase Norwegian. Use the existing tags first (`grep -h '"tags"' recipes/*.json`). Typical: meal type (`middag`, `lunsj`, `frokost`, `dessert`, `bakst`, `tilbehør`), occasion (`hverdag`, `helg`, `fredag`), type (`gryte`, `suppe`, `pasta`, `langpanne`, `salat`), and `barnevennlig` when the dish suits children.
 - `source.type`: `notat`, `bok`, `nettside`, `instagram`, `tiktok`, `youtube`, or `annet`. Links need `url`. Books need `name` (title and author).
-- `image`: optional. The file goes in `recipes/images/`. Keep it under 300 kB.
+- `image`: the file goes in `recipes/images/`. Keep it under 300 kB. Use a photo of the finished dish if you have one. If the user sent a photo of a book page or note and there is no good dish photo, use that photo. Crop it to landscape (about 4:3) around the title and the ingredients: `ffmpeg -loglevel error -y -i <photo> -vf "crop=iw:iw*0.75:0:ih*<top>,scale=1080:-2" -q:v 4 recipes/images/<id>.jpg`. Look at the result, and adjust `<top>` (0 to 1) until the text is in the frame.
 - `video`: required when the source is a video. The backup file in `recipes/videos/`.
 - `ingredients`: a flat list, or groups when the dish has parts: `[{ "group": "Saus", "items": [ ... ] }, ...]`. Do not mix both in one recipe.
 - `added`: today's date.

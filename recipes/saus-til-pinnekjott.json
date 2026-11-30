@@ -1,0 +1,33 @@
+{
+  "id": "saus-til-pinnekjott",
+  "title": "Saus til pinnekjøtt",
+  "description": "Kraftig, tykk og litt sursøt saus laget på kraften fra pinnekjøttet.",
+  "servings": 4,
+  "time": { "total": 20, "active": 15 },
+  "effort": "enkel",
+  "protein": ["lam"],
+  "tags": ["saus", "tilbehør", "jul"],
+  "source": { "type": "annet", "name": "NRK, innsendt av Anne Leikvold fra Hell (2005)" },
+  "image": "saus-til-pinnekjott.jpg",
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 3, "unit": "ss", "name": "margarin", "note": "anslått" },
+    { "amount": 3, "unit": "ss", "name": "hvetemel", "note": "anslått" },
+    { "amount": 6, "unit": "dl", "name": "kraft fra pinnekjøttet", "note": "gjerne fra røkt pinnekjøtt, anslått" },
+    { "amount": null, "name": "hvit pepper", "note": "etter smak" },
+    { "amount": 1, "unit": "dl", "name": "fløte", "note": "anslått" },
+    { "amount": 1, "unit": "ts", "name": "sukker", "note": "anslått" },
+    { "amount": 1, "unit": "ts", "name": "eddik", "note": "anslått" }
+  ],
+  "steps": [
+    "Sil av kraften fra pinnekjøttet.",
+    "Smelt margarinen i en kjele, og rør inn melet. Jevningen skal ikke bli brun.",
+    "Spe med kraften litt etter litt mens du rører, til sausen er passe tykk.",
+    "Smak til med hvit pepper. La sausen småkoke i ca. 10 minutter.",
+    "Smak til med fløte, sukker og eddik. Sausen skal være kraftig, tykk og litt sursøt."
+  ],
+  "tips": [
+    "Kraften fra pinnekjøttet er salt. Smak på sausen før du har i salt.",
+    "Tilsett sukker og eddik litt om gangen, og smak underveis."
+  ]
+}
