@@ -22,7 +22,7 @@ If `yt-dlp` fails on Instagram with a login error, run again with `YTDLP_COOKIES
 
 ### Video backup
 
-`fetch-video.sh` keeps a 720p copy in `recipes/videos/<id>.mp4` and the post text in `recipes/videos/<id>.txt`. Git LFS stores the `.mp4` file (`.gitattributes` tracks `recipes/videos/*.mp4`). Before you commit, `git lfs ls-files` MUST list the video. These files MUST be committed with the recipe, and the recipe MUST have `"video": "<id>.mp4"`. The app does not show the videos yet, and the build does not publish them. If you do not add the recipe, delete both files. `yarn validate` fails on a video that no recipe uses.
+`fetch-video.sh` keeps a 720p copy in `recipes/videos/<id>.mp4` the post text in `recipes/videos/<id>.txt`, and the transcript (if any) in `recipes/videos/<id>.transcript.txt`. Git LFS stores the `.mp4` file (`.gitattributes` tracks `recipes/videos/*.mp4`). Before you commit, `git lfs ls-files` MUST list the video. These files MUST be committed with the recipe, and the recipe MUST have `"video": "<id>.mp4"`. The app does not show the videos yet, and the build does not publish them. If you do not add the recipe, delete all of them. `yarn validate` fails on a video that no recipe uses.
 
 ### Video analysis
 
@@ -80,7 +80,7 @@ Field rules:
 
 - `time.total`: minutes from start to food on the table, including oven time and resting. `time.active`: minutes of hands-on work. Both are whole numbers.
 - `effort`: `enkel` (few steps, everyday cooking), `middels` (several parts or some technique), `krevende` (long, many parts, or hard technique).
-- `protein`: one or more of `kylling`, `kalkun`, `storfe`, `svin`, `lam`, `vilt`, `fisk`, `skalldyr`, `egg`, `vegetar`, `vegansk`. Kjøttdeig without more detail is `storfe`. Use `vegetar` only when the dish has no meat or fish.
+- `protein`: one or more of `kylling`, `kalkun`, `and`, `storfe`, `svin`, `lam`, `vilt`, `fisk`, `skalldyr`, `egg`, `vegetar`, `vegansk`. Kjøttdeig without more detail is `storfe`. Use `vegetar` only when the dish has no meat or fish.
 - `tags`: lowercase Norwegian. Use the existing tags first (`grep -h '"tags"' recipes/*.json`). Typical: meal type (`middag`, `lunsj`, `frokost`, `dessert`, `bakst`, `tilbehør`), occasion (`hverdag`, `helg`, `fredag`), type (`gryte`, `suppe`, `pasta`, `langpanne`, `salat`), and `barnevennlig` when the dish suits children.
 - `source.type`: `notat`, `bok`, `nettside`, `instagram`, `tiktok`, `youtube`, or `annet`. Links need `url`. Books need `name` (title and author).
 - `image`: the file goes in `recipes/images/`. Keep it under 300 kB. Use a photo of the finished dish if you have one. If the user sent a photo of a book page or note and there is no good dish photo, use that photo. Crop it to landscape (about 4:3) around the title and the ingredients: `ffmpeg -loglevel error -y -i <photo> -vf "crop=iw:iw*0.75:0:ih*<top>,scale=1080:-2" -q:v 4 recipes/images/<id>.jpg`. Look at the result, and adjust `<top>` (0 to 1) until the text is in the frame.

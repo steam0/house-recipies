@@ -1,6 +1,7 @@
 const PROTEINS = {
   kylling: 'Kylling',
   kalkun: 'Kalkun',
+  and: 'And',
   storfe: 'Storfe',
   svin: 'Svin',
   lam: 'Lam',

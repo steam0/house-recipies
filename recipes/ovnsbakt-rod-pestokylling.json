@@ -1,0 +1,55 @@
+{
+  "id": "ovnsbakt-rod-pestokylling",
+  "title": "Ovnsbakt rød pestokylling",
+  "description": "Kyllingfilet i en kremet saus av fløte, rød pesto og parmesan, bakt i ovnen med rødløk, paprika, cherrytomater og hvitløk. Serveres med ris.",
+  "servings": 4,
+  "time": { "total": 45, "active": 20 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "ovn", "barnevennlig"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kylling og grønnsaker",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "hele fileter" },
+        { "amount": null, "name": "salt og pepper" },
+        { "amount": 1, "unit": "ss", "name": "olje", "note": "til steking, anslått" },
+        { "amount": 1, "unit": "stk", "name": "rødløk", "note": "i strimler" },
+        { "amount": 1, "unit": "stk", "name": "rød paprika", "note": "i små biter" },
+        { "amount": 12, "unit": "stk", "name": "cherrytomater", "note": "i små biter" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "hakket" }
+      ]
+    },
+    {
+      "group": "Saus",
+      "items": [
+        { "amount": 3, "unit": "dl", "name": "matfløte" },
+        { "amount": 2, "unit": "ts", "name": "rød pesto", "note": "store teskjeer" },
+        { "amount": 1, "unit": "stk", "name": "kyllingbuljongterning", "note": "smuldret, anslått" },
+        { "amount": 75, "unit": "g", "name": "parmesan", "note": "revet, litt holdes av til toppen" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 1, "unit": "pose", "name": "ris", "note": "boil-in-bag à 125 g" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett ovnen på 190 °C over- og undervarme (170 °C varmluft), og sett på en kjele med vann til risen.",
+    "Skjær rødløken i strimler, paprikaen og cherrytomatene i små biter, og hakk hvitløken. Riv parmesanen.",
+    "Krydre kyllingfiletene med salt og pepper. Stek dem i olje i en stekepanne på middels høy varme, til de er gylne på begge sider. De skal ikke være gjennomstekt ennå. Legg dem til side.",
+    "Stek løk, paprika, hvitløk og cherrytomater i samme panne i 3–4 minutter. Hell grønnsakene i en ildfast form.",
+    "Hell fløten i panna, og kok ut panna, så du får med deg smaken fra stekeresten. Rør inn pesto, buljong og det meste av parmesanen, og hell sausen raskt over grønnsakene.",
+    "Legg kyllingfiletene i sausen, og strø resten av parmesanen over kyllingen.",
+    "Stek midt i ovnen i 18–20 minutter, til kyllingen er gjennomstekt. Start risen når formen går i ovnen. Den tar 16 minutter.",
+    "La retten hvile i 5 minutter før servering."
+  ],
+  "tips": [
+    "Kyllingen er gjennomstekt når den er 74 °C inni.",
+    "Rød pesto finnes i de fleste dagligvarebutikker, ved pastaen."
+  ]
+}

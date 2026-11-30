@@ -10,7 +10,7 @@ export const VIDEOS_DIR = join(RECIPES_DIR, 'videos');
 
 export const DEFAULT_SERVINGS = 4;
 export const PROTEINS = [
-  'kylling', 'kalkun', 'storfe', 'svin', 'lam', 'vilt',
+  'kylling', 'kalkun', 'and', 'storfe', 'svin', 'lam', 'vilt',
   'fisk', 'skalldyr', 'egg', 'vegetar', 'vegansk',
 ];
 export const EFFORTS = ['enkel', 'middels', 'krevende'];

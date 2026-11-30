@@ -1,0 +1,59 @@
+{
+  "id": "andebryst-med-tamarindsaus",
+  "title": "Andebryst med tamarindsaus",
+  "description": "Andebryst krydret med five spice, stekt med sprøtt skinn og ferdig i ovnen. Serveres med en blank thaisaus av tamarind, fiskesaus, sitrongress og ingefær, laget i andefettet.",
+  "servings": 4,
+  "time": { "total": 45, "active": 30 },
+  "effort": "middels",
+  "protein": ["and"],
+  "tags": ["middag", "helg"],
+  "source": { "type": "tiktok", "url": "https://www.tiktok.com/@fysenpaa/video/7443354787003010306", "name": "@fysenpaa" },
+  "image": "andebryst-med-tamarindsaus.jpg",
+  "video": "andebryst-med-tamarindsaus.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Andebryst",
+      "items": [
+        { "amount": 700, "unit": "g", "name": "andebryst", "note": "ca. 2 store eller 3–4 små, anslått" },
+        { "amount": 2, "unit": "ts", "name": "five spice", "note": "anslått" },
+        { "amount": 1, "unit": "ts", "name": "salt", "note": "anslått" }
+      ]
+    },
+    {
+      "group": "Tamarindsaus",
+      "items": [
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "grovhakket, anslått" },
+        { "amount": 1, "unit": "ss", "name": "frisk ingefær", "note": "grovhakket, anslått" },
+        { "amount": 2, "unit": "stk", "name": "sitrongress", "note": "i biter, anslått" },
+        { "amount": 3, "unit": "ss", "name": "tamarindpasta", "note": "anslått" },
+        { "amount": 2, "unit": "ss", "name": "fiskesaus", "note": "anslått" },
+        { "amount": 3, "unit": "ss", "name": "brunt sukker", "note": "anslått" },
+        { "amount": 2, "unit": "dl", "name": "vann", "note": "anslått" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller pommes frites" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett ovnen på 200 °C over- og undervarme (180 °C varmluft), og sett på en kjele med vann til risen.",
+    "Tørk andebrystene med tørkepapir. Krydre dem med five spice og salt på begge sider. Hakk hvitløk og ingefær grovt, og skjær sitrongresset i biter.",
+    "Legg andebrystene med skinnsiden ned i en kald stekepanne. Stek på middels varme i 8–10 minutter, til fettet har smeltet og skinnet er gyllent og sprøtt.",
+    "Snu brystene, og stek i 2 minutter til. Flytt dem over i en ildfast form med skinnsiden opp, og stek i ovnen i 8–10 minutter. Andebryst er rosa og saftig ved 55–57 °C inni. Start risen når anda går i ovnen.",
+    "Lag sausen mens anda står i ovnen. Hell av det meste av fettet, men la litt bli igjen i panna. Fres hvitløk, ingefær og sitrongress i fettet i 1–2 minutter.",
+    "Rør inn tamarindpasta, fiskesaus, brunt sukker og vann. La sausen koke inn til den er tykk og blank.",
+    "Ta anda ut av ovnen, og la den hvile i 10 minutter mens sausen koker ferdig.",
+    "Sil sausen. Skjær anda i skiver, og server med sausen og ris."
+  ],
+  "tips": [
+    "Alle mengder er anslått fra videoen. Den fullstendige oppskriften ligger på Instagram hos @fysenpaa. Smak sausen til: mer sukker gjør den søtere, mer fiskesaus saltere og mer tamarind surere.",
+    "Skjær gjerne et rutemønster i skinnet før du krydrer, uten å skjære inn i kjøttet. Da smelter fettet lettere, og skinnet blir sprøere.",
+    "Start i kald panne. Da får fettet tid til å smelte før skinnet blir brunt.",
+    "Spar resten av andefettet. Det er godt til å steke poteter i.",
+    "Tamarindpasta finnes i asiatiske matbutikker."
+  ]
+}

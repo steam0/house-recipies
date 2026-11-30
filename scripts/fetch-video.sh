@@ -15,7 +15,7 @@
 #   recipes/videos/<slug>.txt   the post text
 #
 # Needs: ffmpeg, yt-dlp (for URLs). Optional: whisper (openai-whisper) or
-# whisper-cli (whisper.cpp, set WHISPER_MODEL to a ggml model file).
+# whisper-cli (whisper.cpp). WHISPER_MODEL defaults to ~/.cache/whisper/ggml-small.bin.
 # Instagram often needs a login: set YTDLP_COOKIES_BROWSER=chrome (or safari, firefox).
 set -euo pipefail
 
@@ -29,6 +29,7 @@ SLUG="$2"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/.work/$SLUG"
 MAX_FRAMES="${MAX_FRAMES:-40}"
+WHISPER_MODEL="${WHISPER_MODEL:-$HOME/.cache/whisper/ggml-small.bin}"
 
 mkdir -p "$OUT/frames"
 rm -f "$OUT"/frames/*.jpg
@@ -80,13 +81,15 @@ if command -v whisper >/dev/null; then
   echo "Transcribing with whisper"
   whisper "$OUT/video.mp4" --model "${WHISPER_SIZE:-small}" --output_format txt --output_dir "$OUT" >/dev/null
   mv "$OUT/video.txt" "$OUT/transcript.txt"
-elif command -v whisper-cli >/dev/null && [[ -n "${WHISPER_MODEL:-}" ]]; then
+elif command -v whisper-cli >/dev/null && [[ -f "$WHISPER_MODEL" ]]; then
   echo "Transcribing with whisper.cpp"
   ffmpeg -loglevel error -y -i "$OUT/video.mp4" -ar 16000 -ac 1 "$OUT/audio.wav"
-  whisper-cli -m "$WHISPER_MODEL" -l auto -nt -otxt -of "$OUT/transcript" "$OUT/audio.wav" >/dev/null
+  whisper-cli -m "$WHISPER_MODEL" -l auto -otxt -of "$OUT/transcript" "$OUT/audio.wav" >/dev/null 2>&1
 else
   echo "No whisper found. Skipping transcript; use caption and frames only."
 fi
+
+[[ -s "$OUT/transcript.txt" ]] && cp "$OUT/transcript.txt" "$ROOT/recipes/videos/$SLUG.transcript.txt"
 
 echo
 echo "Done: $OUT"

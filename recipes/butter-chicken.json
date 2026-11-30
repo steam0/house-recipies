@@ -1,0 +1,63 @@
+{
+  "id": "butter-chicken",
+  "title": "Butter chicken",
+  "description": "Enkel indisk kyllinggryte med tomat, garam masala og fløte. Mild nok for barna hvis du bruker paprika i stedet for chili.",
+  "servings": 4,
+  "time": { "total": 35, "active": 25 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "gryte", "barnevennlig"],
+  "source": { "type": "tiktok", "url": "https://www.tiktok.com/@reidquiggins/video/7513026445942328607", "name": "@reidquiggins" },
+  "image": "butter-chicken.jpg",
+  "video": "butter-chicken.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Gryte",
+      "items": [
+        { "amount": 1, "unit": "ss", "name": "olje" },
+        { "amount": 1, "unit": "ss", "name": "smør" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "hakket" },
+        { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, finhakket" },
+        { "amount": 700, "unit": "g", "name": "kyllingfilet", "note": "i biter" },
+        { "amount": 4, "unit": "ss", "name": "tomatpuré" },
+        { "amount": 2.5, "unit": "dl", "name": "kremfløte", "note": "eller matfløte eller yoghurt" }
+      ]
+    },
+    {
+      "group": "Krydderblanding",
+      "items": [
+        { "amount": 1, "unit": "ss", "name": "garam masala" },
+        { "amount": 1, "unit": "ts", "name": "chilipulver", "note": "eller paprikapulver for en mild rett" },
+        { "amount": 1, "unit": "ts", "name": "malt spisskummen" },
+        { "amount": 1, "unit": "ts", "name": "malt bukkehornkløver", "note": "valgfritt" },
+        { "amount": 1, "unit": "ts", "name": "salt" },
+        { "amount": 0.25, "unit": "ts", "name": "svart pepper" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 2, "unit": "pose", "name": "basmatiris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" },
+        { "amount": null, "name": "naan", "note": "valgfritt" },
+        { "amount": null, "name": "frisk koriander", "note": "valgfritt" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett på en stor kjele med vann til risen.",
+    "Hakk løken, riv ingefæren og finhakk hvitløken. Skjær kyllingen i biter. Bland krydderne i en liten skål.",
+    "Varm olje og smør i en stor stekepanne eller gryte på middels høy varme. Fres løken i 3–4 minutter, til den er myk og begynner å bli gyllen.",
+    "Rør inn ingefær og hvitløk, og fres i ca. 30 sekunder.",
+    "Ha i kyllingen, tomatpuréen og krydderblandingen. Stek i 5–6 minutter under omrøring, til kyllingen ikke er rosa lenger. Start risen nå. Den tar 16 minutter, like lenge som resten av retten.",
+    "Hell i fløten, og skru ned varmen litt. La gryta småkoke i 8–10 minutter, til sausen tykner og kyllingen er gjennomkokt.",
+    "Server med ris eller naan, og strø over koriander hvis du vil."
+  ],
+  "tips": [
+    "Barnevennlig variant: bruk paprikapulver i stedet for chilipulver.",
+    "Bukkehornkløver (fenugreek) gir den typiske smaken fra indiske restauranter. Det finnes i innvandrerbutikker og asiatiske matbutikker. Retten blir god uten.",
+    "Garam masala finnes i de fleste dagligvarebutikker.",
+    "Videoen viser NYT Cooking-oppskriften, som har flere steg. Denne oppskriften er den enklere versjonen fra beskrivelsen under videoen."
+  ]
+}

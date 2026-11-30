@@ -1,0 +1,40 @@
+{
+  "id": "brun-saus",
+  "title": "Brun saus",
+  "description": "Klassisk brun saus der fargen og smaken kommer fra å brune jevningen lenge. To regler: like mye smør og mel, og varm jevning med kaldt vann.",
+  "servings": 4,
+  "time": { "total": 20, "active": 20 },
+  "effort": "middels",
+  "protein": ["vegetar"],
+  "tags": ["saus", "tilbehør", "husmannskost"],
+  "source": { "type": "tiktok", "url": "https://www.tiktok.com/@grovkjokkenet/video/7272472988849671456", "name": "@grovkjokkenet" },
+  "image": "brun-saus.jpg",
+  "video": "brun-saus.mp4",
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 2, "unit": "ss", "name": "usaltet smør" },
+    { "amount": 3, "unit": "ss", "name": "hvetemel", "note": "2 ss, pluss ca. 1 ss hvis jevningen er tynn" },
+    { "amount": 5, "unit": "dl", "name": "iskaldt vann", "note": "eller kald kraft" },
+    { "amount": 1, "unit": "stk", "name": "buljongterning", "note": "kjøtt eller grønnsak, smuldret" },
+    { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+  ],
+  "steps": [
+    "Sett vannet i kjøleskapet eller fryseren, så det er iskaldt. Mål opp smør og mel.",
+    "Varm en kjele med tykk bunn på høy varme, og smelt smøret.",
+    "Strø melet over smøret uten å røre, og la melet trekke inn i smøret. Skru ned til middels varme.",
+    "Rør jevningen rundt, og la den stå og brune. Rør av og til, siden det som ligger nederst blir brunt først. Er jevningen tynn og flytende, rør inn mer mel.",
+    "Brun jevningen i 10–15 minutter, til den har mørk nøttebrun farge. Den blir lysere når vannet kommer i, så brun den litt mørkere enn du vil ha sausen. Følg nøye med på slutten, og skru varmen opp og ned etter behov, så den ikke brenner seg.",
+    "Hell i ca. en tredjedel av det iskalde vannet, og visp raskt. Sausen blir tynn først, og tykner når den blir varm igjen. Ha i resten av vannet i 1–2 omganger til.",
+    "Skru ned til lav varme. Smuldre i buljongterningen, og la sausen småkoke i 2–3 minutter. Smak til med salt og pepper."
+  ],
+  "tips": [
+    "Husk de to reglene: like mye smør og mel, og varm jevning med kaldt vann. Kaldt vann gir nesten aldri klumper.",
+    "Bruk smør, ikke olje. Melkerestene i smøret gjør at jevningen blir fortere og finere brun.",
+    "Mens jevningen brunes, kan du gjøre annet, for eksempel skrelle poteter eller ta oppvasken. Bare rør innimellom.",
+    "Brenner jevningen seg, begynn på nytt. Brent jevning gir brent saus.",
+    "Mørk kraft, soyasaus eller worcestershiresaus gir mørkere farge og mer smak. Du kan også ha i fløte, brunost, sennep eller øl.",
+    "Ble sausen klumpete, sil den.",
+    "Ble fargen for lys, kan du redde den med noen dråper sukkerkulør. Ha i litt om gangen til fargen er riktig.",
+    "Oppskriften gir ca. 5 dl saus."
+  ]
+}

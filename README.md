@@ -13,7 +13,9 @@ For videos, Claude needs these tools on the machine:
 ```sh
 brew install git-lfs && git lfs install   # stores the video backups
 brew install yt-dlp          # downloads the video and caption
-pipx install openai-whisper  # optional: transcribes speech in the video
+brew install whisper-cpp     # optional: transcribes speech in the video
+curl -L -o ~/.cache/whisper/ggml-small.bin --create-dirs \
+  https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
 ```
 
 `ffmpeg` is also required for frame extraction.

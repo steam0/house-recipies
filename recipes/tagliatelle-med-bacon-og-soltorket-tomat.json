@@ -1,0 +1,41 @@
+{
+  "id": "tagliatelle-med-bacon-og-soltorket-tomat",
+  "title": "Tagliatelle med bacon og soltørket tomat",
+  "description": "Kremet pasta med bacon, sjalottløk, hvitløk og soltørket tomat i en saus av fløte og parmesan. Klar på 20 minutter.",
+  "servings": 4,
+  "time": { "total": 20, "active": 15 },
+  "effort": "enkel",
+  "protein": ["svin"],
+  "tags": ["middag", "hverdag", "pasta", "barnevennlig"],
+  "source": { "type": "nettside", "url": "https://trinesmatblogg.no/recipe/tagliatelle-med-bacon-spinat-og-soltorket-tomat/", "name": "Trines matblogg" },
+  "image": "tagliatelle-med-bacon-og-soltorket-tomat.jpg",
+  "added": "2026-11-30",
+  "ingredients": [
+    { "amount": 400, "unit": "g", "name": "tagliatelle", "note": "eller annen pasta" },
+    { "amount": 250, "unit": "g", "name": "bacon", "note": "i biter" },
+    { "amount": 2, "unit": "stk", "name": "sjalottløk", "note": "i terninger" },
+    { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+    { "amount": 100, "unit": "g", "name": "soltørket tomat", "note": "i biter" },
+    { "amount": 3, "unit": "dl", "name": "kremfløte", "note": "eller matfløte" },
+    { "amount": 75, "unit": "g", "name": "parmesan", "note": "finrevet" },
+    { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "anslått" },
+    { "amount": null, "name": "salt og pepper", "note": "etter smak" },
+    { "amount": null, "name": "chiliflak", "note": "2–4 klyper, til servering" },
+    { "amount": 50, "unit": "g", "name": "parmesan", "note": "revet, til servering" }
+  ],
+  "steps": [
+    "Sett på en stor kjele med godt saltet vann til pastaen.",
+    "Skjær baconet i biter og sjalottløken i terninger. Finhakk hvitløken, skjær de soltørkede tomatene i biter, og riv parmesanen.",
+    "Når vannet koker, kok pastaen etter anvisningen på pakken. Ta vare på ca. 1 dl av kokevannet før du heller av.",
+    "Mens pastaen koker: stek løk og bacon i oljen i en stekepanne med høye kanter eller en vid kjele, til løken er blank og myk. Ha i hvitløken mot slutten.",
+    "Ha i de soltørkede tomatene og fløten. La sausen småkoke i 2–3 minutter til den tykner litt, og rør inn den finrevne parmesanen.",
+    "Ha pastaen i panna, og vend den forsiktig i sausen. Spe med litt av kokevannet hvis sausen blir for tykk. Smak til med salt og pepper.",
+    "Server med en gang, med chiliflak, revet parmesan og godt brød."
+  ],
+  "tips": [
+    "Originaloppskriften har også 200 g spinat og 3–4 eggeplommer. Her er de droppet, så fløten kokes litt inn i stedet for å tykne med egg. Bildet er fra originalen og viser spinaten.",
+    "Kokevannet fra pastaen har stivelse og gjør sausen blank og jevn.",
+    "Sett chiliflakene på bordet, så kan de voksne ta selv.",
+    "Lesere av bloggen har byttet ut de soltørkede tomatene med ca. 300 g sopp i skiver."
+  ]
+}
