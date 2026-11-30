@@ -15,7 +15,7 @@
     {
       "group": "Marinert kylling",
       "items": [
-        { "amount": 500, "unit": "g", "name": "kyllinglårfilet", "note": "i like store biter" },
+        { "amount": 600, "unit": "g", "name": "kyllinglårfilet", "note": "i like store biter" },
         { "amount": 1.5, "unit": "ss", "name": "Shaoxing-vin", "note": "kinesisk risvin, eller tørr sherry" },
         { "amount": 1, "unit": "ss", "name": "mørk soyasaus", "note": "eller 2 ts soyasaus og ½ ts mørk sirup" },
         { "amount": 2, "unit": "ts", "name": "maisstivelse", "note": "f.eks. Maizena" },
@@ -52,7 +52,7 @@
     {
       "group": "Til servering",
       "items": [
-        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" }
+        { "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 1 ½ dl løs ris" }
       ]
     }
   ],
@@ -60,7 +60,7 @@
     "Sett på en stor kjele med vann til risen.",
     "Skjær kyllingen i like store biter, og bland den med ingrediensene til marinaden. Da får kyllingen marinere mens du gjør resten klart.",
     "Finhakk hvitløk og ingefær, skjær chilien i skiver og løken i biter. Del vårløken i den hvite og den grønne delen, og skjær begge i biter.",
-    "Når vannet koker, kok risposene i 16 minutter. Resten av retten tar omtrent like lang tid.",
+    "Når vannet koker, kok risposen i 16 minutter. Resten av retten tar omtrent like lang tid.",
     "Rør sammen ingrediensene til sausen i en bolle.",
     "Varm 1 ss olje i en wok eller stekepanne på middels høy varme. Stek kyllingen gyllen og gjennomstekt, og legg den til side.",
     "Varm resten av oljen. Fres hvitløk, ingefær og den hvite delen av vårløken i ca. 30 sekunder. Ha i chilien.",

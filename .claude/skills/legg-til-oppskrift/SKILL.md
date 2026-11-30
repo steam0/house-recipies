@@ -41,11 +41,12 @@ The caption often has the full ingredient list. The transcript and the frames fi
 - The first steps MUST prepare the ingredients: chop, slice, dice, and so on, as the ingredient notes say. Later steps can then use the ingredients directly. Only a step that starts a long task, such as putting water on to boil or heating the oven, may come before. If a dish has parts made at different times, prepare each part in its own step before it is cooked.
 - Order the steps so everything is ready at the same time. Start the task that takes longest first (boiling potatoes, rice, marinating, heating the oven or grill), and do the shorter tasks while it runs. Say so in the step: «Gjør resten klart mens potetene koker», «Mens biffen marinerer: …». Remember the time it takes to bring water to the boil.
 - Every oven step MUST say the oven mode: «over- og undervarme» or «varmluft». Give the other mode in parentheses (varmluft is about 20 °C lower), for example «Sett ovnen på 220 °C over- og undervarme (200 °C varmluft)». When the temperature changes later in the recipe, repeat the mode. Recipes from the US and the UK usually mean over- og undervarme unless they say «fan» or «convection».
-- Known times: boil-in-bag rice takes 16 minutes after the water boils. Use bags as the default rice: `{ "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" }` for 4 servings.
+- Known times: boil-in-bag rice takes 16 minutes after the water boils. Use bags as the default rice: `{ "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 1 ½ dl løs ris" }`. One bag is enough for our 4 servings (2 adults, 2 children).
 - Meat and chicken cooked as whole pieces (fillets, steaks, skewers, roasts) MUST rest 5–10 minutes before they are cut or served. Put the rest in the steps, and use the time for something else, for example the sauce. Pour the meat juices from the rest back into the sauce. Small pieces in a wok, a stew or a soup do not need to rest.
 - Translate to Norwegian bokmål. Follow the `klarsprak` skill. Use the imperative in steps: «Stek», «Rør inn», «Server».
 - Scale every amount to 4 servings. If the source does not say how many it serves, estimate from the amounts and say so in your reply.
 - Use metric and Norwegian units: `g`, `kg`, `dl`, `l`, `ml`, `ss`, `ts`, `stk`, `fedd`, `boks`, `pk`, `klype`. Convert cups (1 cup = 2,4 dl), ounces (1 oz = 28 g), pounds (1 lb = 450 g), °F to °C. Use ingredient names a Norwegian shop has: «crème fraîche», «matfløte», «kjøttdeig».
+- Kyllingfilet is always 500 g, and kyllinglårfilet (boneless thighs, with or without skin) is always 600 g for our 4 servings, whatever the source says.
 - Give meat and fish in grams, and put the piece count in the note: `{ "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "ca. 2 fileter" }`. The app scales the amount, not the note.
 - Use `"amount": null` for «etter smak» and similar.
 
@@ -87,6 +88,8 @@ Field rules:
 - `video`: required when the source is a video. The backup file in `recipes/videos/`.
 - `ingredients`: a flat list, or groups when the dish has parts: `[{ "group": "Saus", "items": [ ... ] }, ...]`. Do not mix both in one recipe.
 - `added`: today's date.
+- `staple`: set `"staple": true` only when the user says the dish is one of our staples («fast rett», «staple»). The app shows these as «Fast rett» and has a filter for them.
+- `buy`: set `"buy": false` on an ingredient that is not bought, because it comes from another part of the recipe. Examples: marinade set aside for the sauce, stock from the pan, frying oil reused for a glaze. The shopping list leaves these out.
 
 ## 4. Check
 

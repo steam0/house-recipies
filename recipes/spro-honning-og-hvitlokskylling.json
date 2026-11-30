@@ -15,7 +15,7 @@
     {
       "group": "Kylling",
       "items": [
-        { "amount": 750, "unit": "g", "name": "kyllinglårfilet med skinn", "note": "ca. 6 stk" },
+        { "amount": 600, "unit": "g", "name": "kyllinglårfilet med skinn", "note": "ca. 5 stk" },
         { "amount": 2, "unit": "ss", "name": "soyasaus" },
         { "amount": 1.5, "unit": "ss", "name": "østerssaus" },
         { "amount": 1.5, "unit": "ts", "name": "hvitløkspulver" },
@@ -37,7 +37,7 @@
     {
       "group": "Til servering",
       "items": [
-        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" },
+        { "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 1 ½ dl løs ris" },
         { "amount": null, "name": "tørket persille", "note": "valgfritt" }
       ]
     }

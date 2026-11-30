@@ -54,7 +54,7 @@
         { "amount": 1, "unit": "ts", "name": "svart pepper" },
         { "amount": 1, "unit": "ts", "name": "kajennepepper", "note": "1–3 ts etter hvor sterkt du vil ha det" },
         { "amount": 1, "unit": "ss", "name": "brunt sukker", "note": "½ ss gir mindre søtt" },
-        { "amount": 1.5, "unit": "dl", "name": "varm frityrolje", "note": "fra kjelen" }
+        { "amount": 1.5, "unit": "dl", "name": "varm frityrolje", "note": "fra kjelen", "buy": false }
       ]
     },
     {

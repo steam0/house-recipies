@@ -3,6 +3,7 @@
   "title": "Kyllingsuppe med karri",
   "description": "Kremet tomatsuppe med karri, eple og kylling.",
   "servings": 4,
+  "staple": true,
   "time": { "total": 30, "active": 15 },
   "effort": "enkel",
   "protein": ["kylling"],

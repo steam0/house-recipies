@@ -16,6 +16,9 @@ export const PROTEINS = [
 export const EFFORTS = ['enkel', 'middels', 'krevende'];
 export const SOURCE_TYPES = ['notat', 'bok', 'nettside', 'instagram', 'tiktok', 'youtube', 'annet'];
 
+// Page names the app uses for its own views.
+const RESERVED_IDS = ['handleliste'];
+
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // Ingredients may be a flat list of items or a list of { group, items }.
@@ -69,6 +72,8 @@ function validate(r, file, errors) {
   if (!Array.isArray(r.protein) || r.protein.length === 0) err('"protein" must list at least one value');
   else for (const p of r.protein) if (!PROTEINS.includes(p)) err(`unknown protein "${p}". Allowed: ${PROTEINS.join(', ')}`);
 
+  if (r.staple !== undefined && typeof r.staple !== 'boolean') err('"staple" must be true or false');
+  if (RESERVED_IDS.includes(r.id)) err(`"${r.id}" is a reserved page name in the app. Choose another id.`);
   if (r.tags !== undefined && (!Array.isArray(r.tags) || r.tags.some((x) => typeof x !== 'string'))) err('"tags" must be a list of strings');
 
   const s = r.source ?? {};
@@ -80,6 +85,7 @@ function validate(r, file, errors) {
     for (const g of r.ingredients) {
       for (const item of g.items) {
         if (typeof item?.name !== 'string' || !item.name.trim()) err('every ingredient needs a "name"');
+        if (item?.buy !== undefined && typeof item.buy !== 'boolean') err(`ingredient "${item?.name}": "buy" must be true or false`);
         if (item?.amount !== undefined && item.amount !== null && !(typeof item.amount === 'number' && item.amount > 0)) {
           err(`ingredient "${item?.name}": "amount" must be a positive number or null`);
         }

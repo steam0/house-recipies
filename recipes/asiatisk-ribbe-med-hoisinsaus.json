@@ -40,7 +40,7 @@
         { "amount": 2, "unit": "ts", "name": "fiskesaus" },
         { "amount": 2, "unit": "ts", "name": "sesamolje" },
         { "amount": 1, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena, rørt ut i 1 dl kaldt vann" },
-        { "amount": 2, "unit": "ss", "name": "ribbesjy", "note": "fra formen" }
+        { "amount": 2, "unit": "ss", "name": "ribbesjy", "note": "fra formen", "buy": false }
       ]
     }
   ],

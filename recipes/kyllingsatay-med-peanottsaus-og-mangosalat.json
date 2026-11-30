@@ -1,0 +1,72 @@
+{
+  "id": "kyllingsatay-med-peanottsaus-og-mangosalat",
+  "title": "Kyllingsatay med peanøttsaus og mangosalat",
+  "description": "Kyllingspyd marinert i ketjap manis, sambal oelek, ingefær og hvitløk. Serveres med peanøttsaus og en frisk, litt sterk salat av mango og agurk.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 55, "active": 25 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "fredag", "grill", "barnevennlig"],
+  "source": { "type": "nettside", "url": "https://trinesmatblogg.no/recipe/kyllingsatay-med-peanottsaus-og-spicy-mangosalat/", "name": "Trines matblogg" },
+  "image": "kyllingsatay-med-peanottsaus-og-mangosalat.jpg",
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kylling og marinade",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "kyllingfilet" },
+        { "amount": 1, "unit": "dl", "name": "ketjap manis", "note": "søt soyasaus" },
+        { "amount": 1, "unit": "ss", "name": "sambal oelek", "note": "chilipasta" },
+        { "amount": 2, "unit": "ss", "name": "soyaolje", "note": "eller annen nøytral olje" },
+        { "amount": 1, "unit": "ss", "name": "sesamolje" },
+        { "amount": 1, "unit": "ss", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 1, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+        { "amount": null, "name": "frisk koriander", "note": "finhakket" },
+        { "amount": 12, "unit": "stk", "name": "grillspyd" }
+      ]
+    },
+    {
+      "group": "Peanøttsaus",
+      "items": [
+        { "amount": 1.5, "unit": "dl", "name": "vann" },
+        { "amount": 150, "unit": "g", "name": "peanøttsmør", "note": "grov type" },
+        { "amount": null, "name": "marinade", "note": "den delen du har satt til side", "buy": false }
+      ]
+    },
+    {
+      "group": "Mangosalat med agurk",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "mango", "note": "i terninger" },
+        { "amount": 0.33, "unit": "stk", "name": "agurk", "note": "i terninger" },
+        { "amount": 2, "unit": "stk", "name": "vårløk", "note": "finsnittet" },
+        { "amount": 0.5, "unit": "stk", "name": "rød chili", "note": "¼–½ stk, finhakket" },
+        { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 0.5, "unit": "stk", "name": "lime", "note": "saften, smak til" },
+        { "amount": null, "name": "frisk koriander", "note": "grovt hakket" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, valgfritt" }
+      ]
+    }
+  ],
+  "steps": [
+    "Legg trespydene i vann i minst 20 minutter, så de ikke brenner.",
+    "Riv ingefæren, finhakk hvitløken og hakk korianderen. Bland ingrediensene til marinaden. Sett ca. en tredjedel av marinaden til side til peanøttsausen før den kommer i kontakt med rå kylling.",
+    "Skjær kyllingfiletene i ca. 1 cm tykke skiver på langs, og tre dem på spydene på langs. Pensle kyllingen med resten av marinaden, og la den trekke i ca. 30 minutter.",
+    "Mens kyllingen trekker: skjær mango og agurk i terninger, snitt vårløken og finhakk chilien. Vend alt sammen med ingefær, limesaft og koriander. Salaten blir bare bedre av å stå litt.",
+    "Sett på en kjele med vann til risen. Når vannet koker, kok risposen i 16 minutter. Tenn grillen eller varm grillpanna samtidig.",
+    "Grill spydene på sterk varme i 1–3 minutter på hver side. Legg gjerne aluminiumsfolie under trespydene, så de ikke tar fyr.",
+    "La spydene hvile i 5 minutter mens du lager sausen: kok opp vannet, rør inn peanøttsmøret og marinaden du satte til side, og la sausen putre et par minutter.",
+    "Server spydene med peanøttsaus, mangosalat og ris."
+  ],
+  "tips": [
+    "Spydene kan også stekes i grillpanne eller vanlig stekepanne.",
+    "Barnevennlig variant: halver sambal oelek i marinaden, og ha chilien i salaten bare på de voksnes porsjon.",
+    "Ketjap manis og sambal oelek finnes i de fleste dagligvarebutikker, ved den asiatiske maten.",
+    "Mangosalaten kan lages tidlig, så får smakene satt seg."
+  ]
+}

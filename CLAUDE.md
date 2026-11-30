@@ -12,6 +12,11 @@ This is a personal project. It is not tracked in Jira: branches and commit messa
 - All recipes MUST be scaled to 4 servings (2 adults, 2 children). The build fails otherwise.
 - Every recipe MUST have time (`total`, and `active` when known), effort, and protein tags.
 
+## Staples and shopping list
+
+- Staples are shared and live in the recipe files: `"staple": true`. When the user asks to mark or unmark a dish as a staple, edit the file. The app shows them as «Fast rett».
+- The shopping list is saved in the browser (localStorage) on each phone. It is not in the repo.
+
 ## Add a recipe
 
 Use the `legg-til-oppskrift` skill (`.claude/skills/legg-til-oppskrift/SKILL.md`). It covers links, videos, photos, and text.

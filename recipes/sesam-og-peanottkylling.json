@@ -15,7 +15,7 @@
     {
       "group": "Marinert kylling",
       "items": [
-        { "amount": 700, "unit": "g", "name": "kyllinglårfilet", "note": "ca. 6 stk, i terninger" },
+        { "amount": 600, "unit": "g", "name": "kyllinglårfilet", "note": "ca. 5 stk, i terninger" },
         { "amount": 3, "unit": "ss", "name": "soyasaus", "note": "gjerne lett" },
         { "amount": 1.5, "unit": "ts", "name": "løkpulver" },
         { "amount": 0.5, "unit": "ts", "name": "chiliflak", "note": "valgfritt" },
@@ -42,7 +42,7 @@
     {
       "group": "Til servering",
       "items": [
-        { "amount": 2, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" },
+        { "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g, eller 1 ½ dl løs ris" },
         { "amount": 0.5, "unit": "stk", "name": "agurk", "note": "i staver, anslått" },
         { "amount": 3, "unit": "stk", "name": "vårløk", "note": "i ringer, anslått" },
         { "amount": 1, "unit": "stk", "name": "lime", "note": "i båter, anslått" },
@@ -54,7 +54,7 @@
     "Sett på en stor kjele med vann til risen.",
     "Skjær kyllingen i terninger, og riv all hvitløken. Bland kyllingen med soyasaus, løkpulver, chiliflak, pepper, halvparten av hvitløken, natron og maisstivelse.",
     "Skjær agurken i staver, vårløken i ringer og limen i båter. Rør sammen ingrediensene til sausen, unntatt smøret.",
-    "Når vannet koker, kok risposene i 16 minutter.",
+    "Når vannet koker, kok risposen i 16 minutter.",
     "Varm oljen i en stor stekepanne på middels høy varme. Stek kyllingen gyllen og gjennomstekt, ca. 8 minutter. Stek i to omganger hvis panna blir full. Legg kyllingen til side.",
     "Smelt smøret i panna på middels varme. Hell i sausen, og la den småkoke under omrøring til den er blank, 1–2 minutter.",
     "Ha kyllingen tilbake i panna, og vend den i sausen.",

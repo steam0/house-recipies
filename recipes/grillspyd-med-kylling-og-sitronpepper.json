@@ -11,7 +11,7 @@
   "image": "grillspyd-med-kylling-og-sitronpepper.jpg",
   "added": "2026-11-30",
   "ingredients": [
-    { "amount": 700, "unit": "g", "name": "kyllinglårfilet", "note": "uten bein, i biter" },
+    { "amount": 600, "unit": "g", "name": "kyllinglårfilet", "note": "uten bein, i biter" },
     { "amount": 2, "unit": "ss", "name": "olivenolje" },
     { "amount": 1, "unit": "stk", "name": "sitron", "note": "saft og revet skall" },
     { "amount": 1, "unit": "ss", "name": "grovkvernet svart pepper" },

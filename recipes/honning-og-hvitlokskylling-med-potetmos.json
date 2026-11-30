@@ -15,7 +15,7 @@
     {
       "group": "Kylling",
       "items": [
-        { "amount": 600, "unit": "g", "name": "kyllingfilet", "note": "ca. 4 fileter" },
+        { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "ca. 3 fileter" },
         { "amount": 1, "unit": "ts", "name": "salt" },
         { "amount": 0.5, "unit": "ts", "name": "pepper" },
         { "amount": 1, "unit": "ts", "name": "hvitløkspulver" },

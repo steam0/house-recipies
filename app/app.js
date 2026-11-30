@@ -1,3 +1,5 @@
+import { CATEGORIES, categorize } from './categories.js';
+
 const PROTEINS = {
   kylling: 'Kylling',
   kalkun: 'Kalkun',
@@ -37,11 +39,46 @@ const TIME_FILTERS = [
 // Units shown as decimals rounded to whole numbers; everything else gets fractions.
 const METRIC_UNITS = new Set(['g', 'gram', 'ml', 'mg']);
 
+// Ingredients most kitchens have. The shopping list puts them in a separate
+// "check at home" section instead of the main list.
+const BASICS = new Set([
+  'salt', 'pepper', 'svart pepper', 'salt og pepper', 'vann', 'kaldt vann', 'iskaldt vann',
+  'olje', 'nøytral olje', 'olivenolje', 'sukker', 'hvetemel',
+]);
+
+const SHOP_KEY = 'handleliste-v1';
+
 const app = document.getElementById('app');
-const filters = { q: '', protein: null, effort: null, maxTime: null };
+const filters = { q: '', protein: null, effort: null, maxTime: null, staple: false };
 let recipes = [];
 let listScroll = 0;
 let wakeLock = null;
+let shopMode = false;
+let shop = loadShop();
+
+// ---------- Shopping list state (saved on this device) ----------
+
+function loadShop() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SHOP_KEY));
+    return { recipes: saved?.recipes ?? {}, checked: saved?.checked ?? [] };
+  } catch {
+    return { recipes: {}, checked: [] };
+  }
+}
+
+function saveShop() {
+  localStorage.setItem(SHOP_KEY, JSON.stringify(shop));
+}
+
+const shopCount = () => Object.keys(shop.recipes).length;
+const inShop = (id) => id in shop.recipes;
+
+function toggleShop(r, servings = r.servings) {
+  if (inShop(r.id)) delete shop.recipes[r.id];
+  else shop.recipes[r.id] = servings;
+  saveShop();
+}
 
 // ---------- Helpers ----------
 
@@ -72,7 +109,11 @@ function formatAmount(amount, unit) {
     return String(Math.max(step, Math.round(amount / step) * step));
   }
   if (amount >= 10) return String(Math.round(amount));
-  // Thirds read badly in fractions, so round to quarters.
+  const rest = amount - Math.floor(amount);
+  for (const [value, glyph] of [[1 / 3, '⅓'], [2 / 3, '⅔']]) {
+    if (Math.abs(rest - value) < 0.04) return Math.floor(amount) ? `${Math.floor(amount)} ${glyph}` : glyph;
+  }
+  // Otherwise round to quarters.
   const q = Math.round(amount * 4) / 4 || 0.25;
   const whole = Math.floor(q);
   const frac = FRACTIONS[q - whole] ?? '';
@@ -91,6 +132,7 @@ function searchText(r) {
 }
 
 function matches(r) {
+  if (filters.staple && !r.staple) return false;
   if (filters.protein && !r.protein.includes(filters.protein)) return false;
   if (filters.effort && r.effort !== filters.effort) return false;
   if (filters.maxTime && r.time.total > filters.maxTime) return false;
@@ -108,12 +150,30 @@ function chip(label, pressed, data) {
   return `<button type="button" class="chip" aria-pressed="${pressed}" ${attrs}>${esc(label)}</button>`;
 }
 
+function tagList(r, limit) {
+  const tags = limit ? (r.tags ?? []).slice(0, limit) : r.tags ?? [];
+  return `
+    ${r.staple ? '<span class="tag staple">Fast rett</span>' : ''}
+    ${r.protein.map((p) => `<span class="tag protein">${esc(PROTEINS[p] ?? p)}</span>`).join('')}
+    ${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}`;
+}
+
+function shopButtonLabel() {
+  const n = shopCount();
+  return n ? `Handleliste (${n})` : 'Handleliste';
+}
+
 function renderList() {
   const usedProteins = Object.keys(PROTEINS).filter((p) => recipes.some((r) => r.protein.includes(p)));
+  const hasStaples = recipes.some((r) => r.staple);
 
   app.innerHTML = `
     <header class="top">
-      <h1>Oppskrifter</h1>
+      <div class="title-row">
+        <h1>Oppskrifter</h1>
+        <button type="button" class="icon-btn" id="shopmode" aria-pressed="${shopMode}">${esc(shopButtonLabel())}</button>
+      </div>
+      ${shopMode ? '<p class="mode-hint">Trykk på oppskriftene du vil handle til.</p>' : ''}
       <label class="visually-hidden" for="q">Søk i oppskrifter</label>
       <input id="q" class="search" type="search" placeholder="Søk etter rett, ingrediens eller stikkord"
         autocomplete="off" enterkeyhint="search" value="${esc(filters.q)}">
@@ -121,13 +181,22 @@ function renderList() {
         ${chip('Alle', !filters.protein, { protein: '' })}
         ${usedProteins.map((p) => chip(PROTEINS[p], filters.protein === p, { protein: p })).join('')}
       </div>
-      <div class="chips" role="group" aria-label="Filtrer på tid og innsats">
+      <div class="chips" role="group" aria-label="Filtrer på faste retter, tid og innsats">
+        ${hasStaples ? chip('Faste retter', filters.staple, { staple: '1' }) : ''}
         ${TIME_FILTERS.map((t) => chip(t.label, filters.maxTime === t.max, { time: t.max })).join('')}
         ${Object.entries(EFFORTS).map(([k, e]) => chip(e.label, filters.effort === k, { effort: k })).join('')}
       </div>
     </header>
     <p class="count" id="count"></p>
-    <ul class="cards" id="cards"></ul>
+    <ul class="cards${shopMode ? ' selecting' : ''}" id="cards"></ul>
+    ${
+      shopMode
+        ? `<div class="bottom-bar">
+             <button type="button" class="btn" id="done">Ferdig</button>
+             <a class="btn primary" href="#/handleliste">Vis handleliste (${shopCount()})</a>
+           </div>`
+        : ''
+    }
   `;
 
   const q = app.querySelector('#q');
@@ -136,9 +205,35 @@ function renderList() {
     renderCards();
   });
 
+  const rerender = () => {
+    const y = window.scrollY;
+    renderList();
+    window.scrollTo(0, y);
+  };
+
+  app.querySelector('#shopmode').addEventListener('click', () => {
+    shopMode = !shopMode;
+    rerender();
+  });
+  app.querySelector('#done')?.addEventListener('click', () => {
+    shopMode = false;
+    rerender();
+  });
+
+  // In shopping mode a tap selects the recipe instead of opening it.
+  app.querySelector('#cards').addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (!shopMode || !card) return;
+    e.preventDefault();
+    const r = recipes.find((x) => x.id === card.dataset.id);
+    if (r) toggleShop(r);
+    rerender();
+  });
+
   app.querySelectorAll('.chip').forEach((btn) =>
     btn.addEventListener('click', () => {
-      const { protein, time, effort } = btn.dataset;
+      const { protein, time, effort, staple } = btn.dataset;
+      if (staple !== undefined) filters.staple = !filters.staple;
       if (protein !== undefined) filters.protein = protein || null;
       if (time !== undefined) filters.maxTime = filters.maxTime === Number(time) ? null : Number(time);
       if (effort !== undefined) filters.effort = filters.effort === effort ? null : effort;
@@ -152,11 +247,17 @@ function renderList() {
 }
 
 function renderCards() {
-  const list = recipes.filter(matches);
+  // While picking recipes for the shopping list, chosen recipes stay visible
+  // even when a search or filter would hide them, so they can be unselected.
+  const list = recipes.filter((r) => matches(r) || (shopMode && inShop(r.id)));
+  const hiddenChosen = shopMode ? list.filter((r) => !matches(r)).length : 0;
   const count = app.querySelector('#count');
   const cards = app.querySelector('#cards');
 
-  count.textContent = list.length === 1 ? '1 oppskrift' : `${list.length} oppskrifter`;
+  const shown = list.length - hiddenChosen;
+  count.textContent =
+    (shown === 1 ? '1 oppskrift' : `${shown} oppskrifter`) +
+    (hiddenChosen ? ` + ${hiddenChosen} valgt${hiddenChosen === 1 ? '' : 'e'} utenfor filteret` : '');
 
   if (!list.length) {
     cards.innerHTML = `<li class="empty">${recipes.length ? 'Ingen oppskrifter passer søket.' : 'Ingen oppskrifter ennå.'}</li>`;
@@ -167,7 +268,9 @@ function renderCards() {
     .map(
       (r) => `
       <li>
-        <a class="card" href="#/${encodeURIComponent(r.id)}">
+        <a class="card${inShop(r.id) ? ' selected' : ''}" href="#/${encodeURIComponent(r.id)}" data-id="${esc(r.id)}"
+          ${shopMode ? `role="checkbox" aria-checked="${inShop(r.id)}"` : ''}>
+          ${shopMode ? `<span class="check" aria-hidden="true">${inShop(r.id) ? '✓' : ''}</span>` : ''}
           ${
             r.image
               ? `<img class="thumb" src="images/${encodeURI(r.image)}" alt="" loading="lazy">`
@@ -179,10 +282,7 @@ function renderCards() {
               <span>${formatMinutes(r.time.total)}</span>
               <span>${effortDots(r.effort)} ${esc(EFFORTS[r.effort]?.label)}</span>
             </div>
-            <div class="tags">
-              ${r.protein.map((p) => `<span class="tag protein">${esc(PROTEINS[p] ?? p)}</span>`).join('')}
-              ${(r.tags ?? []).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}
-            </div>
+            <div class="tags">${tagList(r, 3)}</div>
           </div>
         </a>
       </li>`,
@@ -255,51 +355,65 @@ function renderDetail(r) {
       <a class="icon-btn" href="#/" aria-label="Tilbake til alle oppskrifter">‹ Alle</a>
       ${canWake ? '<button type="button" class="icon-btn" id="wake" aria-pressed="false">Hold skjermen på</button>' : ''}
     </nav>
-    ${r.image ? `<img class="hero" src="images/${encodeURI(r.image)}" alt="">` : ''}
     <article class="detail">
-      <h1>${esc(r.title)}</h1>
-      ${r.description ? `<p class="lead">${esc(r.description)}</p>` : ''}
-      <div class="tags">
-        ${r.protein.map((p) => `<span class="tag protein">${esc(PROTEINS[p] ?? p)}</span>`).join('')}
-        ${(r.tags ?? []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}
-      </div>
+      <div class="detail-top">
+        ${r.image ? `<img class="hero" src="images/${encodeURI(r.image)}" alt="">` : ''}
+        <div class="detail-intro">
+          <h1>${esc(r.title)}</h1>
+          ${r.description ? `<p class="lead">${esc(r.description)}</p>` : ''}
+          <div class="tags">${tagList(r)}</div>
 
-      <div class="facts">
-        <div class="fact"><b>${formatMinutes(r.time.total)}</b><small>Totalt</small></div>
-        <div class="fact"><b>${r.time.active ? formatMinutes(r.time.active) : '–'}</b><small>Aktiv tid</small></div>
-        <div class="fact"><b>${effortDots(r.effort)}</b><small>${esc(effort?.label)}</small></div>
-      </div>
-
-      <div class="section-head">
-        <h2>Ingredienser</h2>
-        <div class="stepper">
-          <button type="button" id="less" aria-label="Færre porsjoner">−</button>
-          <output id="servings" aria-live="polite"></output>
-          <button type="button" id="more" aria-label="Flere porsjoner">+</button>
+          <div class="facts">
+            <div class="fact"><b>${formatMinutes(r.time.total)}</b><small>Totalt</small></div>
+            <div class="fact"><b>${r.time.active ? formatMinutes(r.time.active) : '–'}</b><small>Aktiv tid</small></div>
+            <div class="fact"><b>${effortDots(r.effort)}</b><small>${esc(effort?.label)}</small></div>
+          </div>
         </div>
       </div>
-      <div id="ingredients"></div>
 
-      <div class="section-head"><h2>Slik gjør du</h2></div>
-      <ol class="steps">
-        ${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}
-      </ol>
-      <p class="hint">Trykk på et steg for å krysse det av.</p>
+      <div class="detail-body">
+        <section class="ing-col">
+          <div class="section-head">
+            <h2>Ingredienser</h2>
+            <div class="stepper">
+              <button type="button" id="less" aria-label="Færre porsjoner">−</button>
+              <output id="servings" aria-live="polite"></output>
+              <button type="button" id="more" aria-label="Flere porsjoner">+</button>
+            </div>
+          </div>
+          <div id="ingredients"></div>
+          <button type="button" class="btn wide" id="addshop"></button>
+        </section>
 
-      ${
-        r.tips?.length
-          ? `<div class="section-head"><h2>Tips</h2></div>
-             <ul class="tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
-          : ''
-      }
+        <section class="steps-col">
+          <div class="section-head"><h2>Slik gjør du</h2></div>
+          <ol class="steps">
+            ${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}
+          </ol>
+          <p class="hint">Trykk på et steg for å krysse det av.</p>
 
-      ${sourceLine(r.source)}
+          ${
+            r.tips?.length
+              ? `<div class="section-head"><h2>Tips</h2></div>
+                 <ul class="tips">${r.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+              : ''
+          }
+
+          ${sourceLine(r.source)}
+        </section>
+      </div>
     </article>
   `;
 
   const out = app.querySelector('#servings');
   const less = app.querySelector('#less');
   const box = app.querySelector('#ingredients');
+  const addShop = app.querySelector('#addshop');
+
+  const updateShopButton = () => {
+    addShop.textContent = inShop(r.id) ? `✓ I handlelisten (${shop.recipes[r.id]} porsjoner) – fjern` : 'Legg i handlelisten';
+    addShop.classList.toggle('primary', !inShop(r.id));
+  };
 
   const update = () => {
     const checked = new Set([...box.querySelectorAll('input:checked')].map((i) => i.dataset.key));
@@ -307,7 +421,13 @@ function renderDetail(r) {
     less.disabled = servings <= 1;
     box.innerHTML = renderIngredients(r, servings);
     box.querySelectorAll('input').forEach((i) => (i.checked = checked.has(i.dataset.key)));
+    updateShopButton();
   };
+
+  addShop.addEventListener('click', () => {
+    toggleShop(r, servings);
+    updateShopButton();
+  });
 
   less.addEventListener('click', () => {
     servings = Math.max(1, servings - 1);
@@ -325,6 +445,251 @@ function renderDetail(r) {
   window.scrollTo(0, 0);
 }
 
+// ---------- Shopping list view ----------
+
+// Units that can be added together, as a factor of a base unit (ml or g).
+const UNIT_BASE = {
+  ts: ['ml', 5], ss: ['ml', 15], dl: ['ml', 100], l: ['ml', 1000], ml: ['ml', 1],
+  g: ['g', 1], gram: ['g', 1], kg: ['g', 1000],
+};
+
+// Things bought whole. The shopping list rounds these up (½ agurk → 1 agurk).
+const WHOLE_UNITS = new Set(['stk', 'pose', 'boks', 'pk', 'terning', 'fedd']);
+
+// Picks a readable unit for a summed amount in ml or g.
+function displayUnit(base, total) {
+  if (base === 'g') return total >= 1000 ? [total / 1000, 'kg'] : [total, 'g'];
+  if (total >= 1000) return [total / 1000, 'l'];
+  if (total >= 100) return [total / 100, 'dl'];
+  if (total >= 15) return [total / 15, 'ss'];
+  return [total / 5, 'ts'];
+}
+
+// Merges amounts like "1 ss" and "2 ts" into one amount. Units that cannot be
+// converted (stk, fedd, pose) stay separate.
+function mergeUnits(units) {
+  const out = [];
+  const bases = new Map();
+  for (const [unit, amount] of units) {
+    const conv = UNIT_BASE[unit];
+    if (!conv) out.push([amount, unit]);
+    else bases.set(conv[0], [...(bases.get(conv[0]) ?? []), [unit, amount * conv[1]]]);
+  }
+  for (const [base, parts] of bases) {
+    const total = parts.reduce((sum, [, v]) => sum + v, 0);
+    if (parts.length === 1 && !(base === 'g' && total >= 1000)) {
+      const [unit, value] = parts[0];
+      out.push([value / UNIT_BASE[unit][1], unit]);
+    } else {
+      out.push(displayUnit(base, total));
+    }
+  }
+  return out;
+}
+
+// Adds up the ingredients of the chosen recipes, scaled to the chosen servings.
+// Items with the same name are merged. Ingredients marked "buy": false (for
+// example the marinade set aside for a sauce) are left out.
+function buildShoppingList() {
+  const map = new Map();
+  for (const [id, servings] of Object.entries(shop.recipes)) {
+    const r = recipes.find((x) => x.id === id);
+    if (!r) continue;
+    const factor = servings / r.servings;
+    for (const g of r.ingredients) {
+      for (const it of g.items) {
+        if (it.buy === false) continue;
+        const key = it.name.trim().toLowerCase();
+        let e = map.get(key);
+        if (!e) {
+          e = { key, name: it.name.trim(), units: new Map(), recipes: new Set() };
+          map.set(key, e);
+        }
+        e.recipes.add(r.title);
+        if (it.amount != null) {
+          const unit = it.unit ?? '';
+          e.units.set(unit, (e.units.get(unit) ?? 0) + it.amount * factor);
+        }
+      }
+    }
+  }
+  return [...map.values()]
+    .map((e) => ({
+      key: e.key,
+      name: e.name,
+      qty: mergeUnits(e.units)
+        .map(([a, u]) => [formatAmount(WHOLE_UNITS.has(u) ? Math.ceil(a - 0.01) : a, u), u].filter(Boolean).join(' '))
+        .join(' + '),
+      recipes: [...e.recipes],
+      basic: BASICS.has(e.key),
+      category: categorize(e.name),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'nb'));
+}
+
+function shopItemsHtml(items, checked) {
+  return items
+    .sort((a, b) => checked.has(a.key) - checked.has(b.key))
+    .map(
+      (it) => `
+      <li>
+        <label>
+          <input type="checkbox" data-key="${esc(it.key)}" ${checked.has(it.key) ? 'checked' : ''}>
+          <span class="amount">${esc(it.qty)}</span>
+          <span>${esc(it.name)}${shopCount() > 1 ? `<span class="note"> · ${esc(it.recipes.join(', '))}</span>` : ''}</span>
+        </label>
+      </li>`,
+    )
+    .join('');
+}
+
+// Groups items by shopping category, in store order. Empty categories are left out.
+function byCategory(items) {
+  return CATEGORIES.map((category) => [category, items.filter((it) => it.category === category)]).filter(([, list]) => list.length);
+}
+
+function shoppingText(items, checked) {
+  const line = (it) => `- ${[it.qty, it.name].filter(Boolean).join(' ')}`;
+  const toBuy = items.filter((it) => !it.basic && !checked.has(it.key));
+  const basics = items.filter((it) => it.basic && !checked.has(it.key));
+  const titles = Object.keys(shop.recipes)
+    .map((id) => recipes.find((x) => x.id === id)?.title)
+    .filter(Boolean);
+  return [
+    `Handleliste (${titles.join(', ')})`,
+    '',
+    ...byCategory(toBuy).flatMap(([category, list], i) => [...(i ? [''] : []), `${category}:`, ...list.map(line)]),
+    ...(basics.length ? ['', 'Sjekk at du har:', ...basics.map(line)] : []),
+  ].join('\n');
+}
+
+function renderShop() {
+  const chosen = Object.entries(shop.recipes)
+    .map(([id, servings]) => ({ r: recipes.find((x) => x.id === id), servings }))
+    .filter((x) => x.r);
+  const items = buildShoppingList();
+  const checked = new Set(shop.checked);
+  const toBuy = items.filter((it) => !it.basic);
+  const basics = items.filter((it) => it.basic);
+  const done = toBuy.filter((it) => checked.has(it.key)).length;
+
+  app.innerHTML = `
+    <nav class="bar narrow">
+      <a class="icon-btn" href="#/" aria-label="Tilbake til alle oppskrifter">‹ Oppskrifter</a>
+      ${chosen.length ? '<button type="button" class="icon-btn" id="share">Del</button>' : ''}
+    </nav>
+    <article class="detail narrow">
+      <h1>Handleliste</h1>
+      ${
+        chosen.length
+          ? `
+        <div class="section-head"><h2>Oppskrifter</h2></div>
+        <ul class="shop-recipes">
+          ${chosen
+            .map(
+              ({ r, servings }) => `
+            <li data-id="${esc(r.id)}">
+              <a href="#/${encodeURIComponent(r.id)}">${esc(r.title)}</a>
+              <div class="stepper small">
+                <button type="button" data-step="-1" aria-label="Færre porsjoner av ${esc(r.title)}" ${servings <= 1 ? 'disabled' : ''}>−</button>
+                <output>${servings} pors.</output>
+                <button type="button" data-step="1" aria-label="Flere porsjoner av ${esc(r.title)}">+</button>
+              </div>
+              <button type="button" class="remove" data-remove aria-label="Fjern ${esc(r.title)} fra handlelisten">✕</button>
+            </li>`,
+            )
+            .join('')}
+        </ul>
+        <button type="button" class="btn wide" id="more-recipes">Legg til flere oppskrifter</button>
+
+        <div class="section-head"><h2>Å kjøpe</h2><span class="hint">${done} av ${toBuy.length} i kurven</span></div>
+        ${byCategory(toBuy)
+          .map(
+            ([category, list]) => `
+          <h3 class="group-title">${esc(category)}</h3>
+          <ul class="ingredients">${shopItemsHtml(list, checked)}</ul>`,
+          )
+          .join('')}
+
+        ${
+          basics.length
+            ? `<details class="basics">
+                 <summary>Har du dette hjemme? (${basics.length})</summary>
+                 <ul class="ingredients">${shopItemsHtml(basics, checked)}</ul>
+               </details>`
+            : ''
+        }
+
+        <button type="button" class="btn wide danger" id="clear">Tøm handlelisten</button>
+        <p class="hint" id="share-status" role="status"></p>`
+          : `
+        <p class="lead">Handlelisten er tom.</p>
+        <button type="button" class="btn wide primary" id="more-recipes">Velg oppskrifter</button>`
+      }
+    </article>
+  `;
+
+  app.querySelector('#more-recipes').addEventListener('click', () => {
+    shopMode = true;
+    location.hash = '#/';
+  });
+
+  app.querySelectorAll('.shop-recipes li').forEach((li) => {
+    const id = li.dataset.id;
+    li.querySelectorAll('[data-step]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        shop.recipes[id] = Math.min(24, Math.max(1, shop.recipes[id] + Number(btn.dataset.step)));
+        saveShop();
+        renderShop();
+      }),
+    );
+    li.querySelector('[data-remove]').addEventListener('click', () => {
+      delete shop.recipes[id];
+      saveShop();
+      renderShop();
+    });
+  });
+
+  app.querySelectorAll('.ingredients input').forEach((input) =>
+    input.addEventListener('change', () => {
+      const set = new Set(shop.checked);
+      if (input.checked) set.add(input.dataset.key);
+      else set.delete(input.dataset.key);
+      shop.checked = [...set];
+      saveShop();
+      const y = window.scrollY;
+      const open = app.querySelector('details.basics')?.open;
+      renderShop();
+      if (open) app.querySelector('details.basics').open = true;
+      window.scrollTo(0, y);
+    }),
+  );
+
+  app.querySelector('#clear')?.addEventListener('click', () => {
+    if (!confirm('Vil du tømme handlelisten?')) return;
+    shop = { recipes: {}, checked: [] };
+    saveShop();
+    renderShop();
+  });
+
+  app.querySelector('#share')?.addEventListener('click', async () => {
+    const text = shoppingText(items, checked);
+    const status = app.querySelector('#share-status');
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Handleliste', text });
+      } else {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Handlelisten er kopiert.';
+      }
+    } catch {
+      // The user closed the share sheet. Nothing to do.
+    }
+  });
+
+  document.title = 'Handleliste · Oppskrifter';
+}
+
 // ---------- Routing ----------
 
 function route() {
@@ -335,6 +700,12 @@ function route() {
     document.title = 'Oppskrifter';
     renderList();
     window.scrollTo(0, listScroll);
+    return;
+  }
+
+  if (id === 'handleliste') {
+    renderShop();
+    window.scrollTo(0, 0);
     return;
   }
 
@@ -356,6 +727,9 @@ async function init() {
     if (!res.ok) throw new Error(res.status);
     recipes = (await res.json()).recipes;
     recipes.forEach((r) => (r._search = searchText(r)));
+    // Drop recipes from the shopping list that no longer exist.
+    for (const id of Object.keys(shop.recipes)) if (!recipes.some((r) => r.id === id)) delete shop.recipes[id];
+    saveShop();
   } catch {
     app.innerHTML = '<p class="empty">Klarte ikke å laste oppskriftene. Sjekk nettforbindelsen og last inn siden på nytt.</p>';
     return;

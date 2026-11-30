@@ -1,0 +1,68 @@
+{
+  "id": "kylling-teriyaki-med-mangosalat",
+  "title": "Kylling teriyaki med mangosalat",
+  "description": "Stekt kylling i en blank teriyakisaus med hvitløk og ingefær. Serveres med ris og en frisk, litt sterk salat av mango og agurk.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 35, "active": 25 },
+  "effort": "enkel",
+  "protein": ["kylling"],
+  "tags": ["middag", "hverdag", "barnevennlig"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kylling",
+      "items": [
+        { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "i biter" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "til steking, anslått" }
+      ]
+    },
+    {
+      "group": "Teriyakisaus",
+      "items": [
+        { "amount": 1, "unit": "dl", "name": "teriyakisaus" },
+        { "amount": 1, "unit": "dl", "name": "vann" },
+        { "amount": 3, "unit": "ss", "name": "soyasaus" },
+        { "amount": 1, "unit": "ss", "name": "brunt sukker" },
+        { "amount": 1, "unit": "ss", "name": "hvit jevning", "note": "eller maisstivelse" },
+        { "amount": 1, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+        { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 1, "unit": "ts", "name": "nykvernet pepper" }
+      ]
+    },
+    {
+      "group": "Mangosalat med agurk",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "mango", "note": "i terninger" },
+        { "amount": 0.33, "unit": "stk", "name": "agurk", "note": "i terninger" },
+        { "amount": 2, "unit": "stk", "name": "vårløk", "note": "finsnittet" },
+        { "amount": 0.5, "unit": "stk", "name": "rød chili", "note": "¼–½ stk, finhakket" },
+        { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
+        { "amount": 0.5, "unit": "stk", "name": "lime", "note": "saften, smak til" },
+        { "amount": null, "name": "frisk koriander", "note": "grovt hakket" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g" }
+      ]
+    }
+  ],
+  "steps": [
+    "Sett på en stor kjele med vann til risen.",
+    "Skjær kyllingen i biter. Finhakk hvitløken, og riv ingefæren til sausen og salaten.",
+    "Lag mangosalaten: skjær mango og agurk i terninger, snitt vårløken og finhakk chilien. Vend alt sammen med ingefær, limesaft og koriander. Salaten blir bare bedre av å stå litt.",
+    "Rør sammen alle ingrediensene til teriyakisausen i en bolle. Rør til jevningen har løst seg.",
+    "Når vannet koker, kok risposen i 16 minutter.",
+    "Varm oljen i en stor stekepanne på middels høy varme. Stek kyllingen gyllen på alle sider, 6–8 minutter.",
+    "Rør om i sausen, siden jevningen legger seg på bunnen. Hell sausen over kyllingen, og la det koke i noen minutter, til sausen tykner og kyllingen er gjennomstekt.",
+    "Server med ris og mangosalat."
+  ],
+  "tips": [
+    "Strø over ristede sesamfrø før servering. Rist dem i en tørr stekepanne på middels varme til de er gylne, og følg med så de ikke brenner.",
+    "Barnevennlig variant: ha chilien i salaten bare på de voksnes porsjon.",
+    "Mangosalaten er den samme som i kyllingsatay med peanøttsaus."
+  ]
+}

@@ -3,6 +3,7 @@
   "title": "Ovnsbakt rød pestokylling",
   "description": "Kyllingfilet i en kremet saus av fløte, rød pesto og parmesan, bakt i ovnen med rødløk, paprika, cherrytomater og hvitløk. Serveres med ris.",
   "servings": 4,
+  "staple": true,
   "time": { "total": 45, "active": 20 },
   "effort": "enkel",
   "protein": ["kylling"],

@@ -20,7 +20,7 @@
         { "amount": 1, "unit": "stk", "name": "gul løk", "note": "hakket" },
         { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
         { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, finhakket" },
-        { "amount": 700, "unit": "g", "name": "kyllingfilet", "note": "i biter" },
+        { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "i biter" },
         { "amount": 4, "unit": "ss", "name": "tomatpuré" },
         { "amount": 2.5, "unit": "dl", "name": "kremfløte", "note": "eller matfløte eller yoghurt" }
       ]
@@ -39,7 +39,7 @@
     {
       "group": "Til servering",
       "items": [
-        { "amount": 2, "unit": "pose", "name": "basmatiris", "note": "boil-in-bag à 125 g, eller 3 dl løs ris" },
+        { "amount": 1, "unit": "pose", "name": "basmatiris", "note": "boil-in-bag à 125 g, eller 1 ½ dl løs ris" },
         { "amount": null, "name": "naan", "note": "valgfritt" },
         { "amount": null, "name": "frisk koriander", "note": "valgfritt" }
       ]

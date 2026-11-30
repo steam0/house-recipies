@@ -3,6 +3,7 @@
   "title": "Tagliatelle med bacon og soltørket tomat",
   "description": "Kremet pasta med bacon, sjalottløk, hvitløk og soltørket tomat i en saus av fløte og parmesan. Klar på 20 minutter.",
   "servings": 4,
+  "staple": true,
   "time": { "total": 20, "active": 15 },
   "effort": "enkel",
   "protein": ["svin"],
