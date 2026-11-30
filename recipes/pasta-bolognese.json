@@ -1,0 +1,51 @@
+{
+  "id": "pasta-bolognese",
+  "title": "Pasta bolognese",
+  "description": "Kjøttsaus med gulrot, løk, hvitløk, tomat og italienske urter, som kan putre fra 10 minutter til 4 timer. Serveres med spaghetti.",
+  "servings": 4,
+  "staple": true,
+  "time": { "total": 45, "active": 20 },
+  "effort": "enkel",
+  "protein": ["storfe"],
+  "tags": ["middag", "hverdag", "pasta", "barnevennlig"],
+  "source": { "type": "notat", "name": "Egen oppskrift" },
+  "added": "2026-11-30",
+  "ingredients": [
+    {
+      "group": "Kjøttsaus",
+      "items": [
+        { "amount": 400, "unit": "g", "name": "kjøttdeig" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "finhakket" },
+        { "amount": 2, "unit": "stk", "name": "gulrøtter", "note": "i små terninger" },
+        { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+        { "amount": 2, "unit": "ss", "name": "tomatpuré", "note": "valgfritt, anslått" },
+        { "amount": 2, "unit": "boks", "name": "hakkede tomater" },
+        { "amount": 1, "unit": "stk", "name": "kjøttbuljongterning", "note": "anslått" },
+        { "amount": 1, "unit": "ts", "name": "tørket oregano" },
+        { "amount": 1, "unit": "ts", "name": "tørket basilikum" },
+        { "amount": 0.25, "unit": "ts", "name": "kajennepepper" },
+        { "amount": null, "name": "salt, pepper og sukker", "note": "etter smak" },
+        { "amount": null, "name": "vann", "note": "etter behov" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 300, "unit": "g", "name": "spaghetti" },
+        { "amount": 50, "unit": "g", "name": "parmesan", "note": "revet, anslått" }
+      ]
+    }
+  ],
+  "steps": [
+    "Finhakk løken og hvitløken, og skjær gulrøttene i små terninger.",
+    "Stek kjøttdeigen i en vid gryte på middels høy varme, til den er brun og smuldret.",
+    "Ha i gulrot, løk og hvitløk, og stek videre i ca. 5 minutter, til løken er myk. Ha eventuelt i tomatpuré, og stek den med i 1 minutt.",
+    "Ha i de hakkede tomatene, buljongterningen, oregano, basilikum og kajennepepper, og kok opp.",
+    "La sausen koke i 10 minutter. Skru ned varmen, og la den putre i alt fra 10 minutter til 4 timer. Jo lenger, jo mer smak. Fyll jevnlig på med vann hvis den blir for tykk. Smak til med salt, pepper og sukker.",
+    "Ca. 15 minutter før du skal servere: kok opp vann, og kok spaghettien etter anvisningen på pakken.",
+    "Riv parmesanen, og server sausen over spaghettien med parmesan på toppen."
+  ],
+  "tips": [
+    "Sausen blir bare bedre av å putre lenge, og den smaker enda bedre dagen etter."
+  ]
+}

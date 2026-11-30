@@ -19,7 +19,7 @@ const RULES = [
   ['Annet', /grillspyd|kullsyre|vodka/],
   ['Krydder', /^salt\b|karri$|gastromat/],
   ['Frysevarer', /pommes|frossen|frosne/],
-  ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|^pasta|lasagne|tacolefse|tagliatelle|spagetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
+  ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|^pasta|lasagne|tacolefse|tagliatelle|spagetti|spaghetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
   ['Sauser og oljer', /kraft|buljong|saus|soya|olje|eddik|balsamico|ketjap|sambal|pesto|tamarind|chili crisp|vin$|sirup|sennep/],
   ['Krydder', /pulver|krydder|pepper|chiliflak|garam masala|fennikelfrø|five spice|spisskummen|bukkehorn|kajenne|muskat|tørket|^salt|timian|oregano/],
   ['Kjøtt og fisk', /kylling|biff|kjøtt|bacon|ribbe|andebryst|\blam(me)?\b|svin|torsk|laks|fisk|reker/],
