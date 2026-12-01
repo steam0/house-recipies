@@ -414,13 +414,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Shopping mode on the list ---------- */
 
-.title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.title-row h1 { margin-bottom: 8px; }
 
 .mode-hint {
   margin: 0 0 10px;
@@ -552,7 +545,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
   .top,
   .bar { padding-left: 0; padding-right: 0; }
-  .top h1 { font-size: 40px; }
   .search { max-width: 560px; }
   .count { margin-left: 0; margin-right: 0; }
   .cards { padding: 0; gap: 20px; }
@@ -648,31 +640,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 .card .tag { flex: none; }
 
-/* ---------- Tabs: Hovedretter / Tilbehør ---------- */
-
-.tabs {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.tab {
-  border: 0;
-  background: none;
-  padding: 8px 16px;
-  border-radius: 9px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.tab span { font-weight: 400; opacity: 0.8; }
-.tab[aria-selected="true"] {
-  background: var(--accent);
-  color: var(--accent-text);
-}
 
 /* ---------- Copy and share on the shopping list ---------- */
 
@@ -733,3 +700,192 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 .shop-actions .btn { min-height: 42px; padding: 0 14px; font-size: 15px; }
 .shop-actions .btn.primary { flex: 1; }
+
+/* ---------- Tab bar ----------
+   Phones: fixed at the bottom, within reach of the thumb.
+   Desktop: a row at the top of the page. */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 4px calc(6px + var(--safe-bottom));
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+}
+.tabbar:empty { display: none; }
+.tabbar-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar-item[aria-current="page"] { color: var(--accent); }
+.tabbar-badge {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+main { padding-bottom: calc(88px + var(--safe-bottom)); }
+.bottom-bar {
+  bottom: calc(62px + var(--safe-bottom));
+  padding-bottom: 12px;
+}
+
+/* ---------- List header: title, sticky search, protein chips ---------- */
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(16px + var(--safe-top)) 16px 4px;
+}
+.list-head h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.list-head .icon-btn { font-size: 14px; min-height: 36px; padding: 0 12px; }
+
+/* Only the search row stays on screen while scrolling. */
+.top { padding: 8px 16px; }
+.search-row { display: flex; gap: 8px; }
+.search-row .search { flex: 1; min-width: 0; }
+
+.filter-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 600;
+}
+.filter-btn.active { border-color: var(--accent); color: var(--accent); }
+.filter-btn .badge {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* The protein row scrolls sideways. The fade shows that there is more. */
+.chips {
+  padding: 4px 16px 4px;
+  margin: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 16px 0;
+}
+.chip.removable {
+  background: var(--accent-soft);
+  border-color: transparent;
+  font-weight: 600;
+}
+.chip.removable span { margin-left: 4px; opacity: 0.6; }
+
+.empty .btn { margin-top: 12px; }
+
+/* ---------- Filter panel (bottom sheet on phones) ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  margin: auto auto 0;
+  padding: 16px 16px calc(16px + var(--safe-bottom));
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet::backdrop { background: rgb(0 0 0 / 0.4); }
+.sheet[open] { animation: sheet-up 0.2s ease-out; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sheet-head h2 { margin: 0; font-size: 22px; outline: none; }
+.sheet .options { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheet-actions { display: flex; gap: 10px; margin-top: 24px; }
+.sheet-actions .btn.primary { flex: 1; }
+
+.shop-page > h1 { margin-top: calc(16px + var(--safe-top)); }
+
+@media (min-width: 900px) {
+  .tabbar {
+    position: static;
+    display: flex;
+    gap: 4px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 32px 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+  }
+  .tabbar-item {
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  .tabbar-item svg { width: 20px; height: 20px; }
+  .tabbar-item:hover { background: var(--surface); }
+  .tabbar-item[aria-current="page"] { background: var(--accent-soft); }
+  .tabbar-item:last-child { margin-left: auto; }
+  .tabbar-badge { position: static; }
+
+  main { padding-bottom: 32px; }
+  .bottom-bar { bottom: 20px; }
+
+  .list-head { padding: 12px 0 4px; }
+  .list-head h1 { font-size: 40px; }
+  .top { padding-left: 0; padding-right: 0; }
+  .search-row { max-width: 640px; }
+  .chips, .active-filters { padding-left: 0; padding-right: 0; }
+  .sheet { margin: auto; border-radius: 20px; padding-bottom: 24px; }
+  .shop-page > h1 { margin-top: 16px; }
+}

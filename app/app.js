@@ -44,12 +44,32 @@ const METRIC_UNITS = new Set(['g', 'gram', 'ml', 'mg']);
 const SHOP_KEY = 'handleliste-v1';
 
 const app = document.getElementById('app');
-const filters = { q: '', course: 'hovedrett', protein: null, effort: null, maxTime: null, staple: false };
+const filters = { q: '', course: 'hovedrett', protein: null, effort: null, maxTime: null };
 const courseOf = (r) => r.course ?? 'hovedrett';
+
+// The three recipe categories. Each has its own tab and URL: #/, #/tilbehor, #/bakst.
+const COURSES = [
+  { key: 'hovedrett', slug: '', label: 'Hovedretter', rest: 'Andre retter' },
+  { key: 'tilbehør', slug: 'tilbehor', label: 'Tilbehør', rest: 'Annet tilbehør' },
+  { key: 'bakst', slug: 'bakst', label: 'Bakst', rest: 'Annen bakst' },
+];
+const courseInfo = (key) => COURSES.find((c) => c.key === key) ?? COURSES[0];
+const courseHash = (key) => `#/${courseInfo(key).slug}`;
+
+const ICONS = {
+  hovedrett:
+    '<circle cx="12" cy="13" r="6"/><circle cx="12" cy="13" r="2.5"/><path d="M2.5 4v5M4.5 4v5M2.5 9h2M3.5 9v11M21.5 4c-1.5 1-2 3.5-2 6h2v10"/>',
+  tilbehør: '<path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7.5c0-1.5 1-2 1-3.5M12 7.5c0-1.5 1-2 1-3.5M16 7.5c0-1.5 1-2 1-3.5"/>',
+  bakst: '<path d="M4 10.5a4.5 4.5 0 0 1 4-6h8a4.5 4.5 0 0 1 4 6V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 8.5c-.5 1.5-.5 3 0 4.5M15 8.5c.5 1.5.5 3 0 4.5"/>',
+  handleliste: '<path d="M3 4h2.2l2.3 11h10.3L20 8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
+};
+const icon = (name) =>
+  `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 let recipes = [];
-let listScroll = 0;
+const listScroll = {};
 let wakeLock = null;
 let shopMode = false;
+let activeTab; // the highlighted tab, set by renderTabbar()
 let shop = loadShop();
 
 // ---------- Shopping list state (saved on this device) ----------
@@ -65,6 +85,8 @@ function loadShop() {
 
 function saveShop() {
   localStorage.setItem(SHOP_KEY, JSON.stringify(shop));
+  // Keep the count badge on the shopping list tab up to date.
+  if (activeTab !== undefined) renderTabbar(activeTab);
 }
 
 const shopCount = () => Object.keys(shop.recipes).length;
@@ -148,7 +170,6 @@ function searchText(r) {
 
 function matches(r) {
   if (courseOf(r) !== filters.course) return false;
-  if (filters.staple && !r.staple) return false;
   if (filters.protein && !r.protein.includes(filters.protein)) return false;
   if (filters.effort && r.effort !== filters.effort) return false;
   if (filters.maxTime && r.time.total > filters.maxTime) return false;
@@ -175,48 +196,104 @@ function tagList(r, limit, { staple = true } = {}) {
     ${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}`;
 }
 
-function shopButtonLabel() {
+// ---------- Tab bar ----------
+
+function renderTabbar(active) {
+  activeTab = active;
+  const bar = document.getElementById('tabbar');
   const n = shopCount();
-  return n ? `Handleliste (${n})` : 'Handleliste';
+  bar.innerHTML = `
+    ${COURSES.map(
+      (c) => `
+      <a class="tabbar-item" href="${courseHash(c.key)}" ${active === c.key ? 'aria-current="page"' : ''}>
+        ${icon(c.key)}<span>${c.label}</span>
+      </a>`,
+    ).join('')}
+    <a class="tabbar-item" href="#/handleliste" ${active === 'handleliste' ? 'aria-current="page"' : ''}>
+      ${icon('handleliste')}<span>Handleliste</span>
+      ${n ? `<b class="tabbar-badge" aria-label="${n} oppskrifter">${n}</b>` : ''}
+    </a>`;
+}
+
+// ---------- List view ----------
+
+const activeFilterCount = () => Number(!!filters.maxTime) + Number(!!filters.effort);
+
+function resetFilters() {
+  filters.q = '';
+  filters.protein = null;
+  filters.maxTime = null;
+  filters.effort = null;
+}
+
+function filterSheetHtml() {
+  const opt = (label, pressed, data) => chip(label, pressed, data);
+  return `
+    <dialog class="sheet" id="filtersheet" aria-labelledby="filtersheet-title">
+      <div class="sheet-head">
+        <h2 id="filtersheet-title" tabindex="-1" autofocus>Filter</h2>
+        <button type="button" class="icon-btn" data-close>Lukk</button>
+      </div>
+      <h3 class="group-title">Tid</h3>
+      <div class="options" role="group" aria-label="Tid">
+        ${opt('Alle', !filters.maxTime, { time: '' })}
+        ${TIME_FILTERS.map((t) => opt(t.label, filters.maxTime === t.max, { time: t.max })).join('')}
+      </div>
+      <h3 class="group-title">Innsats</h3>
+      <div class="options" role="group" aria-label="Innsats">
+        ${opt('Alle', !filters.effort, { effort: '' })}
+        ${Object.entries(EFFORTS).map(([k, e]) => opt(e.label, filters.effort === k, { effort: k })).join('')}
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="sheet-reset">Nullstill</button>
+        <button type="button" class="btn primary" id="sheet-show" data-close></button>
+      </div>
+    </dialog>`;
+}
+
+function activeFiltersHtml() {
+  const items = [];
+  if (filters.maxTime) items.push([TIME_FILTERS.find((t) => t.max === filters.maxTime)?.label, 'time']);
+  if (filters.effort) items.push([EFFORTS[filters.effort]?.label, 'effort']);
+  if (!items.length) return '';
+  return `<div class="active-filters">${items
+    .map(([label, key]) => `<button type="button" class="chip removable" data-clear="${key}" aria-label="Fjern filteret ${esc(label)}">${esc(label)} <span aria-hidden="true">✕</span></button>`)
+    .join('')}</div>`;
 }
 
 function renderList() {
+  const info = courseInfo(filters.course);
   const inCourse = recipes.filter((r) => courseOf(r) === filters.course);
   const usedProteins = Object.keys(PROTEINS).filter((p) => inCourse.some((r) => r.protein.includes(p)));
-  const hasStaples = inCourse.some((r) => r.staple);
-  const courseCount = (c) => recipes.filter((r) => courseOf(r) === c).length;
   // A protein filter that does not exist in this tab would hide everything.
   if (filters.protein && !usedProteins.includes(filters.protein)) filters.protein = null;
-  if (filters.staple && !hasStaples) filters.staple = false;
+  const nFilters = activeFilterCount();
 
   app.innerHTML = `
-    <header class="top">
-      <div class="title-row">
-        <h1>Oppskrifter</h1>
-        <button type="button" class="icon-btn" id="shopmode" aria-pressed="${shopMode}">${esc(shopButtonLabel())}</button>
-      </div>
-      ${shopMode ? '<p class="mode-hint">Trykk på oppskriftene du vil handle til.</p>' : ''}
-      <div class="tabs" role="tablist" aria-label="Kategori">
-        ${[['hovedrett', 'Hovedretter'], ['tilbehør', 'Tilbehør'], ['bakst', 'Bakst']]
-          .map(
-            ([c, label]) =>
-              `<button type="button" role="tab" class="tab" data-course="${c}" aria-selected="${filters.course === c}">${label} <span>${courseCount(c)}</span></button>`,
-          )
-          .join('')}
-      </div>
-      <label class="visually-hidden" for="q">Søk i oppskrifter</label>
-      <input id="q" class="search" type="search" placeholder="Søk etter rett, ingrediens eller stikkord"
-        autocomplete="off" enterkeyhint="search" value="${esc(filters.q)}">
-      <div class="chips" role="group" aria-label="Filtrer på protein">
-        ${chip('Alle', !filters.protein, { protein: '' })}
-        ${usedProteins.map((p) => chip(PROTEINS[p], filters.protein === p, { protein: p })).join('')}
-      </div>
-      <div class="chips" role="group" aria-label="Filtrer på faste retter, tid og innsats">
-        ${hasStaples ? chip('Faste retter', filters.staple, { staple: '1' }) : ''}
-        ${TIME_FILTERS.map((t) => chip(t.label, filters.maxTime === t.max, { time: t.max })).join('')}
-        ${Object.entries(EFFORTS).map(([k, e]) => chip(e.label, filters.effort === k, { effort: k })).join('')}
-      </div>
+    <header class="list-head">
+      <h1>${esc(info.label)}</h1>
+      ${shopMode ? '' : '<button type="button" class="icon-btn" id="shopmode">Velg til handleliste</button>'}
     </header>
+    ${shopMode ? '<p class="mode-hint">Trykk på rettene du vil handle til.</p>' : ''}
+    <div class="top">
+      <div class="search-row">
+        <label class="visually-hidden" for="q">Søk i ${esc(info.label.toLowerCase())}</label>
+        <input id="q" class="search" type="search" placeholder="Søk i retter og ingredienser"
+          autocomplete="off" enterkeyhint="search" value="${esc(filters.q)}">
+        <button type="button" class="filter-btn${nFilters ? ' active' : ''}" id="openfilters" aria-haspopup="dialog">
+          Filter${nFilters ? ` <b class="badge">${nFilters}</b>` : ''}
+        </button>
+      </div>
+    </div>
+    ${
+      usedProteins.length > 1
+        ? `<div class="chips" role="group" aria-label="Filtrer på protein">
+             ${chip('Alle', !filters.protein, { protein: '' })}
+             ${usedProteins.map((p) => chip(PROTEINS[p], filters.protein === p, { protein: p })).join('')}
+           </div>`
+        : ''
+    }
+    ${activeFiltersHtml()}
     <p class="count" id="count"></p>
     <div class="card-sections${shopMode ? ' selecting' : ''}" id="cards"></div>
     ${
@@ -227,13 +304,8 @@ function renderList() {
            </div>`
         : ''
     }
+    ${filterSheetHtml()}
   `;
-
-  const q = app.querySelector('#q');
-  q.addEventListener('input', () => {
-    filters.q = q.value;
-    renderCards();
-  });
 
   const rerender = () => {
     const y = window.scrollY;
@@ -241,15 +313,14 @@ function renderList() {
     window.scrollTo(0, y);
   };
 
-  app.querySelectorAll('.tab').forEach((tab) =>
-    tab.addEventListener('click', () => {
-      filters.course = tab.dataset.course;
-      rerender();
-    }),
-  );
+  const q = app.querySelector('#q');
+  q.addEventListener('input', () => {
+    filters.q = q.value;
+    renderCards();
+  });
 
-  app.querySelector('#shopmode').addEventListener('click', () => {
-    shopMode = !shopMode;
+  app.querySelector('#shopmode')?.addEventListener('click', () => {
+    shopMode = true;
     rerender();
   });
   app.querySelector('#done')?.addEventListener('click', () => {
@@ -267,18 +338,48 @@ function renderList() {
     rerender();
   });
 
-  app.querySelectorAll('.chip').forEach((btn) =>
+  app.querySelectorAll('.chips .chip').forEach((btn) =>
     btn.addEventListener('click', () => {
-      const { protein, time, effort, staple } = btn.dataset;
-      if (staple !== undefined) filters.staple = !filters.staple;
-      if (protein !== undefined) filters.protein = protein || null;
-      if (time !== undefined) filters.maxTime = filters.maxTime === Number(time) ? null : Number(time);
-      if (effort !== undefined) filters.effort = filters.effort === effort ? null : effort;
-      const y = window.scrollY;
-      renderList();
-      window.scrollTo(0, y);
+      filters.protein = btn.dataset.protein || null;
+      rerender();
     }),
   );
+
+  app.querySelectorAll('[data-clear]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (btn.dataset.clear === 'time') filters.maxTime = null;
+      if (btn.dataset.clear === 'effort') filters.effort = null;
+      rerender();
+    }),
+  );
+
+  // Filter panel. Choices apply at once, so the count on the button is live.
+  const sheet = app.querySelector('#filtersheet');
+  const showBtn = sheet.querySelector('#sheet-show');
+  const syncSheet = () => {
+    sheet.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', String((Number(b.dataset.time) || null) === filters.maxTime)));
+    sheet.querySelectorAll('[data-effort]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.effort || null) === filters.effort)));
+    const n = recipes.filter(matches).length;
+    showBtn.textContent = n === 1 ? 'Vis 1 oppskrift' : `Vis ${n} oppskrifter`;
+  };
+  app.querySelector('#openfilters').addEventListener('click', () => {
+    syncSheet();
+    sheet.showModal();
+  });
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet || e.target.closest('[data-close]')) sheet.close();
+    const t = e.target.closest('[data-time]');
+    const f = e.target.closest('[data-effort]');
+    if (t) filters.maxTime = Number(t.dataset.time) || null;
+    if (f) filters.effort = f.dataset.effort || null;
+    if (t || f) syncSheet();
+  });
+  sheet.querySelector('#sheet-reset').addEventListener('click', () => {
+    filters.maxTime = null;
+    filters.effort = null;
+    syncSheet();
+  });
+  sheet.addEventListener('close', rerender);
 
   renderCards();
 }
@@ -320,7 +421,16 @@ function renderCards() {
     (hiddenChosen ? ` + ${hiddenChosen} valgt${hiddenChosen === 1 ? '' : 'e'} utenfor filteret` : '');
 
   if (!list.length) {
-    cards.innerHTML = `<p class="empty">${recipes.length ? 'Ingen oppskrifter passer søket.' : 'Ingen oppskrifter ennå.'}</p>`;
+    const filtered = filters.q || filters.protein || activeFilterCount();
+    cards.innerHTML = `
+      <div class="empty">
+        <p>${filtered ? 'Ingen oppskrifter passer søket og filtrene.' : 'Ingen oppskrifter her ennå.'}</p>
+        ${filtered ? '<button type="button" class="btn" id="resetall">Nullstill søk og filtre</button>' : ''}
+      </div>`;
+    cards.querySelector('#resetall')?.addEventListener('click', () => {
+      resetFilters();
+      renderList();
+    });
     return;
   }
 
@@ -334,7 +444,7 @@ function renderCards() {
     return;
   }
 
-  const restTitle = { tilbehør: 'Annet tilbehør', bakst: 'Annen bakst' }[filters.course] ?? 'Andre retter';
+  const restTitle = courseInfo(filters.course).rest;
   cards.innerHTML = `
     <section class="card-section staples" aria-labelledby="sec-staples">
       <h2 class="section-title" id="sec-staples">Faste retter <span>${staples.length}</span></h2>
@@ -408,7 +518,7 @@ function renderDetail(r) {
 
   app.innerHTML = `
     <nav class="bar">
-      <a class="icon-btn" href="#/" aria-label="Tilbake til alle oppskrifter">‹ Alle</a>
+      <a class="icon-btn" href="${courseHash(courseOf(r))}">‹ ${esc(courseInfo(courseOf(r)).label)}</a>
       ${canWake ? '<button type="button" class="icon-btn" id="wake" aria-pressed="false">Hold skjermen på</button>' : ''}
     </nav>
     <article class="detail">
@@ -667,11 +777,7 @@ function renderShop() {
   const done = toBuy.filter((it) => checked.has(it.key)).length;
 
   app.innerHTML = `
-    <nav class="bar narrow">
-      <a class="icon-btn" href="#/" aria-label="Tilbake til alle oppskrifter">‹ Oppskrifter</a>
-
-    </nav>
-    <article class="detail narrow">
+    <article class="detail narrow shop-page">
       <h1>Handleliste</h1>
       ${
         chosen.length
@@ -746,7 +852,7 @@ function renderShop() {
 
   app.querySelector('#more-recipes').addEventListener('click', () => {
     shopMode = true;
-    location.hash = '#/';
+    location.hash = courseHash(filters.course);
   });
 
   app.querySelectorAll('.shop-recipes li').forEach((li) => {
@@ -837,15 +943,20 @@ function renderShop() {
 function route() {
   if (wakeLock) wakeLock.release();
   const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const course = COURSES.find((c) => c.slug === id);
 
-  if (!id) {
-    document.title = 'Oppskrifter';
+  if (course) {
+    if (filters.course !== course.key) filters.protein = null;
+    filters.course = course.key;
+    document.title = course.key === 'hovedrett' ? 'Oppskrifter' : `${course.label} · Oppskrifter`;
+    renderTabbar(course.key);
     renderList();
-    window.scrollTo(0, listScroll);
+    window.scrollTo(0, listScroll[course.key] ?? 0);
     return;
   }
 
   if (id === 'handleliste') {
+    renderTabbar('handleliste');
     renderShop();
     window.scrollTo(0, 0);
     return;
@@ -853,14 +964,17 @@ function route() {
 
   const r = recipes.find((x) => x.id === id);
   if (!r) {
+    renderTabbar(null);
     app.innerHTML = `<p class="empty">Fant ikke oppskriften. <a href="#/">Gå til alle oppskrifter</a></p>`;
     return;
   }
+  renderTabbar(courseOf(r));
   renderDetail(r);
 }
 
 window.addEventListener('scroll', () => {
-  if (!location.hash.replace(/^#\/?/, '')) listScroll = window.scrollY;
+  const id = location.hash.replace(/^#\/?/, '');
+  if (COURSES.some((c) => c.slug === id)) listScroll[filters.course] = window.scrollY;
 }, { passive: true });
 
 async function init() {

@@ -3,6 +3,7 @@
   "title": "Pannelasagne",
   "description": "Lasagne i én gryte: kjøttdeig, tomatsaus og pasta som koker i sausen, toppet med smeltet mozzarella, gulost og parmesan. Ingen lag og ingen ovn.",
   "servings": 4,
+  "staple": true,
   "time": { "total": 45, "active": 20 },
   "effort": "enkel",
   "protein": ["storfe"],

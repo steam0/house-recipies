@@ -18,7 +18,7 @@ export const COURSES = ['hovedrett', 'tilbehør', 'bakst'];
 export const SOURCE_TYPES = ['notat', 'bok', 'nettside', 'instagram', 'tiktok', 'youtube', 'annet'];
 
 // Page names the app uses for its own views.
-const RESERVED_IDS = ['handleliste'];
+const RESERVED_IDS = ['handleliste', 'tilbehor', 'bakst'];
 
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
