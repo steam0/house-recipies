@@ -59,7 +59,9 @@ The caption often has the full ingredient list. The transcript and the frames fi
   - «smør» (note «usaltet», «kaldt»). «kremfløte» and «matfløte» are different products.
   - «hvetemel» (note «siktet»). «hvetemel tipo 00», «pizzamel» and sammalt flour are separate.
   - «soyasaus» (note «gjerne lett»). «mørk soyasaus» is separate.
-  - «riseddik», «Shaoxing-vin», «nøytral olje», «olivenolje».
+  - «riseddik», «Shaoxing-vin».
+  - «nøytral olje» for oil without taste: «olje», rapsolje, solsikkeolje, soyaolje, vegetabilsk olje. Put a preference in the note («f.eks. solsikkeolje»).
+  - Oils with taste keep their own name: «olivenolje», «sesamolje», «chiliolje». Olivenolje is never «nøytral olje».
   - «kjøttbuljong», «hønsebuljong», «grønnsaksbuljong», always `"unit": "terning"`.
   - «frisk ingefær» in ss or ts. «jasminris» for rice in bags.
   - «vann» (note «kaldt», «lunkent»).
