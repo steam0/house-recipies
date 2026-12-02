@@ -12,7 +12,7 @@
   "image": "kyllingsuppe-med-karri.jpg",
   "added": "2026-11-30",
   "ingredients": [
-    { "amount": 1, "unit": "stk", "name": "løk", "note": "hakket" },
+    { "amount": 1, "unit": "stk", "name": "gul løk", "note": "hakket" },
     { "amount": 1, "unit": "stk", "name": "eple", "note": "i terninger" },
     { "amount": 1, "unit": "ss", "name": "sterk karri" },
     { "amount": 1, "unit": "ss", "name": "smør" },
@@ -21,7 +21,9 @@
     { "amount": 3, "unit": "dl", "name": "matfløte" },
     { "amount": 1, "unit": "terning", "name": "grønnsaksbuljong" },
     { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "ca. 2 fileter, i biter" },
-    { "amount": null, "name": "salt, pepper og sukker", "note": "etter smak" }
+    { "amount": null, "name": "salt", "note": "etter smak" },
+    { "amount": null, "name": "pepper", "note": "etter smak" },
+    { "amount": null, "name": "sukker", "note": "etter smak" }
   ],
   "steps": [
     "Hakk løken. Skjær eplet i terninger og kyllingen i biter.",

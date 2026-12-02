@@ -31,14 +31,14 @@
         { "amount": 1.25, "unit": "dl", "name": "honning" },
         { "amount": 3.5, "unit": "dl", "name": "kyllingkraft" },
         { "amount": 1, "unit": "ts", "name": "mørk soyasaus" },
-        { "amount": 2, "unit": "ss", "name": "lett soyasaus" },
+        { "amount": 2, "unit": "ss", "name": "soyasaus", "note": "gjerne lett" },
         { "amount": 7, "unit": "fedd", "name": "hvitløk", "note": "finrevet eller finhakket" },
-        { "amount": 1, "unit": "ss", "name": "risvineddik", "note": "eller eplecidereddik" },
+        { "amount": 1, "unit": "ss", "name": "riseddik", "note": "eller eplecidereddik" },
         { "amount": 0.5, "unit": "ts", "name": "pepper" },
         { "amount": null, "name": "chiliflak", "note": "en klype, valgfritt" },
         { "amount": 1.5, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
-        { "amount": 2, "unit": "ss", "name": "kaldt vann" },
-        { "amount": 2, "unit": "ss", "name": "kaldt smør" },
+        { "amount": 2, "unit": "ss", "name": "vann", "note": "kaldt" },
+        { "amount": 2, "unit": "ss", "name": "smør", "note": "kaldt" },
         { "amount": null, "name": "frisk persille", "note": "hakket, til pynt" }
       ]
     },
@@ -48,16 +48,18 @@
         { "amount": 250, "unit": "g", "name": "aspargesbønner", "note": "rensket" },
         { "amount": 1, "unit": "ss", "name": "olivenolje" },
         { "amount": 2, "unit": "ss", "name": "vann" },
-        { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+        { "amount": null, "name": "salt", "note": "etter smak" },
+        { "amount": null, "name": "pepper", "note": "etter smak" }
       ]
     },
     {
       "group": "Potetmos",
       "items": [
         { "amount": 1, "unit": "kg", "name": "poteter", "note": "skrelt, gjerne melne" },
-        { "amount": 110, "unit": "g", "name": "usaltet smør", "note": "romtemperert" },
+        { "amount": 110, "unit": "g", "name": "smør", "note": "usaltet, romtemperert" },
         { "amount": 1, "unit": "dl", "name": "kremfløte", "note": "romtemperert, mer ved behov" },
-        { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+        { "amount": null, "name": "salt", "note": "etter smak" },
+        { "amount": null, "name": "pepper", "note": "etter smak" }
       ]
     }
   ],

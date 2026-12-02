@@ -26,7 +26,8 @@
         { "amount": 0.67, "unit": "stk", "name": "lime", "note": "saften" },
         { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "hakket, mesteparten her og resten i salaten" },
         { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, knust" },
-        { "amount": null, "name": "salt og pepper" }
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" }
       ]
     },
     {

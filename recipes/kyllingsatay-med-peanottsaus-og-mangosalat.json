@@ -18,7 +18,7 @@
         { "amount": 500, "unit": "g", "name": "kyllingfilet" },
         { "amount": 1, "unit": "dl", "name": "ketjap manis", "note": "søt soyasaus" },
         { "amount": 1, "unit": "ss", "name": "sambal oelek", "note": "chilipasta" },
-        { "amount": 2, "unit": "ss", "name": "soyaolje", "note": "eller annen nøytral olje" },
+        { "amount": 2, "unit": "ss", "name": "solsikkeolje", "note": "eller annen nøytral olje" },
         { "amount": 1, "unit": "ss", "name": "sesamolje" },
         { "amount": 1, "unit": "ss", "name": "frisk ingefær", "note": "revet" },
         { "amount": 1, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },

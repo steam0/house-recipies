@@ -15,7 +15,7 @@
     {
       "group": "Gryte",
       "items": [
-        { "amount": 1, "unit": "ss", "name": "olje" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje" },
         { "amount": 1, "unit": "ss", "name": "smør" },
         { "amount": 1, "unit": "stk", "name": "gul løk", "note": "hakket" },
         { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
@@ -33,7 +33,7 @@
         { "amount": 1, "unit": "ts", "name": "malt spisskummen" },
         { "amount": 1, "unit": "ts", "name": "malt bukkehornkløver", "note": "valgfritt" },
         { "amount": 1, "unit": "ts", "name": "salt" },
-        { "amount": 0.25, "unit": "ts", "name": "svart pepper" }
+        { "amount": 0.25, "unit": "ts", "name": "pepper" }
       ]
     },
     {

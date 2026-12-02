@@ -25,7 +25,7 @@
       "items": [
         { "amount": 150, "unit": "g", "name": "surdeigsstarter", "note": "matet, fra over", "buy": false },
         { "amount": 150, "unit": "g", "name": "sammalt fin hvete" },
-        { "amount": 350, "unit": "g", "name": "siktet hvetemel" },
+        { "amount": 350, "unit": "g", "name": "hvetemel", "note": "siktet" },
         { "amount": 350, "unit": "g", "name": "vann", "note": "lunkent" },
         { "amount": 2, "unit": "ts", "name": "salt" },
         { "amount": null, "name": "semule", "note": "til pizzaspaden" }

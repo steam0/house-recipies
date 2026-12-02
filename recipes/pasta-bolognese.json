@@ -20,11 +20,13 @@
         { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
         { "amount": 2, "unit": "ss", "name": "tomatpuré", "note": "valgfritt, anslått" },
         { "amount": 2, "unit": "boks", "name": "hakkede tomater" },
-        { "amount": 1, "unit": "stk", "name": "kjøttbuljongterning", "note": "anslått" },
+        { "amount": 1, "unit": "terning", "name": "kjøttbuljong", "note": "anslått" },
         { "amount": 1, "unit": "ts", "name": "tørket oregano" },
         { "amount": 1, "unit": "ts", "name": "tørket basilikum" },
         { "amount": 0.25, "unit": "ts", "name": "kajennepepper" },
-        { "amount": null, "name": "salt, pepper og sukker", "note": "etter smak" },
+        { "amount": null, "name": "salt", "note": "etter smak" },
+        { "amount": null, "name": "pepper", "note": "etter smak" },
+        { "amount": null, "name": "sukker", "note": "etter smak" },
         { "amount": null, "name": "vann", "note": "etter behov" }
       ]
     },

@@ -19,7 +19,7 @@
         { "amount": 1, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
         { "amount": 0.25, "unit": "ts", "name": "natron" },
         { "amount": 1, "unit": "ss", "name": "Shaoxing-vin", "note": "kinesisk risvin, eller tørr sherry" },
-        { "amount": 1, "unit": "ss", "name": "lys soyasaus" },
+        { "amount": 1, "unit": "ss", "name": "soyasaus" },
         { "amount": 1, "unit": "ts", "name": "mørk soyasaus", "note": "eller 1 ts soyasaus og en klype brunt sukker" },
         { "amount": 0.25, "unit": "ts", "name": "hvit pepper" }
       ]
@@ -28,11 +28,11 @@
       "group": "Saus",
       "items": [
         { "amount": 1, "unit": "ss", "name": "østerssaus" },
-        { "amount": 2, "unit": "ss", "name": "lys soyasaus" },
+        { "amount": 2, "unit": "ss", "name": "soyasaus" },
         { "amount": 1, "unit": "ts", "name": "mørk soyasaus", "note": "eller 1 ts soyasaus og en klype brunt sukker" },
         { "amount": 1, "unit": "ss", "name": "sukker", "note": "eller søtningsmiddel" },
         { "amount": 0.8, "unit": "dl", "name": "vann" },
-        { "amount": 1, "unit": "ts", "name": "hønsebuljongpulver", "note": "eller ½ buljongterning" },
+        { "amount": 0.5, "unit": "terning", "name": "hønsebuljong", "note": "eller 1 ts buljongpulver" },
         { "amount": 1, "unit": "ts", "name": "sesamolje" },
         { "amount": 0.5, "unit": "ts", "name": "hvit pepper" }
       ]
@@ -40,7 +40,7 @@
     {
       "group": "Til woken",
       "items": [
-        { "amount": 1, "unit": "stk", "name": "stor løk", "note": "i skiver" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "stor, i skiver" },
         { "amount": 5, "unit": "stk", "name": "vårløk", "note": "i biter på 5 cm" },
         { "amount": 4, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
         { "amount": 2, "unit": "ts", "name": "frisk ingefær", "note": "revet" },

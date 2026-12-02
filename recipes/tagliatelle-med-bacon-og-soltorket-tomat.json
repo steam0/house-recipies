@@ -20,7 +20,8 @@
     { "amount": 3, "unit": "dl", "name": "kremfløte", "note": "eller matfløte" },
     { "amount": 75, "unit": "g", "name": "parmesan", "note": "finrevet" },
     { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "anslått" },
-    { "amount": null, "name": "salt og pepper", "note": "etter smak" },
+    { "amount": null, "name": "salt", "note": "etter smak" },
+    { "amount": null, "name": "pepper", "note": "etter smak" },
     { "amount": null, "name": "chiliflak", "note": "2–4 klyper, til servering" },
     { "amount": 50, "unit": "g", "name": "parmesan", "note": "revet, til servering" }
   ],

@@ -13,11 +13,12 @@
   "video": "brun-saus.mp4",
   "added": "2026-11-30",
   "ingredients": [
-    { "amount": 2, "unit": "ss", "name": "usaltet smør" },
+    { "amount": 2, "unit": "ss", "name": "smør", "note": "usaltet" },
     { "amount": 3, "unit": "ss", "name": "hvetemel", "note": "2 ss, pluss ca. 1 ss hvis jevningen er tynn" },
-    { "amount": 5, "unit": "dl", "name": "iskaldt vann", "note": "eller kald kraft" },
-    { "amount": 1, "unit": "stk", "name": "buljongterning", "note": "kjøtt eller grønnsak, smuldret" },
-    { "amount": null, "name": "salt og pepper", "note": "etter smak" }
+    { "amount": 5, "unit": "dl", "name": "vann", "note": "iskaldt, eller kald kraft" },
+    { "amount": 1, "unit": "terning", "name": "kjøttbuljong", "note": "eller grønnsaksbuljong, smuldret" },
+    { "amount": null, "name": "salt", "note": "etter smak" },
+    { "amount": null, "name": "pepper", "note": "etter smak" }
   ],
   "steps": [
     "Sett vannet i kjøleskapet eller fryseren, så det er iskaldt. Mål opp smør og mel.",

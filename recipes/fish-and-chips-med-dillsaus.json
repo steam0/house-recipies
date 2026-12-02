@@ -20,7 +20,7 @@
         { "amount": 12, "unit": "stk", "name": "sylteagurkskiver", "note": "10–15 skiver, finhakket" },
         { "amount": 1, "unit": "ss", "name": "sitronsaft" },
         { "amount": 0.5, "unit": "ts", "name": "salt" },
-        { "amount": 0.5, "unit": "ts", "name": "svart pepper" }
+        { "amount": 0.5, "unit": "ts", "name": "pepper" }
       ]
     },
     {
@@ -40,7 +40,7 @@
       "items": [
         { "amount": 700, "unit": "g", "name": "torskefilet", "note": "uten skinn og bein" },
         { "amount": 1, "unit": "ts", "name": "salt", "note": "pluss litt til etter steking" },
-        { "amount": null, "name": "svart pepper" },
+        { "amount": null, "name": "pepper" },
         { "amount": 1, "unit": "dl", "name": "hvetemel", "note": "til å vende fisken i, anslått" },
         { "amount": 1.5, "unit": "l", "name": "nøytral olje", "note": "til frityr, anslått" }
       ]
@@ -51,7 +51,7 @@
         { "amount": 1, "unit": "ts", "name": "røkt paprikapulver" },
         { "amount": 1, "unit": "ts", "name": "løkpulver" },
         { "amount": 1, "unit": "ts", "name": "hvitløkspulver" },
-        { "amount": 1, "unit": "ts", "name": "svart pepper" },
+        { "amount": 1, "unit": "ts", "name": "pepper" },
         { "amount": 1, "unit": "ts", "name": "kajennepepper", "note": "1–3 ts etter hvor sterkt du vil ha det" },
         { "amount": 1, "unit": "ss", "name": "brunt sukker", "note": "½ ss gir mindre søtt" },
         { "amount": 1.5, "unit": "dl", "name": "varm frityrolje", "note": "fra kjelen", "buy": false }

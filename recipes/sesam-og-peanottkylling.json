@@ -19,7 +19,7 @@
         { "amount": 3, "unit": "ss", "name": "soyasaus", "note": "gjerne lett" },
         { "amount": 1.5, "unit": "ts", "name": "løkpulver" },
         { "amount": 0.5, "unit": "ts", "name": "chiliflak", "note": "valgfritt" },
-        { "amount": 0.5, "unit": "ts", "name": "svart pepper" },
+        { "amount": 0.5, "unit": "ts", "name": "pepper" },
         { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "revet" },
         { "amount": 1, "unit": "ts", "name": "natron" },
         { "amount": 1.5, "unit": "ss", "name": "maisstivelse", "note": "f.eks. Maizena" },
@@ -36,7 +36,7 @@
         { "amount": 1.5, "unit": "ts", "name": "sesamolje" },
         { "amount": 3, "unit": "ss", "name": "peanøttsmør" },
         { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "revet" },
-        { "amount": 3, "unit": "ss", "name": "usaltet smør" }
+        { "amount": 3, "unit": "ss", "name": "smør", "note": "usaltet" }
       ]
     },
     {

@@ -50,6 +50,20 @@ The caption often has the full ingredient list. The transcript and the frames fi
 - Kyllingfilet is always 500 g, and kyllinglårfilet (boneless thighs, with or without skin) is always 600 g for our 4 servings, whatever the source says.
 - Fresh koriander is ½ plante for 4 servings: `{ "amount": 0.5, "unit": "plante", "name": "frisk koriander" }`. If a recipe uses it in two places, split the half between them.
 - Give meat and fish in grams, and put the piece count in the note: `{ "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "ca. 2 fileter" }`. The app scales the amount, not the note.
+- Garlic is always `"unit": "fedd"`, also when the source says «1 hode» (count about 10 fedd per hode).
+- Use the standard ingredient names below, so the shopping list adds them up. Put variants in the note, not the name:
+  - «pepper» (note «nykvernet», «grovkvernet»). «hvit pepper» is a separate product.
+  - «salt» (note «fint», «flaksalt»), «sukker», «brunt sukker».
+  - «gul løk» (note «stor»). «rødløk», «sjalottløk» and «vårløk» are separate.
+  - «gulrøtter» in stk, also for one.
+  - «smør» (note «usaltet», «kaldt»). «kremfløte» and «matfløte» are different products.
+  - «hvetemel» (note «siktet»). «hvetemel tipo 00», «pizzamel» and sammalt flour are separate.
+  - «soyasaus» (note «gjerne lett»). «mørk soyasaus» is separate.
+  - «riseddik», «Shaoxing-vin», «nøytral olje», «olivenolje».
+  - «kjøttbuljong», «hønsebuljong», «grønnsaksbuljong», always `"unit": "terning"`.
+  - «frisk ingefær» in ss or ts. «jasminris» for rice in bags.
+  - «vann» (note «kaldt», «lunkent»).
+- Salt, pepper and sugar are always separate ingredients, never «salt og pepper». The build fails otherwise.
 - Use `"amount": null` for «etter smak» and similar.
 
 ## 3. Write `recipes/<id>.json`

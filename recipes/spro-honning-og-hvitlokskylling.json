@@ -29,7 +29,7 @@
       "group": "Glasur",
       "items": [
         { "amount": 3, "unit": "ss", "name": "smør" },
-        { "amount": 1.5, "unit": "stk", "name": "hel hvitløk", "note": "hele hoder, finhakket" },
+        { "amount": 15, "unit": "fedd", "name": "hvitløk", "note": "ca. 1 ½ hode, finhakket" },
         { "amount": 1.5, "unit": "ss", "name": "soyasaus" },
         { "amount": 1.5, "unit": "ss", "name": "honning" }
       ]
@@ -55,7 +55,7 @@
   ],
   "tips": [
     "Lårfilet med skinn er vanskelig å finne i norske butikker. Kjøp hele kyllinglår, og ta ut beinet selv. Du kan også bruke lårfilet uten skinn. Da blir kyllingen mindre sprø, men fortsatt god.",
-    "Ja, det skal være hele hvitløkshoder i glasuren. Hvitløken blir mild når den freses i smør.",
+    "Ja, det skal være så mye hvitløk i glasuren, ca. 1 ½ hode. Hvitløken blir mild når den freses i smør.",
     "Kyllingen er gjennomstekt når den er 74 °C inni.",
     "Rester blir sprø igjen hvis du varmer dem i stekepanne."
   ]

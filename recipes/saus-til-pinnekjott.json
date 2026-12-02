@@ -16,7 +16,7 @@
     { "amount": 3, "unit": "ss", "name": "hvetemel", "note": "anslått" },
     { "amount": 6, "unit": "dl", "name": "kraft fra pinnekjøttet", "note": "gjerne fra røkt pinnekjøtt, anslått", "buy": false },
     { "amount": null, "name": "hvit pepper", "note": "etter smak" },
-    { "amount": 1, "unit": "dl", "name": "fløte", "note": "anslått" },
+    { "amount": 1, "unit": "dl", "name": "kremfløte", "note": "anslått" },
     { "amount": 1, "unit": "ts", "name": "sukker", "note": "anslått" },
     { "amount": 1, "unit": "ts", "name": "eddik", "note": "anslått" }
   ],

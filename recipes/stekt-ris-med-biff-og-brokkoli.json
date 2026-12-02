@@ -18,7 +18,7 @@
         { "amount": 500, "unit": "g", "name": "biff", "note": "gjerne entrecôte, i tynne skiver" },
         { "amount": 1, "unit": "ss", "name": "soyasaus" },
         { "amount": 1, "unit": "ts", "name": "sesamolje" },
-        { "amount": 1, "unit": "ts", "name": "kinesisk risvin", "note": "Shaoxing, eller tørr sherry" },
+        { "amount": 1, "unit": "ts", "name": "Shaoxing-vin", "note": "kinesisk risvin, eller tørr sherry" },
         { "amount": 0.5, "unit": "ts", "name": "natron" },
         { "amount": 0.5, "unit": "ts", "name": "salt" },
         { "amount": 0.5, "unit": "ts", "name": "pepper" },

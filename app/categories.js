@@ -39,7 +39,7 @@ const PANTRY = new Set([
   // Flour, thickening and raising agents
   'hvetemel', 'potetmel', 'maisstivelse', 'hvit jevning', 'jevning', 'natron', 'bakepulver',
   // Oil and water
-  'olje', 'nøytral olje', 'olivenolje', 'soyaolje',
+  'olje', 'nøytral olje', 'olivenolje', 'solsikkeolje',
   'vann', 'kaldt vann', 'iskaldt vann',
   // Spice mixes we always have
   'tacokrydder',

@@ -17,10 +17,11 @@
       "items": [
         { "amount": 900, "unit": "g", "name": "kyllinglår med bein og skinn", "note": "ca. 6 overlår" },
         { "amount": 1, "unit": "kg", "name": "poteter", "note": "skrelt, i store båter" },
-        { "amount": 1, "unit": "stk", "name": "stor løk", "note": "i skiver" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "stor, i skiver" },
         { "amount": 2, "unit": "ss", "name": "olivenolje", "note": "anslått" },
         { "amount": 2, "unit": "ts", "name": "tørket oregano", "note": "anslått" },
-        { "amount": null, "name": "salt og pepper" },
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" },
         { "amount": null, "name": "frisk persille", "note": "hakket, til servering" }
       ]
     },
@@ -33,7 +34,8 @@
         { "amount": 5, "unit": "dl", "name": "kyllingkraft" },
         { "amount": 1, "unit": "ss", "name": "honning", "note": "anslått" },
         { "amount": 1, "unit": "ts", "name": "dijonsennep" },
-        { "amount": null, "name": "salt og pepper" }
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" }
       ]
     }
   ],

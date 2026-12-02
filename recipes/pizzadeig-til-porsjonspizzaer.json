@@ -11,10 +11,10 @@
   "source": { "type": "notat", "name": "Oppskrift fra Liam" },
   "added": "2026-11-30",
   "ingredients": [
-    { "amount": 350, "unit": "g", "name": "kaldt vann" },
+    { "amount": 350, "unit": "g", "name": "vann", "note": "kaldt" },
     { "amount": 0.5, "unit": "pose", "name": "tørrgjær", "note": "ca. 5 g" },
     { "amount": 0.5, "unit": "ts", "name": "sukker", "note": "valgfritt" },
-    { "amount": 12, "unit": "g", "name": "fint salt" },
+    { "amount": 12, "unit": "g", "name": "salt", "note": "fint" },
     { "amount": 575, "unit": "g", "name": "hvetemel tipo 00", "note": "eller 500 g vanlig hvetemel" },
     { "amount": null, "name": "olivenolje", "note": "litt, til deigen og bollene" }
   ],

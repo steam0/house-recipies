@@ -20,10 +20,10 @@
         { "amount": 0.5, "unit": "ts", "name": "hvit pepper" },
         { "amount": 1, "unit": "ts", "name": "five spice" },
         { "amount": 0.5, "unit": "ts", "name": "hvitløkspulver" },
-        { "amount": 1, "unit": "stk", "name": "ingefær", "note": "bit på ca. 3 cm, i skiver" },
-        { "amount": 1, "unit": "stk", "name": "løk", "note": "delt i fire" },
+        { "amount": 2, "unit": "ss", "name": "frisk ingefær", "note": "i skiver, ca. 3 cm bit" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "delt i fire" },
         { "amount": 5, "unit": "fedd", "name": "hvitløk", "note": "hele" },
-        { "amount": 1, "unit": "stk", "name": "gulrot", "note": "i skiver" },
+        { "amount": 1, "unit": "stk", "name": "gulrøtter", "note": "i skiver" },
         { "amount": 2, "unit": "dl", "name": "vann" }
       ]
     },
@@ -33,7 +33,7 @@
         { "amount": 1, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
         { "amount": 2, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
         { "amount": 1, "unit": "stk", "name": "sitrongress", "note": "den nederste delen, finhakket" },
-        { "amount": 0.5, "unit": "dl", "name": "lys soyasaus" },
+        { "amount": 0.5, "unit": "dl", "name": "soyasaus" },
         { "amount": 1, "unit": "dl", "name": "brunt sukker" },
         { "amount": 0.5, "unit": "dl", "name": "hoisinsaus" },
         { "amount": 1, "unit": "ss", "name": "riseddik" },

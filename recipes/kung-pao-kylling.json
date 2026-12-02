@@ -20,7 +20,8 @@
         { "amount": 1, "unit": "ss", "name": "mørk soyasaus", "note": "eller 2 ts soyasaus og ½ ts mørk sirup" },
         { "amount": 2, "unit": "ts", "name": "maisstivelse", "note": "f.eks. Maizena" },
         { "amount": 1, "unit": "ts", "name": "natron" },
-        { "amount": null, "name": "salt og pepper" }
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" }
       ]
     },
     {
@@ -43,7 +44,7 @@
         { "amount": 1, "unit": "ss", "name": "frisk ingefær", "note": "finhakket eller revet, anslått" },
         { "amount": 2, "unit": "stk", "name": "rød chili", "note": "i skiver, eller 1 rød paprika i biter for en mild rett, anslått" },
         { "amount": 4, "unit": "stk", "name": "vårløk", "note": "anslått" },
-        { "amount": 1, "unit": "stk", "name": "løk", "note": "i biter, anslått" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "i biter, anslått" },
         { "amount": 1, "unit": "ts", "name": "malt sichuanpepper", "note": "eller ½ ts grovkvernet svart pepper" },
         { "amount": 50, "unit": "g", "name": "usaltede peanøtter", "note": "anslått" },
         { "amount": 2, "unit": "ss", "name": "nøytral olje", "note": "anslått" }

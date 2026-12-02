@@ -14,7 +14,7 @@
     { "amount": 600, "unit": "g", "name": "kyllinglårfilet", "note": "uten bein, i biter" },
     { "amount": 2, "unit": "ss", "name": "olivenolje" },
     { "amount": 1, "unit": "stk", "name": "sitron", "note": "saft og revet skall" },
-    { "amount": 1, "unit": "ss", "name": "grovkvernet svart pepper" },
+    { "amount": 1, "unit": "ss", "name": "pepper", "note": "grovkvernet" },
     { "amount": 1, "unit": "ts", "name": "salt" },
     { "amount": 1, "unit": "ts", "name": "hvitløkspulver" },
     { "amount": 1, "unit": "ts", "name": "løkpulver" },

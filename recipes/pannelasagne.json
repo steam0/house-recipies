@@ -18,7 +18,7 @@
       "items": [
         { "amount": 400, "unit": "g", "name": "kjøttdeig", "note": "eller italiensk pølse uten skinn" },
         { "amount": 1, "unit": "ss", "name": "olivenolje", "note": "anslått" },
-        { "amount": 1, "unit": "stk", "name": "løk", "note": "hakket" },
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "hakket" },
         { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "knust, forslag" },
         { "amount": 1, "unit": "ts", "name": "tørket oregano", "note": "forslag" },
         { "amount": 1, "unit": "ts", "name": "tørket basilikum", "note": "forslag" },
@@ -27,8 +27,10 @@
         { "amount": 1, "unit": "boks", "name": "grovhakkede tomater" },
         { "amount": 1, "unit": "boks", "name": "finhakkede tomater", "note": "f.eks. Mutti Polpa" },
         { "amount": 2.5, "unit": "dl", "name": "vann", "note": "anslått, mer ved behov" },
-        { "amount": 1, "unit": "stk", "name": "buljongterning" },
-        { "amount": null, "name": "salt, pepper og sukker", "note": "etter smak" }
+        { "amount": 1, "unit": "terning", "name": "kjøttbuljong" },
+        { "amount": null, "name": "salt", "note": "etter smak" },
+        { "amount": null, "name": "pepper", "note": "etter smak" },
+        { "amount": null, "name": "sukker", "note": "etter smak" }
       ]
     },
     {

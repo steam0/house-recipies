@@ -18,7 +18,8 @@
         { "amount": 0.67, "unit": "stk", "name": "lime", "note": "saften" },
         { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "hakket" },
         { "amount": 3, "unit": "fedd", "name": "hvitløk", "note": "2–3 fedd, knust" },
-        { "amount": null, "name": "salt og pepper" }
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" }
       ]
     },
     {
@@ -26,7 +27,7 @@
       "items": [
         { "amount": 500, "unit": "g", "name": "kyllingfilet" },
         { "amount": 1, "unit": "pose", "name": "tacokrydder", "note": "anslått" },
-        { "amount": 2, "unit": "ss", "name": "olje", "note": "anslått" }
+        { "amount": 2, "unit": "ss", "name": "nøytral olje", "note": "anslått" }
       ]
     },
     {
@@ -35,8 +36,9 @@
         { "amount": 1, "unit": "stk", "name": "rød paprika", "note": "i strimler" },
         { "amount": 1, "unit": "stk", "name": "grønn paprika", "note": "i strimler" },
         { "amount": 1, "unit": "stk", "name": "gul løk", "note": "i strimler" },
-        { "amount": 1, "unit": "ss", "name": "olje", "note": "anslått" },
-        { "amount": null, "name": "salt og pepper" }
+        { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "anslått" },
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" }
       ]
     },
     {

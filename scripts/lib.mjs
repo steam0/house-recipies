@@ -96,6 +96,13 @@ function validate(r, file, errors) {
     for (const g of r.ingredients) {
       for (const item of g.items) {
         if (typeof item?.name !== 'string' || !item.name.trim()) err('every ingredient needs a "name"');
+        const name = String(item?.name ?? '').trim().toLowerCase();
+        // Garlic is always counted in cloves, so the shopping list can add it up.
+        if (name === 'hvitløk' && item.amount != null && item.unit !== 'fedd') err('"hvitløk" must use "unit": "fedd"');
+        // Salt, pepper and sugar are separate ingredients, so the shopping list merges them.
+        if (/\b(salt|pepper|sukker)\b.*\b(og|,)\b.*\b(salt|pepper|sukker)\b|\b(salt|pepper|sukker)\b\s*(og|,)\s*\b(salt|pepper|sukker)\b/.test(name)) {
+          err(`ingredient "${item.name}": list salt, pepper and sugar as separate ingredients`);
+        }
         if (item?.buy !== undefined && typeof item.buy !== 'boolean') err(`ingredient "${item?.name}": "buy" must be true or false`);
         if (item?.amount !== undefined && item.amount !== null && !(typeof item.amount === 'number' && item.amount > 0)) {
           err(`ingredient "${item?.name}": "amount" must be a positive number or null`);

@@ -15,8 +15,9 @@
       "group": "Kylling og grønnsaker",
       "items": [
         { "amount": 500, "unit": "g", "name": "kyllingfilet", "note": "hele fileter" },
-        { "amount": null, "name": "salt og pepper" },
-        { "amount": 1, "unit": "ss", "name": "olje", "note": "til steking, anslått" },
+        { "amount": null, "name": "salt" },
+        { "amount": null, "name": "pepper" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "til steking, anslått" },
         { "amount": 1, "unit": "stk", "name": "rødløk", "note": "i strimler" },
         { "amount": 1, "unit": "stk", "name": "rød paprika", "note": "i små biter" },
         { "amount": 12, "unit": "stk", "name": "cherrytomater", "note": "i små biter" },
@@ -28,14 +29,14 @@
       "items": [
         { "amount": 3, "unit": "dl", "name": "matfløte" },
         { "amount": 2, "unit": "ts", "name": "rød pesto", "note": "store teskjeer" },
-        { "amount": 1, "unit": "stk", "name": "kyllingbuljongterning", "note": "smuldret, anslått" },
+        { "amount": 1, "unit": "terning", "name": "hønsebuljong", "note": "smuldret, anslått" },
         { "amount": 75, "unit": "g", "name": "parmesan", "note": "revet, litt holdes av til toppen" }
       ]
     },
     {
       "group": "Til servering",
       "items": [
-        { "amount": 1, "unit": "pose", "name": "ris", "note": "boil-in-bag à 125 g" }
+        { "amount": 1, "unit": "pose", "name": "jasminris", "note": "boil-in-bag à 125 g" }
       ]
     }
   ],

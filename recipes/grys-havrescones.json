@@ -17,7 +17,7 @@
     { "amount": 1, "unit": "ts", "name": "vaniljesukker" },
     { "amount": 0.5, "unit": "ts", "name": "salt" },
     { "amount": 0.5, "unit": "dl", "name": "sukker" },
-    { "amount": 75, "unit": "g", "name": "meierismør" },
+    { "amount": 75, "unit": "g", "name": "smør" },
     { "amount": 3, "unit": "dl", "name": "naturell yoghurt" }
   ],
   "steps": [

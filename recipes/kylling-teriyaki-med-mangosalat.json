@@ -28,7 +28,7 @@
         { "amount": 1, "unit": "ss", "name": "hvit jevning", "note": "eller maisstivelse" },
         { "amount": 1, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
         { "amount": 1, "unit": "ts", "name": "frisk ingefær", "note": "revet" },
-        { "amount": 1, "unit": "ts", "name": "nykvernet pepper" }
+        { "amount": 1, "unit": "ts", "name": "pepper", "note": "nykvernet" }
       ]
     },
     {

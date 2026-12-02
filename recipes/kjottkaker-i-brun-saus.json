@@ -18,7 +18,7 @@
         { "amount": 8, "unit": "stk", "name": "poteter", "note": "2 per person" },
         { "amount": 2, "unit": "stk", "name": "gulrøtter" },
         { "amount": 0.5, "unit": "stk", "name": "brokkoli" },
-        { "amount": 1, "unit": "stk", "name": "løk", "note": "delt i 2 eller 4, valgfritt" }
+        { "amount": 1, "unit": "stk", "name": "gul løk", "note": "delt i 2 eller 4, valgfritt" }
       ]
     },
     {
@@ -27,7 +27,7 @@
         { "amount": 3, "unit": "ss", "name": "smør", "note": "anslått" },
         { "amount": 3, "unit": "ss", "name": "hvetemel", "note": "anslått" },
         { "amount": 6, "unit": "dl", "name": "vann" },
-        { "amount": 1, "unit": "stk", "name": "buljongterning" },
+        { "amount": 1, "unit": "terning", "name": "kjøttbuljong" },
         { "amount": 1, "unit": "ss", "name": "soyasaus", "note": "1–2 ss" },
         { "amount": null, "name": "pepper", "note": "etter smak" },
         { "amount": null, "name": "Gastromat", "note": "etter smak" }
