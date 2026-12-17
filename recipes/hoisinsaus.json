@@ -1,0 +1,36 @@
+{
+  "id": "hoisinsaus",
+  "title": "Hoisinsaus",
+  "description": "Hjemmelaget hoisinsaus som er søt, sur og salt på en gang. Til sprø and, kinesiske pannekaker, vårruller og wok. Gir ca. 6 dl og holder seg i minst 3 uker i kjøleskapet.",
+  "servings": 4,
+  "course": "tilbehør",
+  "time": { "total": 30, "active": 10 },
+  "effort": "enkel",
+  "protein": ["vegansk"],
+  "tags": ["saus", "tilbehør"],
+  "source": { "type": "nettside", "url": "https://gladkokken.no/en/recipes/hoisin-sauce-one-of-asia-most-popular-sauces", "name": "Gladkokken" },
+  "image": "hoisinsaus.jpg",
+  "added": "2026-12-17",
+  "ingredients": [
+    { "amount": 2, "unit": "dl", "name": "soyasaus" },
+    { "amount": 1, "unit": "dl", "name": "riseddik" },
+    { "amount": 1, "unit": "dl", "name": "sesamolje" },
+    { "amount": 1, "unit": "dl", "name": "honning" },
+    { "amount": 2, "unit": "ss", "name": "brunt sukker" },
+    { "amount": 1, "unit": "ts", "name": "sambal oelek", "note": "eller annen chilipasta" },
+    { "amount": 2, "unit": "ss", "name": "peanøttsmør" },
+    { "amount": 0.5, "unit": "ts", "name": "pepper", "note": "malt svart" },
+    { "amount": 2, "unit": "fedd", "name": "hvitløk", "note": "knust" }
+  ],
+  "steps": [
+    "Knus hvitløken.",
+    "Ha alle ingrediensene i en kjele, og la sausen koke i 5 minutter under omrøring.",
+    "Sil sausen, så bitene av hvitløk og peanøtter blir igjen i silen.",
+    "La sausen avkjøles. Hell den på et rent syltetøyglass, og sett den i kjøleskapet."
+  ],
+  "tips": [
+    "Holder seg i minst 3 uker i kjøleskapet.",
+    "Passer til sprø and, kinesiske pannekaker, vårruller og wok, og til asiatisk ribbe.",
+    "Honning er ikke anbefalt for barn under 1 år."
+  ]
+}

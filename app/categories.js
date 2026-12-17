@@ -20,7 +20,7 @@ const RULES = [
   ['Krydder', /^salt\b|karri$|gastromat/],
   ['Frysevarer', /pommes|frossen|frosne/],
   ['Tørrvarer', /kokosmelk|peanøttsmør|soltørket|sylteagurk|hakkede tomater|hermetisk|tomatpure|sprøstekt|naan|tortilla|havregryn|semule|gjær|tipo|sammalt|^pasta|lasagne|tacolefse|tagliatelle|spagetti|spaghetti|nudler|(^|\s|jasmin|basmati)ris$|mel$|maisstivelse|sukker|honning|peanøtter|nøtter|sesamfrø|bakepulver|natron|jevning/],
-  ['Sauser og oljer', /kraft|buljong|saus|soya|olje|eddik|balsamico|ketjap|sambal|pesto|tamarind|chili crisp|vin$|sirup|sennep/],
+  ['Sauser og oljer', /kraft|buljong|saus|soya|olje|eddik|balsamico|ketjap|sambal|pesto|tamarind|chili crisp|sriracha|vin$|sirup|sennep/],
   ['Krydder', /pulver|krydder|pepper|chiliflak|garam masala|fennikelfrø|kanel|kardemomme|five spice|spisskummen|bukkehorn|kajenne|muskat|tørket|^salt|timian|oregano/],
   ['Kjøtt og fisk', /kylling|biff|kjøtt|bacon|ribbe|andebryst|\blam(me)?\b|svin|torsk|laks|fisk|reker/],
   ['Meieri og egg', /fløte|melk|smør|margarin|\bost\b|ost$|parmesan|chevre|feta|mozzarella|creme fraiche|rømme|yoghurt|\begg\b|eggeplomme/],

@@ -1,0 +1,61 @@
+{
+  "id": "asiatisk-glasert-ribbe-av-rester",
+  "title": "Asiatisk glasert ribbe av rester",
+  "description": "Rester av stekt ribbe i biter, stekt sprø og kokt inn i en klissete glaze av soyasaus, østerssaus, honning, lime, hvitløk, ingefær og chili.",
+  "servings": 4,
+  "time": { "total": 25, "active": 20 },
+  "effort": "enkel",
+  "protein": ["svin"],
+  "tags": ["middag", "restemat", "jul"],
+  "source": { "type": "nettside", "url": "https://gladkokken.no/oppskrifter/asiatisk-ribbe-saftige-biter-av-ribbe-i-en-nydelig-glaze", "name": "Gladkokken" },
+  "image": "asiatisk-glasert-ribbe-av-rester.jpg",
+  "added": "2026-12-17",
+  "ingredients": [
+    {
+      "group": "Ribbe",
+      "items": [
+        { "amount": 1, "unit": "kg", "name": "stekt ribbe", "note": "kald, rester" },
+        { "amount": 1, "unit": "ss", "name": "nøytral olje", "note": "anslått" }
+      ]
+    },
+    {
+      "group": "Glaze",
+      "items": [
+        { "amount": 2, "unit": "ss", "name": "soyasaus" },
+        { "amount": 2, "unit": "ss", "name": "østerssaus" },
+        { "amount": 2, "unit": "ss", "name": "honning" },
+        { "amount": 1, "unit": "ss", "name": "brunt sukker" },
+        { "amount": 1, "unit": "ss", "name": "sriracha" },
+        { "amount": 2, "unit": "ts", "name": "sesamolje" },
+        { "amount": 1, "unit": "stk", "name": "lime", "note": "saften" },
+        { "amount": 1, "unit": "ss", "name": "riseddik" },
+        { "amount": 4, "unit": "fedd", "name": "hvitløk", "note": "finhakket" },
+        { "amount": 1, "unit": "stk", "name": "rød chili", "note": "finhakket" },
+        { "amount": 2, "unit": "ss", "name": "frisk ingefær", "note": "revet" }
+      ]
+    },
+    {
+      "group": "Til servering",
+      "items": [
+        { "amount": 1, "unit": "stk", "name": "rød chili", "note": "i skiver" },
+        { "amount": 0.5, "unit": "plante", "name": "frisk koriander", "note": "valgfritt" }
+      ]
+    }
+  ],
+  "steps": [
+    "Ta ribba ut av kjøleskapet. Skjær av svoren, og del ribba i biter.",
+    "Finhakk hvitløken og den ene chilien, riv ingefæren og press limen. Skjær den andre chilien i skiver, og plukk korianderen.",
+    "Rør sammen alle ingrediensene til glazen i en bolle.",
+    "Varm oljen i en stekepanne med høye kanter på høy varme. Stek ribbebitene til de får stekeskorpe.",
+    "Hell glazen over ribbebitene, skru ned til middels varme, og bland godt. La glazen koke inn til den er tykk og klissete og sitter godt fast på bitene.",
+    "Legg bitene på et fat, og strø over koriander og chiliskiver."
+  ],
+  "tips": [
+    "Godt i steam buns med friske grønnsaker og syltet rødløk. Ferdige steam buns finnes i frysedisken i noen butikker. Ris passer også.",
+    "Server i kinesiske pannekaker med hoisinsaus, agurk i staver og vårløk. Kinesiske pannekaker finnes i frysedisken eller i asiatiske matbutikker.",
+    "Hoisinsaus kan du lage selv. Oppskriften finnes under Tilbehør.",
+    "Barnevennlig variant: dropp chilien i glazen og ta mindre sriracha. Sett chiliskivene på bordet til de voksne.",
+    "Ristede sesamfrø på toppen, som på bildet, passer godt.",
+    "Passer til rester av vanlig juleribbe eller av asiatisk ribbe med hoisinsaus."
+  ]
+}
